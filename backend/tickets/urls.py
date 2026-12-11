@@ -12,6 +12,9 @@ from .views import (
     TicketStatusUpdateAPIView,
     MyTicketProgressAPIView,
     TicketAssignmentAPIView,
+    AgentOverviewStatsAPIView,
+    AgentMyTicketsAPIView,
+    AgentTicketDetailAPIView,
 )
 
 
@@ -74,6 +77,24 @@ urlpatterns = [
         "tickets/<str:ticket_id>/assign/",
         TicketAssignmentAPIView.as_view(),
         name="assign-ticket",
+    ),
+
+    path(
+        "agent/overview-stats/",
+        AgentOverviewStatsAPIView.as_view(),
+        name="agent-overview-stats",
+    ),
+
+    path(
+        "agent/my-tickets/",
+        AgentMyTicketsAPIView.as_view(),
+        name="agent-my-tickets",
+    ),
+
+    path(
+        "agent/my-tickets/<str:ticket_id>/",
+        AgentTicketDetailAPIView.as_view(),
+        name="agent-ticket-detail",
     ),
 
 ]

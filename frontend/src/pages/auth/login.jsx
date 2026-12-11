@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { GoogleLogin } from '@react-oauth/google'
 
 import { googleLogin } from '../../services/auth/googleAuthService'
-import { useAuth } from '../../context/AuthContext/AuthContext'
+import { useAuth } from '../../context/authContext/AuthContext'
 
 import {
   Mail,

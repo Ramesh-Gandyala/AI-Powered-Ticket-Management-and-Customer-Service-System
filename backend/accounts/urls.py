@@ -11,6 +11,7 @@ from .views import (
     CustomerRegistrationAPIView,
     CustomerLoginAPIView,
     GoogleLoginAPIView,
+    AdminOverviewStatsAPIView,
 )
 
 
@@ -67,5 +68,11 @@ urlpatterns = [
         "google/login/",
         GoogleLoginAPIView.as_view(),
         name="google-login"
+    ),
+
+    path(
+        "admin/overview-stats/",
+        AdminOverviewStatsAPIView.as_view(),
+        name="admin-overview-stats"
     ),
 ]

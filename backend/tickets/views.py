@@ -41,6 +41,8 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+from django.db.models import Count, Q
+
 
 
 
@@ -442,6 +444,122 @@ class AllTicketsAPIView(APIView):
             status=status.HTTP_200_OK,
         )
 
+
+
+class AgentOverviewStatsAPIView(APIView):
+
+    permission_classes = [
+        IsAuthenticated,
+        IsAgentOrAdmin,
+    ]
+
+    def get(self, request):
+
+        # Get tickets assigned to the logged-in agent
+        tickets = Ticket.objects.filter(
+            assigned_agent=request.user
+        )
+
+        # Calculate ticket statistics
+        total_tickets = tickets.count()
+
+        open_tickets = tickets.filter(
+            status=Ticket.TicketStatus.OPEN
+        ).count()
+
+        in_progress_tickets = tickets.filter(
+            status=Ticket.TicketStatus.IN_PROGRESS
+        ).count()
+
+        resolved_tickets = tickets.filter(
+            status=Ticket.TicketStatus.RESOLVED
+        ).count()
+
+        closed_tickets = tickets.filter(
+            status=Ticket.TicketStatus.CLOSED
+        ).count()
+
+        return Response(
+            {
+                "success": True,
+                "data": {
+                    "total_tickets": total_tickets,
+                    "open_tickets": open_tickets,
+                    "in_progress_tickets": in_progress_tickets,
+                    "resolved_tickets": resolved_tickets,
+                    "closed_tickets": closed_tickets,
+                }
+            },
+            status=status.HTTP_200_OK,
+        )
+
+
+
+class AgentMyTicketsAPIView(APIView):
+    permission_classes = [IsAuthenticated, IsAgentOrAdmin]
+
+    def get(self, request):
+        tickets = Ticket.objects.filter(
+            assigned_agent=request.user
+        ).select_related(
+            "query",
+            "customer",
+            "assigned_agent",
+            "created_by",
+        ).order_by("-created_at")
+
+        serializer = TicketListSerializer(tickets, many=True)
+
+        return Response({
+            "success": True,
+            "count": tickets.count(),
+            "data": serializer.data,
+        }, status=status.HTTP_200_OK)
+
+
+class AgentTicketDetailAPIView(APIView):
+    permission_classes = [IsAuthenticated, IsAgentOrAdmin]
+
+    def get(self, request, ticket_id):
+        try:
+            ticket = Ticket.objects.select_related(
+                "query",
+                "customer",
+                "assigned_agent",
+                "created_by",
+            ).get(
+                ticket_id=ticket_id,
+                assigned_agent=request.user,
+            )
+
+        except Ticket.DoesNotExist:
+            return Response({
+                "success": False,
+                "message": "Ticket not found or not assigned to you.",
+            }, status=status.HTTP_404_NOT_FOUND)
+
+        return Response({
+            "success": True,
+            "data": {
+                "id": ticket.id,
+                "ticket_id": ticket.ticket_id,
+                "query": ticket.query.query,
+                "category": ticket.query.category,
+                "status": ticket.status,
+                "customer": {
+                    "id": ticket.customer.id if ticket.customer else None,
+                    "name": ticket.customer.username if ticket.customer else None,
+                    "email": ticket.customer.email if ticket.customer else None,
+                },
+                "assigned_agent": {
+                    "id": ticket.assigned_agent.id,
+                    "name": ticket.assigned_agent.username,
+                },
+                "created_by": ticket.created_by.username,
+                "created_at": ticket.created_at,
+                "updated_at": ticket.updated_at,
+            }
+        }, status=status.HTTP_200_OK)
 
 
 class MyTicketsAPIView(APIView):

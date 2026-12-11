@@ -1,7 +1,6 @@
 
 import {
   ArrowRight,
-  Sparkles,
   Ticket,
   Clock3,
   CheckCircle2,
@@ -25,18 +24,39 @@ function HeroSection() {
         {/* Left Content */}
         <div className="relative z-10">
 
-          <div className="mb-7 inline-flex items-center gap-3 overflow-hidden rounded-full border border-[#D4AF5A]/30 bg-[#D4AF5A]/[0.07] px-4 py-2 shadow-[0_0_25px_rgba(212,175,90,0.06)]">
+          {/* ULTRON AI Robot */}
+          <div className="mb-7 flex justify-start">
+            <Link
+              to="/ai-support"
+              aria-label="Interact with ULTRON AI"
+              className="group inline-flex flex-col items-center rounded-2xl p-2 transition-all duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF5A]"
+            >
+              {/* Robot Image and Ambient Glow */}
+              <div className="relative flex items-center justify-center">
 
-            <Sparkles
-                size={17}
-                className="shrink-0 animate-[aiPulse_2s_ease-in-out_infinite] text-[#E8CC83]"
-            />
+                {/* Gold Ambient Lighting */}
+                <div className="pointer-events-none absolute inset-5 rounded-full bg-[#D4AF5A]/20 blur-3xl transition-all duration-300 group-hover:bg-[#D4AF5A]/35" />
 
-            <span className="inline-block whitespace-nowrap text-xs font-semibold tracking-wide text-[#E8CC83] animate-[aiPull_3s_ease-in-out_infinite]">
-                <a href="">Ultron AI Support</a>
-            </span>
+                {/* Animated Robot */}
+                <img
+                  src="/images/ultron-robot.gif"
+                  alt="ULTRON AI Assistant"
+                  className="relative z-10 h-auto w-28 object-contain sm:w-36"
+                />
 
-</div>
+              </div>
+
+              {/* ULTRON AI Name */}
+              <span className="mt-1 text-sm font-bold tracking-wider text-[#E8CC83] transition-colors duration-300 group-hover:text-[#F0DDAA]">
+                ULTRON-AI
+              </span>
+
+              {/* Assistant Description */}
+              <span className="mt-1 text-[10px] text-[#858995] transition-colors duration-300 group-hover:text-[#B8BAC3]">
+                Your AI Support Assistant
+              </span>
+            </Link>
+          </div>
 
           <h1 className="max-w-[620px] text-4xl font-bold leading-[1.2] tracking-tight text-[#F5F5F5] sm:text-5xl lg:text-[58px]">
             Customer Support,
@@ -58,7 +78,10 @@ function HeroSection() {
               className="group inline-flex items-center gap-3 rounded-xl border border-[#E8CC83]/40 bg-gradient-to-r from-[#D4AF5A] to-[#A88743] px-7 py-4 text-sm font-bold text-[#111111] shadow-[0_8px_30px_rgba(212,175,90,0.18)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_35px_rgba(212,175,90,0.35)]"
             >
               Get Started
-              <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
+              <ArrowRight
+                size={18}
+                className="transition-transform duration-300 group-hover:translate-x-1"
+              />
             </Link>
 
             <a

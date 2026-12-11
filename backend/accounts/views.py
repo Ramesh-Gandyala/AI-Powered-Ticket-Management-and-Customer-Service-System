@@ -3,7 +3,7 @@ from django.contrib.auth import get_user_model
 
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework import status
 
 from .tokens import (
@@ -20,7 +20,7 @@ from .serializers import (
     AgentRegistrationSerializer,
     CustomerRegistrationSerializer,
     CustomerLoginSerializer,
-     GoogleLoginSerializer,
+    GoogleLoginSerializer,
 )
 
 from .email_utils import (
@@ -554,3 +554,47 @@ class GoogleLoginAPIView(APIView):
             status=status.HTTP_200_OK
         )
 
+
+class AdminOverviewStatsAPIView(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+
+        # Step 1: Allow only Admin users
+        if request.user.role != User.Role.ADMIN:
+            return Response(
+                {
+                    "success": False,
+                    "message": "Only Admin users can access these statistics."
+                },
+                status=status.HTTP_403_FORBIDDEN
+            )
+
+        # Step 2: Count active Agents
+        active_agents = User.objects.filter(
+            role=User.Role.AGENT,
+            is_active=True
+        ).count()
+
+        # Step 3: Count active Customers
+        active_customers = User.objects.filter(
+            role=User.Role.CUSTOMER,
+            is_active=True
+        ).count()
+
+        # Step 4: Calculate total active users
+        active_users = active_agents + active_customers
+
+        # Step 5: Return statistics
+        return Response(
+            {
+                "success": True,
+                "data": {
+                    "active_users": active_users,
+                    "active_agents": active_agents,
+                    "active_customers": active_customers
+                }
+            },
+            status=status.HTTP_200_OK
+        )

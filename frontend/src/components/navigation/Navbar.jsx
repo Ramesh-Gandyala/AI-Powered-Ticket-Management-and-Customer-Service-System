@@ -2,12 +2,27 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Menu, X, Headset, UserRound, ChevronDown, LogOut } from 'lucide-react'
-import { useAuth } from '../../context/AuthContext/AuthContext'
+import { useAuth } from '../../context/authContext/AuthContext'
 
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false)
   const { user, isAuthenticated, logout } = useAuth()
+    const getDashboardPath = () => {
+      switch (user?.role) {
+        case 'ADMIN':
+          return '/admin/dashboard'
+
+        case 'AGENT':
+          return '/agent/dashboard'
+
+        case 'CUSTOMER':
+          return '/customer/dashboard'
+
+        default:
+          return '/login'
+      }
+    }
 
   const navLinks = [
     { name: 'Home', href: '#home' },
@@ -35,7 +50,6 @@ function Navbar() {
             </p>
           </div>
         </a>
-
         {/* Desktop Navigation */}
         <div className="hidden items-center gap-9 md:flex">
           {navLinks.map((link) => (
@@ -47,6 +61,15 @@ function Navbar() {
               {link.name}
             </a>
           ))}
+
+          {isAuthenticated && (
+            <Link
+              to={getDashboardPath()}
+              className="text-sm font-medium text-[#B8BAC3] transition-all duration-300 hover:text-[#E8CC83]"
+            >
+              Dashboard
+            </Link>
+          )}
         </div>
 
         {/* Desktop Authentication */}
@@ -153,6 +176,25 @@ function Navbar() {
                 {link.name}
               </a>
             ))}
+
+            {isAuthenticated && (
+              <Link
+                to={getDashboardPath()}
+                onClick={() => setIsMenuOpen(false)}
+                className="text-sm font-semibold text-[#E8CC83] transition-colors hover:text-white"
+              >
+                Dashboard
+              </Link>
+            )}
+
+            {isAuthenticated && (
+              <Link
+                to={getDashboardPath()}
+                className="text-sm font-semibold text-[#E8CC83] transition-all duration-300 hover:text-white"
+              >
+                Dashboard
+              </Link>
+            )}
             <div className="flex flex-col gap-4 border-t border-[#D4AF5A]/20 pt-4">
               {isAuthenticated ? (
                 <>
