@@ -209,7 +209,7 @@ AI-Powered-Ticket-Management-and-Customer-Service-System/
 
 Install the following before starting:
 
-- Python 3.11 or later (a compatible Python version for the installed Django release).
+- Python 3.12 or later (required by the Django 6.1 release used by this project).
 - Node.js 20.19+ or 22.12+ and npm (required by the Vite version used by this project).
 - Git.
 - Ollama, if you want to use ULTRON chat and automatic query classification locally.
@@ -369,6 +369,17 @@ Open the local URL printed by Vite (normally `http://localhost:5173`).
 
 The frontend API service currently points to `http://127.0.0.1:8000/api/v1`. If you change the backend host or port, update `API_BASE_URL` in `frontend/src/services/api/api.js` to match.
 
+#### Run frontend quality checks
+
+From the `frontend/` directory, run the available checks:
+
+```powershell
+npm run lint
+npm run build
+```
+
+`npm run lint` runs ESLint, and `npm run build` creates the production frontend bundle in `frontend/dist/`.
+
 ### 8. Set Up ULTRON AI
 
 Install and start [Ollama](https://ollama.com/), then download the model used by the backend:
@@ -428,7 +439,7 @@ All backend API routes are registered under `/api/v1/`.
 | GET | `agent/my-tickets/` | List agent's assigned tickets |
 | GET | `agent/my-tickets/{ticket_id}/` | View agent ticket details |
 
-`* `The exact accepted HTTP method and request fields should be checked in the corresponding API view/serializer before making direct API calls.
+The endpoints above are registered in the current Django URL configuration. Protected endpoints require JWT authentication and role-based permissions; request fields are validated by their corresponding serializers.
 
 ### FAQs — `/api/v1/faqs/`
 
@@ -436,7 +447,7 @@ All backend API routes are registered under `/api/v1/`.
 |---|---|---|
 | GET/POST | `faqs/` | List FAQs or create an FAQ (permission-dependent) |
 | GET/POST | `faqs/categories/` | List or create FAQ categories |
-| GET/PATCH/DELETE | `faqs/categories/{category_id}/` | Manage an FAQ category |
+| PATCH/DELETE | `faqs/categories/{category_id}/` | Update or delete an FAQ category (Admin) |
 | POST | `faqs/{faq_id}/publish/` | Publish an FAQ |
 | POST | `faqs/{faq_id}/unpublish/` | Unpublish an FAQ |
 | GET/PATCH/DELETE | `faqs/{faq_id}/` | Retrieve or manage an FAQ |
@@ -471,7 +482,7 @@ Example successful response shape:
 | Method | Endpoint | Purpose |
 |---|---|---|
 | GET | `notifications/` | List notifications |
-| POST | `notifications/{id}/read/` | Mark a notification as read |
+| PATCH | `notifications/{id}/read/` | Mark a notification as read |
 
 Most dashboard endpoints require a valid JWT access token in the request header:
 
