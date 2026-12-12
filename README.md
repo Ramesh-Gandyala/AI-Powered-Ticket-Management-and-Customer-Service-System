@@ -524,3 +524,26 @@ No license has currently been specified for this repository. Unless a license is
 **Ramesh Gandyala**
 
 Project repository: [AI-Powered Ticket Management and Customer Service System](https://github.com/Ramesh-Gandyala/AI-Powered-Ticket-Management-and-Customer-Service-System)
+
+
+## Repository Verification Notes
+
+The setup and feature descriptions above were checked against the current `main` branch.
+
+- Django loads the root-level `.env` file (the one beside `requirements.txt`).
+- The backend currently registers `corsheaders` and uses Google token verification. However, the checked-in root `requirements.txt` does not currently include `django-cors-headers` or `google-auth`. Install them in a fresh environment with `pip install django-cors-headers google-auth`; add them to `requirements.txt` in a follow-up dependency maintenance change.
+- The React API helper currently points to `http://127.0.0.1:8000/api/v1`, and Django CORS currently allows `http://localhost:5173`. Update both settings if your local ports or deployment domains differ.
+- ULTRON chat and query classification call the local Ollama API at `http://localhost:11434/api/chat` and use `llama3.2:1b`.
+- The current SQLite database is for development. Do not commit the local database or environment secrets.
+- The ticket creation workflow initializes new tickets with `OPEN`; agents should move them to `IN_PROGRESS` when they begin working on them.
+
+### Clean local startup checklist
+
+1. Create and activate the Python virtual environment.
+2. Install `requirements.txt` and the two additional packages noted above.
+3. Create the root `.env` with a Django secret and any required Google/SMTP configuration.
+4. Install and start Ollama, then pull `llama3.2:1b`.
+5. Run `python manage.py migrate` from `backend/`.
+6. Start Django with `python manage.py runserver`.
+7. Run `npm install` and `npm run dev` from `frontend/`.
+8. Open the Vite URL and sign in with an account having the appropriate application role.
