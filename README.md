@@ -421,9 +421,9 @@ All backend API routes are registered under `/api/v1/`.
 | POST | `create-ticket/` | Convert a query into a ticket |
 | GET | `all-tickets/` | List tickets for authorized admin workflow |
 | GET | `my-tickets/` | List the signed-in customer's tickets |
-| PATCH/POST* | `tickets/{ticket_id}/update-status/` | Update ticket status |
+| PATCH | `tickets/{ticket_id}/update-status/` | Update ticket status and add progress remarks |
 | GET | `my-tickets/{ticket_id}/progress/` | View customer ticket progress |
-| POST* | `tickets/{ticket_id}/assign/` | Assign a ticket |
+| PATCH | `tickets/{ticket_id}/assign/` | Assign or reassign a ticket |
 | GET | `agent/overview-stats/` | Agent overview statistics |
 | GET | `agent/my-tickets/` | List agent's assigned tickets |
 | GET | `agent/my-tickets/{ticket_id}/` | View agent ticket details |
