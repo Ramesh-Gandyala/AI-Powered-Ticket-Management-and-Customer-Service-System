@@ -21,6 +21,8 @@ from .serializers import (
     CustomerRegistrationSerializer,
     CustomerLoginSerializer,
     GoogleLoginSerializer,
+    AdminCustomerSerializer,
+    AdminAgentSerializer,
 )
 
 from .email_utils import (
@@ -595,6 +597,67 @@ class AdminOverviewStatsAPIView(APIView):
                     "active_agents": active_agents,
                     "active_customers": active_customers
                 }
+            },
+            status=status.HTTP_200_OK
+        )
+
+class AdminCustomersAPIView(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+
+        if request.user.role != "ADMIN":
+            return Response(
+                {
+                    "success": False,
+                    "message": "Only Admin users can view customers."
+                },
+                status=status.HTTP_403_FORBIDDEN
+            )
+
+        customers = get_user_model().objects.filter(
+            role="CUSTOMER"
+        ).order_by("-date_joined")
+
+        serializer = AdminCustomerSerializer(
+            customers,
+            many=True
+        )
+
+        return Response(
+            {
+                "success": True,
+                "count": customers.count(),
+                "data": serializer.data
+            },
+            status=status.HTTP_200_OK
+        )
+
+class AdminAgentsAPIView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        if request.user.role != "ADMIN":
+            return Response(
+                {
+                    "success": False,
+                    "message": "Only Admin users can view agents."
+                },
+                status=status.HTTP_403_FORBIDDEN
+            )
+
+        agents = get_user_model().objects.filter(
+            role="AGENT"
+        ).order_by("-date_joined")
+
+        serializer = AdminAgentSerializer(agents, many=True)
+
+        return Response(
+            {
+                "success": True,
+                "count": agents.count(),
+                "data": serializer.data
             },
             status=status.HTTP_200_OK
         )

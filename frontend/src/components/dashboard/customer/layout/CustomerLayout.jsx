@@ -3,9 +3,11 @@ import { useState } from 'react'
 
 import CustomerSidebar from './CustomerSidebar'
 import CustomerNavbar from './CustomerNavbar'
+import UltronChatWidget from '../../../common/UltronChatWidget'
 
 function CustomerLayout({ children }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+  const [isUltronOpen, setIsUltronOpen] = useState(false)
 
   const closeSidebar = () => {
     setIsSidebarOpen(false)
@@ -28,6 +30,7 @@ function CustomerLayout({ children }) {
       <CustomerSidebar
         isOpen={isSidebarOpen}
         onClose={closeSidebar}
+        onUltronClick={() => setIsUltronOpen(true)}
       />
 
       {/* Main Content */}
@@ -44,6 +47,12 @@ function CustomerLayout({ children }) {
         </main>
 
       </div>
+
+      <UltronChatWidget
+        isOpen={isUltronOpen}
+        onClose={() => setIsUltronOpen(false)}
+      />
+
     </div>
   )
 }

@@ -2,22 +2,34 @@
 from django.db import models
 
 
+class FAQCategory(models.Model):
+
+    name = models.CharField(
+        max_length=100,
+        unique=True
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.name
+
+
 class FAQ(models.Model):
 
-    class Category(models.TextChoices):
-        TECHNICAL = 'TECHNICAL', 'Technical'
-        BILLING = 'BILLING', 'Billing'
-        ACCOUNT = 'ACCOUNT', 'Account'
-        GENERAL = 'GENERAL', 'General'
-
-    question = models.CharField(max_length=255, unique=True)
+    question = models.CharField(
+        max_length=255,
+        unique=True
+    )
 
     answer = models.TextField()
 
-    category = models.CharField(
-        max_length=20,
-        choices=Category.choices,
-        default=Category.GENERAL
+    category_ref = models.ForeignKey(
+        FAQCategory,
+        on_delete=models.PROTECT,
+        related_name="faqs"
     )
 
     is_published = models.BooleanField(default=False)

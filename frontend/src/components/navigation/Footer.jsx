@@ -139,7 +139,7 @@ function Footer() {
                 <div>
                   <p className="text-xs text-[#858995]">Email</p>
                   <p className="mt-1 text-sm text-[#B8BAC3]">
-                    support@example.com
+                    py.developer.ramesh@gmail.com
                   </p>
                 </div>
               </div>

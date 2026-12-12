@@ -6,12 +6,10 @@ import {
   MessageSquarePlus,
   MessagesSquare,
   Ticket,
-  Bell,
   CircleHelp,
-  UserRound,
-  Settings,
   Headset,
   LogOut,
+  Bot,
 } from 'lucide-react'
 
 import { useAuth } from '../../../../context/authContext/AuthContext'
@@ -22,13 +20,14 @@ const menuItems = [
   { name: 'Raise a Query', path: '/customer/raise-query', icon: MessageSquarePlus },
   { name: 'My Queries', path: '/customer/queries', icon: MessagesSquare },
   { name: 'My Tickets', path: '/customer/tickets', icon: Ticket },
-  { name: 'Notifications', path: '/customer/notifications', icon: Bell },
   { name: 'FAQs', path: '/customer/faqs', icon: CircleHelp },
-  { name: 'Profile', path: '/customer/profile', icon: UserRound },
-  { name: 'Settings', path: '/customer/settings', icon: Settings },
 ]
 
-function CustomerSidebar({ isOpen = false, onClose = () => {} }) {
+function CustomerSidebar({
+  isOpen = false,
+  onClose = () => {},
+  onUltronClick,
+}) {
   const navigate = useNavigate()
   const { logout } = useAuth()
 
@@ -88,6 +87,18 @@ function CustomerSidebar({ isOpen = false, onClose = () => {} }) {
             </NavLink>
           )
         })}
+
+        <button
+          type="button"
+          onClick={() => {
+            onUltronClick()
+            onClose()
+          }}
+          className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#B8BAC3] transition-all duration-200 hover:bg-[#D4AF5A]/10 hover:text-[#E8CC83]"
+        >
+          <Bot size={18} className="text-[#D4AF5A]" />
+          <span>ULTRON AI</span>
+        </button>
       </nav>
 
       {/* Logout */}

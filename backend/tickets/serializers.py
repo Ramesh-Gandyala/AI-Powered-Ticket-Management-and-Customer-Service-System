@@ -6,12 +6,26 @@ from .models import Query, Ticket, TicketProgress
 
 class QuerySerializer(serializers.ModelSerializer):
 
+    submitted_by_name = serializers.CharField(
+        source="submitted_by.username",
+        read_only=True,
+        allow_null=True,
+    )
+
+    submitted_by_email = serializers.EmailField(
+        source="submitted_by.email",
+        read_only=True,
+        allow_null=True,
+    )
+
     class Meta:
         model = Query
 
         fields = [
             "id",
             "submitted_by",
+            "submitted_by_name",
+            "submitted_by_email",
             "query",
             "category",
             "status",
@@ -22,6 +36,8 @@ class QuerySerializer(serializers.ModelSerializer):
         read_only_fields = [
             "id",
             "submitted_by",
+            "submitted_by_name",
+            "submitted_by_email",
             "status",
             "created_at",
             "updated_at",
@@ -34,6 +50,7 @@ class QuerySerializer(serializers.ModelSerializer):
             )
 
         return value.strip()
+
 
 class TicketCreateSerializer(serializers.Serializer):
 

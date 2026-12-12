@@ -420,3 +420,47 @@ class GoogleLoginSerializer(serializers.Serializer):
         attrs["user"] = user
 
         return attrs
+
+
+class AdminCustomerSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = User
+
+        fields = [
+            "id",
+            "username",
+            "first_name",
+            "last_name",
+            "email",
+            "phone_number",
+            "role",
+            "is_active",
+            "is_email_verified",
+            "date_joined",
+            "last_login",
+        ]
+
+        read_only_fields = fields
+
+
+class AdminAgentSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = User
+
+        fields = [
+            "id",
+            "username",
+            "first_name",
+            "last_name",
+            "email",
+            "phone_number",
+            "role",
+            "is_active",
+            "is_email_verified",
+            "date_joined",
+            "last_login",
+        ]
+
+        read_only_fields = fields

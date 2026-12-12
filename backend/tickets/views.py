@@ -273,19 +273,36 @@ class TicketCreationAPIView(APIView):
                     status=status.HTTP_400_BAD_REQUEST,
                 )
 
-            # Step 6: Retrieve the assigned Agent, if provided
-            assigned_agent = None
+            
+            # Step 6: Assign ticket and determine initial status
 
-            if assigned_agent_id is not None:
+            if request.user.role == "AGENT":
 
-                User = get_user_model()
+                # Automatically assign the ticket to the creating Agent
+                assigned_agent = request.user
 
-                assigned_agent = get_object_or_404(
-                    User,
-                    id=assigned_agent_id,
-                    role="AGENT",
-                    is_active=True,
-                )
+                # Newly created tickets start as OPEN
+                initial_status = Ticket.TicketStatus.OPEN
+
+            else:
+
+                # Admin can optionally select an Agent
+                assigned_agent = None
+
+                # Admin-created tickets also start as OPEN
+                initial_status = Ticket.TicketStatus.OPEN
+
+                if assigned_agent_id is not None:
+
+                    User = get_user_model()
+
+                    assigned_agent = get_object_or_404(
+                        User,
+                        id=assigned_agent_id,
+                        role="AGENT",
+                        is_active=True,
+                    )
+
 
             # Step 7: Identify the customer
             if query.submitted_by.role == "CUSTOMER":
@@ -303,7 +320,7 @@ class TicketCreationAPIView(APIView):
                 customer=customer,
                 assigned_agent=assigned_agent,
                 created_by=request.user,
-                status=Ticket.TicketStatus.OPEN,
+                status=initial_status,
             )
 
             # Step 10: Update query status
@@ -314,7 +331,7 @@ class TicketCreationAPIView(APIView):
             TicketProgress.objects.create(
                 ticket=ticket,
                 previous_status=None,
-                new_status=Ticket.TicketStatus.OPEN,
+                new_status=initial_status,
                 updated_by=request.user,
                 remarks="Ticket created successfully.",
             )
@@ -593,8 +610,6 @@ class MyTicketsAPIView(APIView):
             },
             status=status.HTTP_200_OK,
         )
-
-
 
 
 class TicketStatusUpdateAPIView(APIView):

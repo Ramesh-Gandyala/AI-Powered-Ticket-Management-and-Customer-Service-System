@@ -1,26 +1,43 @@
+
+import logging
+
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import AllowAny
 
 from .services import get_ultron_ollama_response
 
-import logging
+
 logger = logging.getLogger(__name__)
+
 
 class ULTRONChatAPIView(APIView):
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [AllowAny]
 
     def post(self, request):
 
         customer_message = request.data.get("message")
 
-        if not customer_message:
+        # Validate empty or invalid messages
+        if not isinstance(customer_message, str) or not customer_message.strip():
             return Response(
                 {
                     "success": False,
-                    "message": "Please provide a message."
+                    "message": "Please provide a valid message."
+                },
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        customer_message = customer_message.strip()
+
+        # Limit message length
+        if len(customer_message) > 2000:
+            return Response(
+                {
+                    "success": False,
+                    "message": "Message cannot exceed 2000 characters."
                 },
                 status=status.HTTP_400_BAD_REQUEST
             )
@@ -39,7 +56,9 @@ class ULTRONChatAPIView(APIView):
             )
 
         except Exception:
-            logger.exception("ULTRON failed to process the customer request.")
+            logger.exception(
+                "ULTRON failed to process the customer request."
+            )
 
             return Response(
                 {
