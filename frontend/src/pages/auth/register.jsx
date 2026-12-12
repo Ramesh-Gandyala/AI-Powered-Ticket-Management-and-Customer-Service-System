@@ -5,7 +5,7 @@ import { GoogleLogin } from '@react-oauth/google'
 
 import { registerCustomer } from '../../services/auth/registrationAuthService'
 import { googleLogin } from '../../services/auth/googleAuthService'
-import { useAuth } from '../../context/authContext/AuthContext'
+import { useAuth } from '../../context/authContext/useAuth'
 
 import {
   User,

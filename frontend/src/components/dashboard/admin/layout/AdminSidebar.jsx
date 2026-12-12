@@ -15,7 +15,7 @@ import {
   Bot,
 } from 'lucide-react'
 
-import { useAuth } from '../../../../context/authContext/AuthContext'
+import { useAuth } from '../../../../context/authContext/useAuth'
 
 const menuItems = [
   { name: 'Home', icon: Home, path: '/' },

@@ -27,34 +27,54 @@ function AgentPendingQueries() {
   const [ticketResult, setTicketResult] = useState(null)
   const [actionError, setActionError] = useState('')
 
-  const fetchQueries = async (isRefresh = false) => {
-    try {
-      if (isRefresh) {
-        setRefreshing(true)
-      } else {
-        setLoading(true)
+  const [retryCount, setRetryCount] = useState(0)
+
+  // Fetch pending queries
+  useEffect(() => {
+    let isMounted = true
+
+    const loadQueries = async () => {
+      try {
+        const response = await apiRequest(
+          '/pending-queries/',
+          {},
+          true
+        )
+
+        if (isMounted) {
+          setQueries(response.data || [])
+          setError('')
+        }
+      } catch (err) {
+        if (isMounted) {
+          setError(err.message || 'Unable to load pending queries.')
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false)
+          setRefreshing(false)
+        }
       }
-
-      setError('')
-
-      const response = await apiRequest(
-        '/pending-queries/',
-        {},
-        true
-      )
-
-      setQueries(response.data || [])
-    } catch (err) {
-      setError(err.message || 'Unable to load pending queries.')
-    } finally {
-      setLoading(false)
-      setRefreshing(false)
     }
+
+    loadQueries()
+
+    return () => {
+      isMounted = false
+    }
+  }, [retryCount])
+
+  const handleRefresh = () => {
+    setRefreshing(true)
+    setError('')
+    setRetryCount((previous) => previous + 1)
   }
 
-  useEffect(() => {
-    fetchQueries()
-  }, [])
+  const handleRetry = () => {
+    setLoading(true)
+    setError('')
+    setRetryCount((previous) => previous + 1)
+  }
 
   const handleCreateTicket = async () => {
     if (!selectedQuery) return
@@ -114,8 +134,8 @@ function AgentPendingQueries() {
 
         <button
           type="button"
-          onClick={() => fetchQueries(true)}
-          disabled={refreshing}
+          onClick={handleRefresh}
+          disabled={refreshing || loading}
           className="flex items-center gap-2 rounded-xl border border-[#D4AF5A]/30 bg-[#D4AF5A]/10 px-4 py-2.5 text-sm text-[#E8CC83] transition hover:bg-[#D4AF5A]/20 disabled:opacity-50"
         >
           <RefreshCw
@@ -161,7 +181,7 @@ function AgentPendingQueries() {
           </div>
           <button
             type="button"
-            onClick={() => fetchQueries()}
+            onClick={handleRetry}
             className="mt-3 text-sm text-[#E8CC83] hover:underline"
           >
             Try Again

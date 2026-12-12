@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 import {
   Search,
   RefreshCw,
@@ -22,7 +22,10 @@ function AgentFAQs() {
   const [refreshing, setRefreshing] = useState(false)
   const [error, setError] = useState('')
 
-  const fetchFAQs = async (isRefresh = false) => {
+  const [retryCount, setRetryCount] = useState(0)
+  const [categoryRetryCount, setCategoryRetryCount] = useState(0)
+
+  const fetchFAQs = useCallback(async (isRefresh = false) => {
     try {
       if (isRefresh) {
         setRefreshing(true)
@@ -57,33 +60,96 @@ function AgentFAQs() {
       setLoading(false)
       setRefreshing(false)
     }
-  }
+  }, [search, category])
 
-  const fetchCategories = async () => {
-    try {
-      const response = await apiRequest(
-        '/faqs/categories/',
-        {},
-        true
-      )
+  useEffect(() => {
+    let isMounted = true
 
-      setCategories(response.data || [])
-    } catch (err) {
-      console.error('Unable to load FAQ categories:', err)
+    const loadCategories = async () => {
+      try {
+        const response = await apiRequest(
+          '/faqs/categories/',
+          {},
+          true
+        )
+
+        if (isMounted) {
+          setCategories(response.data || [])
+        }
+      } catch (err) {
+        console.error('Unable to load FAQ categories:', err)
+      }
     }
-  }
+
+    loadCategories()
+
+    return () => {
+      isMounted = false
+    }
+  }, [categoryRetryCount])
 
   useEffect(() => {
-    fetchCategories()
-  }, [])
+    let isMounted = true
 
-  useEffect(() => {
+    const loadFAQs = async () => {
+      try {
+        const params = new URLSearchParams()
+
+        if (search.trim()) {
+          params.append('search', search.trim())
+        }
+
+        if (category) {
+          params.append('category', category)
+        }
+
+        const queryString = params.toString()
+
+        const response = await apiRequest(
+          `/faqs/${queryString ? `?${queryString}` : ''}`,
+          {},
+          true
+        )
+
+        if (isMounted) {
+          setFaqs(response.data || [])
+          setError('')
+        }
+      } catch (err) {
+        if (isMounted) {
+          setError(err.message || 'Unable to load FAQs.')
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false)
+        }
+      }
+    }
+
     const timeout = setTimeout(() => {
-      fetchFAQs()
+      loadFAQs()
     }, 300)
 
-    return () => clearTimeout(timeout)
-  }, [search, category])
+    return () => {
+      isMounted = false
+      clearTimeout(timeout)
+    }
+  }, [search, category, retryCount])
+
+  const handleRefresh = () => {
+    setRefreshing(true)
+    fetchFAQs(true)
+  }
+
+  const handleRetry = () => {
+    setLoading(true)
+    setError('')
+    setRetryCount((previous) => previous + 1)
+  }
+
+  const handleCategoryRetry = () => {
+    setCategoryRetryCount((previous) => previous + 1)
+  }
 
   return (
     <div className="min-h-screen bg-[#090A0D] p-6 text-white md:p-8">
@@ -94,6 +160,7 @@ function AgentFAQs() {
           <h1 className="text-2xl font-bold text-[#E8CC83]">
             Frequently Asked Questions
           </h1>
+
           <p className="mt-2 text-sm text-[#858995]">
             Find answers to common customer support questions.
           </p>
@@ -101,7 +168,7 @@ function AgentFAQs() {
 
         <button
           type="button"
-          onClick={() => fetchFAQs(true)}
+          onClick={handleRefresh}
           disabled={refreshing}
           className="flex items-center gap-2 rounded-xl border border-[#D4AF5A]/30 bg-[#D4AF5A]/10 px-4 py-2.5 text-sm text-[#E8CC83] transition hover:bg-[#D4AF5A]/20 disabled:opacity-50"
         >
@@ -154,6 +221,7 @@ function AgentFAQs() {
             size={22}
             className="mr-3 animate-spin text-[#D4AF5A]"
           />
+
           <span className="text-sm text-[#B8BAC3]">
             Loading FAQs...
           </span>
@@ -167,7 +235,7 @@ function AgentFAQs() {
 
           <button
             type="button"
-            onClick={() => fetchFAQs()}
+            onClick={handleRetry}
             className="mt-4 text-sm text-[#E8CC83] hover:underline"
           >
             Try Again
@@ -240,6 +308,17 @@ function AgentFAQs() {
           })}
 
         </div>
+      )}
+
+      {/* Category refresh fallback */}
+      {categories.length === 0 && (
+        <button
+          type="button"
+          onClick={handleCategoryRetry}
+          className="mt-4 text-xs text-[#858995] hover:text-[#E8CC83]"
+        >
+          Reload FAQ categories
+        </button>
       )}
 
     </div>

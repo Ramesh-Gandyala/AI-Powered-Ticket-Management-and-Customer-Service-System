@@ -6,7 +6,7 @@ import {
   Menu,
 } from 'lucide-react'
 
-import { useAuth } from '../../../../context/authContext/AuthContext'
+import { useAuth } from '../../../../context/authContext/useAuth'
 import AdminGlobalSearch from './AdminGlobalSearch'
 
 function AdminNavbar({ onMenuClick }) {

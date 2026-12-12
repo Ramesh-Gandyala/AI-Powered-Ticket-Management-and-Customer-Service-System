@@ -1,5 +1,5 @@
 
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Search, RefreshCw, Ticket } from 'lucide-react'
 
@@ -7,38 +7,57 @@ import { apiRequest } from '../../../../services/api/api'
 
 function AgentMyTickets() {
   const navigate = useNavigate()
+
   const [tickets, setTickets] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [searchTerm, setSearchTerm] = useState('')
   const [statusFilter, setStatusFilter] = useState('ALL')
   const [categoryFilter, setCategoryFilter] = useState('ALL')
+  const [retryCount, setRetryCount] = useState(0)
 
-
-  const fetchTickets = useCallback(async () => {
-    try {
-      setLoading(true)
-      setError('')
-
-      const response = await apiRequest(
-        '/agent/my-tickets/',
-        {},
-        true
-      )
-
-      setTickets(response.data || [])
-    } catch (err) {
-      setError(err.message || 'Unable to load your assigned tickets.')
-    } finally {
-      setLoading(false)
-    }
-  }, [])
-
+  // Load assigned tickets
   useEffect(() => {
-    fetchTickets()
-  }, [fetchTickets])
+    let isMounted = true
 
-  
+    const loadTickets = async () => {
+      try {
+        const response = await apiRequest(
+          '/agent/my-tickets/',
+          {},
+          true
+        )
+
+        if (!isMounted) return
+
+        setTickets(response.data || [])
+        setError('')
+      } catch (err) {
+        if (isMounted) {
+          setError(err.message || 'Unable to load your assigned tickets.')
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false)
+        }
+      }
+    }
+
+    loadTickets()
+
+    return () => {
+      isMounted = false
+    }
+  }, [retryCount])
+
+  // Refresh tickets
+  const handleRefresh = () => {
+    setLoading(true)
+    setError('')
+    setRetryCount((previous) => previous + 1)
+  }
+
+  // Search and filter tickets
   const filteredTickets = tickets.filter((ticket) => {
     const search = searchTerm.toLowerCase()
 
@@ -57,7 +76,6 @@ function AgentMyTickets() {
     return matchesSearch && matchesStatus && matchesCategory
   })
 
-
   return (
     <div className="space-y-8">
 
@@ -72,7 +90,7 @@ function AgentMyTickets() {
         </div>
 
         <button
-          onClick={fetchTickets}
+          onClick={handleRefresh}
           disabled={loading}
           className="flex items-center justify-center gap-2 rounded-lg border border-[#D4AF5A]/40 px-4 py-2 text-sm text-[#E8CC83] transition hover:bg-[#D4AF5A]/10 disabled:opacity-50"
         >
@@ -153,7 +171,7 @@ function AgentMyTickets() {
         <div className="rounded-2xl border border-red-500/30 bg-red-500/5 p-6">
           <p className="text-sm text-red-400">{error}</p>
           <button
-            onClick={fetchTickets}
+            onClick={handleRefresh}
             className="mt-4 flex items-center gap-2 rounded-lg border border-[#D4AF5A]/40 px-4 py-2 text-sm text-[#E8CC83] hover:bg-[#D4AF5A]/10"
           >
             <RefreshCw size={15} />
@@ -231,7 +249,7 @@ function AgentMyTickets() {
                         <button
                           onClick={() => navigate(`/agent/tickets/${ticket.ticket_id}`)}
                           className="rounded-lg border border-[#D4AF5A]/40 px-4 py-2 text-xs font-medium text-[#E8CC83] transition hover:bg-[#D4AF5A]/10"
-                          >
+                        >
                           View
                         </button>
                       </td>

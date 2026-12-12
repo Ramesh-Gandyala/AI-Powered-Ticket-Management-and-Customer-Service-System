@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Menu, X, Headset, UserRound, ChevronDown, LogOut } from 'lucide-react'
-import { useAuth } from '../../context/authContext/AuthContext'
+import { useAuth } from '../../context/authContext/useAuth'
 
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)

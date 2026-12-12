@@ -1,10 +1,9 @@
 
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import {
   ArrowLeft,
   RefreshCw,
-  Ticket,
   User,
   Mail,
   Calendar,
@@ -15,49 +14,9 @@ import {
 
 import { apiRequest } from '../../../../services/api/api'
 
-function AgentTicketDetails() {
-  const { ticketId } = useParams()
-  const navigate = useNavigate()
-
-  const [ticket, setTicket] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
-
-  const fetchTicketDetails = useCallback(async () => {
-    try {
-      setLoading(true)
-      setError('')
-
-      const response = await apiRequest(
-        `/agent/my-tickets/${ticketId}/`,
-        {},
-        true
-      )
-
-      setTicket(response.data)
-    } catch (err) {
-      setError(err.message || 'Unable to load ticket details.')
-    } finally {
-      setLoading(false)
-    }
-  }, [ticketId])
-
-  useEffect(() => {
-    fetchTicketDetails()
-  }, [fetchTicketDetails])
-
-  const getStatusStyle = (status) => {
-    const styles = {
-      OPEN: 'border-yellow-500/30 bg-yellow-500/10 text-yellow-400',
-      IN_PROGRESS: 'border-blue-500/30 bg-blue-500/10 text-blue-400',
-      RESOLVED: 'border-green-500/30 bg-green-500/10 text-green-400',
-      CLOSED: 'border-gray-500/30 bg-gray-500/10 text-gray-400',
-    }
-
-    return styles[status] || 'border-[#D4AF5A]/30 bg-[#D4AF5A]/10 text-[#E8CC83]'
-  }
-
-  const DetailItem = ({ icon: Icon, label, value }) => (
+// Reusable ticket detail item
+function DetailItem({ icon: Icon, label, value }) {
+  return (
     <div className="flex items-start gap-3">
       <div className="rounded-lg border border-[#D4AF5A]/20 bg-[#D4AF5A]/10 p-2">
         <Icon size={17} className="text-[#D4AF5A]" />
@@ -71,6 +30,68 @@ function AgentTicketDetails() {
       </div>
     </div>
   )
+}
+
+function AgentTicketDetails() {
+  const { ticketId } = useParams()
+  const navigate = useNavigate()
+
+  const [ticket, setTicket] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [retryCount, setRetryCount] = useState(0)
+
+  // Load ticket details
+  useEffect(() => {
+    let isMounted = true
+
+    const loadTicketDetails = async () => {
+      try {
+        const response = await apiRequest(
+          `/agent/my-tickets/${ticketId}/`,
+          {},
+          true
+        )
+
+        if (!isMounted) return
+
+        setTicket(response.data)
+        setError('')
+      } catch (err) {
+        if (isMounted) {
+          setError(err.message || 'Unable to load ticket details.')
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false)
+        }
+      }
+    }
+
+    loadTicketDetails()
+
+    return () => {
+      isMounted = false
+    }
+  }, [ticketId, retryCount])
+
+  // Retry loading ticket details
+  const handleRetry = () => {
+    setLoading(true)
+    setError('')
+    setRetryCount((previous) => previous + 1)
+  }
+
+  const getStatusStyle = (status) => {
+    const styles = {
+      OPEN: 'border-yellow-500/30 bg-yellow-500/10 text-yellow-400',
+      IN_PROGRESS: 'border-blue-500/30 bg-blue-500/10 text-blue-400',
+      RESOLVED: 'border-green-500/30 bg-green-500/10 text-green-400',
+      CLOSED: 'border-gray-500/30 bg-gray-500/10 text-gray-400',
+    }
+
+    return styles[status] || 'border-[#D4AF5A]/30 bg-[#D4AF5A]/10 text-[#E8CC83]'
+  }
 
   return (
     <div className="space-y-8">
@@ -110,7 +131,7 @@ function AgentTicketDetails() {
           <p className="text-sm text-red-400">{error}</p>
 
           <button
-            onClick={fetchTicketDetails}
+            onClick={handleRetry}
             className="mt-4 flex items-center gap-2 rounded-lg border border-[#D4AF5A]/40 px-4 py-2 text-sm text-[#E8CC83] transition hover:bg-[#D4AF5A]/10"
           >
             <RefreshCw size={15} />

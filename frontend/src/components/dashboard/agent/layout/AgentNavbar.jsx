@@ -1,5 +1,5 @@
 
-import { useAuth } from '../../../../context/authContext/AuthContext'
+import { useAuth } from '../../../../context/authContext/useAuth'
 import { UserRound } from 'lucide-react'
 
 function AgentNavbar() {

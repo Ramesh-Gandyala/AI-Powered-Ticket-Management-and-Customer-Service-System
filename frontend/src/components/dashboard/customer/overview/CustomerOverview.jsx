@@ -1,5 +1,5 @@
 
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   MessageSquarePlus,
   MessagesSquare,
@@ -13,33 +13,50 @@ import { apiRequest } from '../../../../services/api/api'
 function CustomerOverview() {
   const navigate = useNavigate()
 
-  const [queries, setQueries] = useState([])
   const [tickets, setTickets] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [retryCount, setRetryCount] = useState(0)
 
-  const fetchOverviewData = useCallback(async () => {
-    try {
-      setLoading(true)
-      setError('')
-
-      const [queriesResponse, ticketsResponse] = await Promise.all([
-        apiRequest('/my-queries/', {}, true),
-        apiRequest('/my-tickets/', {}, true),
-      ])
-
-      setQueries(queriesResponse.data || [])
-      setTickets(ticketsResponse.data || [])
-    } catch (err) {
-      setError(err.message || 'Unable to load dashboard information.')
-    } finally {
-      setLoading(false)
-    }
-  }, [])
-
+  // Fetch dashboard data
   useEffect(() => {
-    fetchOverviewData()
-  }, [fetchOverviewData])
+    let isMounted = true
+
+    const loadOverviewData = async () => {
+      try {
+        const [, ticketsResponse] = await Promise.all([
+          apiRequest('/my-queries/', {}, true),
+          apiRequest('/my-tickets/', {}, true),
+        ])
+
+        if (!isMounted) return
+
+        setTickets(ticketsResponse.data || [])
+        setError('')
+      } catch (err) {
+        if (isMounted) {
+          setError(err.message || 'Unable to load dashboard information.')
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false)
+        }
+      }
+    }
+
+    loadOverviewData()
+
+    return () => {
+      isMounted = false
+    }
+  }, [retryCount])
+
+  // Refresh dashboard data
+  const handleRefresh = () => {
+    setLoading(true)
+    setError('')
+    setRetryCount((previous) => previous + 1)
+  }
 
   const formatDate = (date) => {
     if (!date) return 'N/A'
@@ -108,7 +125,7 @@ function CustomerOverview() {
         <p className="text-red-400">{error}</p>
         <button
           type="button"
-          onClick={fetchOverviewData}
+          onClick={handleRefresh}
           className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#D4AF5A] px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-[#E8CC83]"
         >
           <RefreshCw size={16} />
@@ -133,7 +150,7 @@ function CustomerOverview() {
 
         <button
           type="button"
-          onClick={fetchOverviewData}
+          onClick={handleRefresh}
           className="inline-flex items-center justify-center gap-2 self-start rounded-xl border border-[#30333C] bg-[#14161C] px-4 py-2.5 text-sm text-[#B8BAC3] transition hover:border-[#D4AF5A]/50 hover:text-[#D4AF5A]"
         >
           <RefreshCw size={16} />

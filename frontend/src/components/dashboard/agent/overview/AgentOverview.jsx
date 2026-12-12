@@ -1,5 +1,5 @@
 
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   Ticket,
   CircleDot,
@@ -8,7 +8,6 @@ import {
   Archive,
   RefreshCw,
   X,
-  Eye,
 } from 'lucide-react'
 
 import { apiRequest } from '../../../../services/api/api'
@@ -23,48 +22,88 @@ function AgentOverview() {
   const [error, setError] = useState('')
   const [ticketsError, setTicketsError] = useState('')
 
-  const fetchStats = useCallback(async () => {
-    try {
-      setLoading(true)
-      setError('')
+  const [statsRetry, setStatsRetry] = useState(0)
+  const [ticketsRetry, setTicketsRetry] = useState(0)
 
-      const response = await apiRequest(
-        '/agent/overview-stats/',
-        {},
-        true
-      )
-
-      setStats(response.data)
-    } catch (err) {
-      setError(err.message || 'Unable to load dashboard statistics.')
-    } finally {
-      setLoading(false)
-    }
-  }, [])
-
-  const fetchTickets = useCallback(async () => {
-    try {
-      setTicketsLoading(true)
-      setTicketsError('')
-
-      const response = await apiRequest(
-        '/agent/my-tickets/',
-        {},
-        true
-      )
-
-      setTickets(response.data || [])
-    } catch (err) {
-      setTicketsError(err.message || 'Unable to load your tickets.')
-    } finally {
-      setTicketsLoading(false)
-    }
-  }, [])
-
+  // Fetch dashboard statistics
   useEffect(() => {
-    fetchStats()
-    fetchTickets()
-  }, [fetchStats, fetchTickets])
+    let isMounted = true
+
+    const loadStats = async () => {
+      try {
+        const response = await apiRequest(
+          '/agent/overview-stats/',
+          {},
+          true
+        )
+
+        if (isMounted) {
+          setStats(response.data)
+          setError('')
+        }
+      } catch (err) {
+        if (isMounted) {
+          setError(err.message || 'Unable to load dashboard statistics.')
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false)
+        }
+      }
+    }
+
+    loadStats()
+
+    return () => {
+      isMounted = false
+    }
+  }, [statsRetry])
+
+  // Fetch assigned tickets
+  useEffect(() => {
+    let isMounted = true
+
+    const loadTickets = async () => {
+      try {
+        const response = await apiRequest(
+          '/agent/my-tickets/',
+          {},
+          true
+        )
+
+        if (isMounted) {
+          setTickets(response.data || [])
+          setTicketsError('')
+        }
+      } catch (err) {
+        if (isMounted) {
+          setTicketsError(err.message || 'Unable to load your tickets.')
+        }
+      } finally {
+        if (isMounted) {
+          setTicketsLoading(false)
+        }
+      }
+    }
+
+    loadTickets()
+
+    return () => {
+      isMounted = false
+    }
+  }, [ticketsRetry])
+
+  const handleStatsRetry = () => {
+    setLoading(true)
+    setError('')
+    setStatsRetry((previous) => previous + 1)
+  }
+
+  const handleTicketsRetry = () => {
+    setTicketsLoading(true)
+    setTicketsError('')
+    setTicketsRetry((previous) => previous + 1)
+  }
 
   const statCards = [
     {
@@ -143,7 +182,8 @@ function AgentOverview() {
           <p className="text-sm text-red-400">{error}</p>
 
           <button
-            onClick={fetchStats}
+            type="button"
+            onClick={handleStatsRetry}
             className="mt-4 flex items-center gap-2 rounded-lg border border-[#D4AF5A]/40 px-4 py-2 text-sm font-medium text-[#E8CC83] transition hover:bg-[#D4AF5A]/10"
           >
             <RefreshCw size={15} />
@@ -209,7 +249,9 @@ function AgentOverview() {
               <h2 className="text-xl font-semibold text-white">
                 {selectedStatus === 'ALL'
                   ? 'All Assigned Tickets'
-                  : `${statCards.find((card) => card.status === selectedStatus)?.title}`}
+                  : statCards.find(
+                      (card) => card.status === selectedStatus
+                    )?.title}
               </h2>
 
               <p className="mt-1 text-sm text-[#858995]">
@@ -240,7 +282,7 @@ function AgentOverview() {
 
               <button
                 type="button"
-                onClick={fetchTickets}
+                onClick={handleTicketsRetry}
                 className="mt-3 flex items-center gap-2 text-sm text-[#E8CC83]"
               >
                 <RefreshCw size={14} />

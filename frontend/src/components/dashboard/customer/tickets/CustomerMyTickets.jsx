@@ -1,5 +1,5 @@
 
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Ticket, RefreshCw } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { apiRequest } from '../../../../services/api/api'
@@ -10,24 +10,44 @@ function CustomerMyTickets() {
   const [tickets, setTickets] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [retryCount, setRetryCount] = useState(0)
 
-  const fetchTickets = useCallback(async () => {
-    try {
-      setLoading(true)
-      setError('')
-
-      const response = await apiRequest('/my-tickets/', {}, true)
-      setTickets(response.data || [])
-    } catch (err) {
-      setError(err.message || 'Unable to load your tickets.')
-    } finally {
-      setLoading(false)
-    }
-  }, [])
-
+  // Fetch customer tickets
   useEffect(() => {
-    fetchTickets()
-  }, [fetchTickets])
+    let isMounted = true
+
+    const loadTickets = async () => {
+      try {
+        const response = await apiRequest('/my-tickets/', {}, true)
+
+        if (!isMounted) return
+
+        setTickets(response.data || [])
+        setError('')
+      } catch (err) {
+        if (isMounted) {
+          setError(err.message || 'Unable to load your tickets.')
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false)
+        }
+      }
+    }
+
+    loadTickets()
+
+    return () => {
+      isMounted = false
+    }
+  }, [retryCount])
+
+  // Refresh tickets
+  const handleRefresh = () => {
+    setLoading(true)
+    setError('')
+    setRetryCount((previous) => previous + 1)
+  }
 
   const formatDate = (date) => {
     if (!date) return 'N/A'
@@ -76,7 +96,7 @@ function CustomerMyTickets() {
 
         <button
           type="button"
-          onClick={fetchTickets}
+          onClick={handleRefresh}
           className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#D4AF5A] px-5 py-2.5 text-sm font-semibold text-black hover:bg-[#E8CC83]"
         >
           <RefreshCw size={16} />
@@ -101,7 +121,7 @@ function CustomerMyTickets() {
 
         <button
           type="button"
-          onClick={fetchTickets}
+          onClick={handleRefresh}
           className="inline-flex items-center gap-2 self-start rounded-xl border border-[#30333C] bg-[#14161C] px-4 py-2.5 text-sm text-[#B8BAC3] transition hover:border-[#D4AF5A]/50 hover:text-[#D4AF5A]"
         >
           <RefreshCw size={16} />

@@ -1,5 +1,5 @@
 
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { MessageSquare, RefreshCw } from 'lucide-react'
 import { apiRequest } from '../../../../services/api/api'
 
@@ -7,24 +7,44 @@ function CustomerMyQueries() {
   const [queries, setQueries] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [retryCount, setRetryCount] = useState(0)
 
-  const fetchQueries = useCallback(async () => {
-    try {
-      setLoading(true)
-      setError('')
-
-      const response = await apiRequest('/my-queries/', {}, true)
-      setQueries(response.data || [])
-    } catch (err) {
-      setError(err.message || 'Unable to load your queries.')
-    } finally {
-      setLoading(false)
-    }
-  }, [])
-
+  // Fetch customer queries
   useEffect(() => {
-    fetchQueries()
-  }, [fetchQueries])
+    let isMounted = true
+
+    const loadQueries = async () => {
+      try {
+        const response = await apiRequest('/my-queries/', {}, true)
+
+        if (!isMounted) return
+
+        setQueries(response.data || [])
+        setError('')
+      } catch (err) {
+        if (isMounted) {
+          setError(err.message || 'Unable to load your queries.')
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false)
+        }
+      }
+    }
+
+    loadQueries()
+
+    return () => {
+      isMounted = false
+    }
+  }, [retryCount])
+
+  // Refresh queries
+  const handleRefresh = () => {
+    setLoading(true)
+    setError('')
+    setRetryCount((previous) => previous + 1)
+  }
 
   const formatDate = (date) => {
     if (!date) return 'N/A'
@@ -73,7 +93,7 @@ function CustomerMyQueries() {
 
         <button
           type="button"
-          onClick={fetchQueries}
+          onClick={handleRefresh}
           className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#D4AF5A] px-5 py-2.5 text-sm font-semibold text-black hover:bg-[#E8CC83]"
         >
           <RefreshCw size={16} />
@@ -98,7 +118,7 @@ function CustomerMyQueries() {
 
         <button
           type="button"
-          onClick={fetchQueries}
+          onClick={handleRefresh}
           className="inline-flex items-center gap-2 self-start rounded-xl border border-[#30333C] bg-[#14161C] px-4 py-2.5 text-sm text-[#B8BAC3] transition hover:border-[#D4AF5A]/50 hover:text-[#D4AF5A]"
         >
           <RefreshCw size={16} />

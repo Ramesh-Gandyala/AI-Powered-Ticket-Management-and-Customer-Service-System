@@ -1,5 +1,5 @@
 
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   Search,
   RefreshCw,
@@ -18,41 +18,60 @@ function CustomerFAQs() {
 
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [retryCount, setRetryCount] = useState(0)
 
-  const fetchFAQs = useCallback(async () => {
-    try {
-      setLoading(true)
-      setError('')
-
-      const params = new URLSearchParams()
-
-      if (search.trim()) {
-        params.append('search', search.trim())
-      }
-
-      if (selectedCategory) {
-        params.append('category', selectedCategory)
-      }
-
-      const queryString = params.toString()
-
-      const [faqResponse, categoryResponse] = await Promise.all([
-        apiRequest(`/faqs/${queryString ? `?${queryString}` : ''}`, {}, true),
-        apiRequest('/faqs/categories/', {}, true),
-      ])
-
-      setFaqs(faqResponse.data || [])
-      setCategories(categoryResponse.data || [])
-    } catch (err) {
-      setError(err.message || 'Unable to load FAQs.')
-    } finally {
-      setLoading(false)
-    }
-  }, [search, selectedCategory])
-
+  // Fetch FAQs when search, category, or retry changes
   useEffect(() => {
-    fetchFAQs()
-  }, [fetchFAQs])
+    let isMounted = true
+
+    const loadFAQs = async () => {
+      try {
+        const params = new URLSearchParams()
+
+        if (search.trim()) {
+          params.append('search', search.trim())
+        }
+
+        if (selectedCategory) {
+          params.append('category', selectedCategory)
+        }
+
+        const queryString = params.toString()
+
+        const [faqResponse, categoryResponse] = await Promise.all([
+          apiRequest(`/faqs/${queryString ? `?${queryString}` : ''}`, {}, true),
+          apiRequest('/faqs/categories/', {}, true),
+        ])
+
+        if (!isMounted) return
+
+        setFaqs(faqResponse.data || [])
+        setCategories(categoryResponse.data || [])
+        setError('')
+      } catch (err) {
+        if (isMounted) {
+          setError(err.message || 'Unable to load FAQs.')
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false)
+        }
+      }
+    }
+
+    loadFAQs()
+
+    return () => {
+      isMounted = false
+    }
+  }, [search, selectedCategory, retryCount])
+
+  // Refresh FAQs
+  const handleRefresh = () => {
+    setLoading(true)
+    setError('')
+    setRetryCount((previous) => previous + 1)
+  }
 
   const toggleFAQ = (id) => {
     setExpandedFAQ((current) => current === id ? null : id)
@@ -82,7 +101,7 @@ function CustomerFAQs() {
 
         <button
           type="button"
-          onClick={fetchFAQs}
+          onClick={handleRefresh}
           disabled={loading}
           className="flex items-center justify-center gap-2 self-start rounded-xl border border-[#30333C] px-4 py-2.5 text-sm text-[#B8BAC3] transition hover:border-[#D4AF5A]/50 hover:text-[#E8CC83] disabled:opacity-50 sm:self-auto"
         >
@@ -131,7 +150,7 @@ function CustomerFAQs() {
 
           <button
             type="button"
-            onClick={fetchFAQs}
+            onClick={handleRefresh}
             className="mt-3 text-sm font-medium text-[#E8CC83] hover:underline"
           >
             Try Again
