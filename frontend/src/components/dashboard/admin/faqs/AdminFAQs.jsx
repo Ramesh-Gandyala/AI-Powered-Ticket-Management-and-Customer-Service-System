@@ -49,13 +49,13 @@ function AdminFAQs() {
             FAQ Management
           </h2>
 
-          <p className="mt-2 text-sm text-[#858995]">
+          <p className="mt-2 text-sm text-[#91A8C5]">
             Create, organize, edit and publish frequently asked questions.
           </p>
         </div>
 
         {loading && (
-          <p className="text-[#D4AF5A]">
+          <p className="text-[#4B9DFF]">
             Loading FAQs...
           </p>
         )}
@@ -71,23 +71,23 @@ function AdminFAQs() {
             {/* FAQ Statistics */}
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
 
-              <div className="rounded-2xl border border-[#30333C] bg-[#14161C] p-6">
-                <p className="text-sm text-[#858995]">Total FAQs</p>
+              <div className="rounded-2xl border border-[#243A5C] bg-[#0F1C31] p-6">
+                <p className="text-sm text-[#91A8C5]">Total FAQs</p>
                 <h3 className="mt-3 text-3xl font-bold text-white">
                   {faqs.length}
                 </h3>
               </div>
 
-              <div className="rounded-2xl border border-[#30333C] bg-[#14161C] p-6">
-                <p className="text-sm text-[#858995]">Published FAQs</p>
-                <h3 className="mt-3 text-3xl font-bold text-[#E8CC83]">
+              <div className="rounded-2xl border border-[#243A5C] bg-[#0F1C31] p-6">
+                <p className="text-sm text-[#91A8C5]">Published FAQs</p>
+                <h3 className="mt-3 text-3xl font-bold text-[#9CCBFF]">
                   {publishedFAQs.length}
                 </h3>
               </div>
 
-              <div className="rounded-2xl border border-[#30333C] bg-[#14161C] p-6">
-                <p className="text-sm text-[#858995]">Categories</p>
-                <h3 className="mt-3 text-3xl font-bold text-[#D4AF5A]">
+              <div className="rounded-2xl border border-[#243A5C] bg-[#0F1C31] p-6">
+                <p className="text-sm text-[#91A8C5]">Categories</p>
+                <h3 className="mt-3 text-3xl font-bold text-[#4B9DFF]">
                   {categories.length}
                 </h3>
               </div>
@@ -95,7 +95,7 @@ function AdminFAQs() {
             </div>
 
             {/* Published and Unpublished Tabs */}
-            <div className="rounded-2xl border border-[#30333C] bg-[#14161C] p-5">
+            <div className="rounded-2xl border border-[#243A5C] bg-[#0F1C31] p-5">
 
               <div className="flex flex-wrap gap-3">
 
@@ -104,8 +104,8 @@ function AdminFAQs() {
                   onClick={() => setActiveTab('PUBLISHED')}
                   className={`rounded-xl border px-5 py-3 text-sm font-semibold transition ${
                     activeTab === 'PUBLISHED'
-                      ? 'border-[#D4AF5A] bg-[#D4AF5A]/10 text-[#E8CC83]'
-                      : 'border-[#30333C] text-[#858995] hover:border-[#D4AF5A]/50 hover:text-white'
+                      ? 'border-[#4B9DFF] bg-[#4B9DFF]/10 text-[#9CCBFF]'
+                      : 'border-[#243A5C] text-[#91A8C5] hover:border-[#4B9DFF]/50 hover:text-white'
                   }`}
                 >
                   Published FAQs ({publishedFAQs.length})
@@ -116,8 +116,8 @@ function AdminFAQs() {
                   onClick={() => setActiveTab('UNPUBLISHED')}
                   className={`rounded-xl border px-5 py-3 text-sm font-semibold transition ${
                     activeTab === 'UNPUBLISHED'
-                      ? 'border-[#D4AF5A] bg-[#D4AF5A]/10 text-[#E8CC83]'
-                      : 'border-[#30333C] text-[#858995] hover:border-[#D4AF5A]/50 hover:text-white'
+                      ? 'border-[#4B9DFF] bg-[#4B9DFF]/10 text-[#9CCBFF]'
+                      : 'border-[#243A5C] text-[#91A8C5] hover:border-[#4B9DFF]/50 hover:text-white'
                   }`}
                 >
                   Unpublished FAQs ({unpublishedFAQs.length})
@@ -128,29 +128,29 @@ function AdminFAQs() {
             </div>
 
             {/* FAQ Records */}
-            <div className="overflow-hidden rounded-2xl border border-[#30333C] bg-[#14161C]">
+            <div className="overflow-hidden rounded-2xl border border-[#243A5C] bg-[#0F1C31]">
 
-              <div className="border-b border-[#30333C] p-5">
+              <div className="border-b border-[#243A5C] p-5">
                 <h3 className="text-lg font-semibold text-white">
                   {activeTab === 'PUBLISHED'
                     ? 'Published FAQs'
                     : 'Unpublished FAQs'}
                 </h3>
 
-                <p className="mt-1 text-sm text-[#858995]">
+                <p className="mt-1 text-sm text-[#91A8C5]">
                   {activeTab === 'PUBLISHED'
                     ? 'FAQs currently visible to Agents and Customers.'
                     : 'Draft FAQs visible only to Administrators.'}
                 </p>
               </div>
 
-              <div className="divide-y divide-[#30333C]">
+              <div className="divide-y divide-[#243A5C]">
 
                 {displayedFAQs.length > 0 ? (
                   displayedFAQs.map((faq) => (
                     <div
                       key={faq.id}
-                      className="p-5 transition hover:bg-[#1C1F27]/50"
+                      className="p-5 transition hover:bg-[#14243A]/50"
                     >
                       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
 
@@ -159,19 +159,19 @@ function AdminFAQs() {
                             {faq.question}
                           </h4>
 
-                          <p className="text-sm leading-6 text-[#B8BAC3]">
+                          <p className="text-sm leading-6 text-[#C1D2E8]">
                             {faq.answer}
                           </p>
 
-                          <p className="text-xs text-[#858995]">
+                          <p className="text-xs text-[#91A8C5]">
                             Category: {faq.category_name}
                           </p>
                         </div>
 
                         <span className={`inline-flex w-fit shrink-0 rounded-full border px-3 py-1 text-xs font-semibold ${
                           faq.is_published
-                            ? 'border-[#D4AF5A]/40 bg-[#D4AF5A]/10 text-[#E8CC83]'
-                            : 'border-[#858995]/40 bg-[#858995]/10 text-[#B8BAC3]'
+                            ? 'border-[#4B9DFF]/40 bg-[#4B9DFF]/10 text-[#9CCBFF]'
+                            : 'border-[#91A8C5]/40 bg-[#91A8C5]/10 text-[#C1D2E8]'
                         }`}>
                           {faq.is_published ? 'Published' : 'Unpublished'}
                         </span>
@@ -187,7 +187,7 @@ function AdminFAQs() {
                         : 'unpublished'} FAQs found.
                     </p>
 
-                    <p className="mt-2 text-sm text-[#858995]">
+                    <p className="mt-2 text-sm text-[#91A8C5]">
                       {activeTab === 'UNPUBLISHED'
                         ? 'New FAQs will appear here until they are published.'
                         : 'Published FAQs will appear here.'}

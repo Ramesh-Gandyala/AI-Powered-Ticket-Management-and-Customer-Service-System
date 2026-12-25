@@ -172,8 +172,8 @@ function AdminGlobalSearch() {
     <div className="relative w-full max-w-xs">
 
       {/* Search Input */}
-      <div className="flex items-center gap-2 rounded-xl border border-[#30333C] bg-[#14161C] px-3 py-2.5 transition focus-within:border-[#D4AF5A]/60 sm:px-4">
-        <Search size={18} className="shrink-0 text-[#B8BAC3]" />
+      <div className="flex items-center gap-2 rounded-xl border border-[#243A5C] bg-[#0F1C31] px-3 py-2.5 transition focus-within:border-[#4B9DFF]/60 sm:px-4">
+        <Search size={18} className="shrink-0 text-[#C1D2E8]" />
 
         <input
           type="text"
@@ -181,7 +181,7 @@ function AdminGlobalSearch() {
           onChange={(event) => setSearchTerm(event.target.value)}
           placeholder="Search Admin..."
           aria-label="Search Admin dashboard"
-          className="w-full min-w-0 bg-transparent text-sm text-white outline-none placeholder:text-[#858995]"
+          className="w-full min-w-0 bg-transparent text-sm text-white outline-none placeholder:text-[#91A8C5]"
         />
 
         {searchTerm && (
@@ -189,7 +189,7 @@ function AdminGlobalSearch() {
             type="button"
             onClick={() => setSearchTerm('')}
             aria-label="Clear search"
-            className="shrink-0 text-[#858995] transition hover:text-white"
+            className="shrink-0 text-[#91A8C5] transition hover:text-white"
           >
             <X size={17} />
           </button>
@@ -198,11 +198,11 @@ function AdminGlobalSearch() {
 
       {/* Search Results */}
       {searchTerm.trim().length >= 2 && (
-        <div className="absolute right-0 top-full z-50 mt-3 max-h-96 w-[min(90vw,380px)] overflow-y-auto rounded-2xl border border-[#30333C] bg-[#14161C] shadow-2xl shadow-black/50">
+        <div className="absolute right-0 top-full z-50 mt-3 max-h-96 w-[min(90vw,380px)] overflow-y-auto rounded-2xl border border-[#243A5C] bg-[#0F1C31] shadow-2xl shadow-black/50">
 
           {loading ? (
-            <div className="flex items-center justify-center gap-2 p-6 text-sm text-[#B8BAC3]">
-              <LoaderCircle size={17} className="animate-spin text-[#D4AF5A]" />
+            <div className="flex items-center justify-center gap-2 p-6 text-sm text-[#C1D2E8]">
+              <LoaderCircle size={17} className="animate-spin text-[#4B9DFF]" />
               Loading search data...
             </div>
           ) : error ? (
@@ -211,7 +211,7 @@ function AdminGlobalSearch() {
             </p>
           ) : filteredResults.length > 0 ? (
             <div className="p-2">
-              <p className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-[#858995]">
+              <p className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-[#91A8C5]">
                 Search Results ({filteredResults.length})
               </p>
 
@@ -220,26 +220,26 @@ function AdminGlobalSearch() {
                   key={result.id}
                   type="button"
                   onClick={() => handleResultClick(result.path)}
-                  className="w-full rounded-xl px-3 py-3 text-left transition hover:bg-[#1C1F27]"
+                  className="w-full rounded-xl px-3 py-3 text-left transition hover:bg-[#14243A]"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span className="truncate text-sm font-semibold text-white">
                       {result.title}
                     </span>
 
-                    <span className="shrink-0 rounded-md border border-[#D4AF5A]/30 bg-[#D4AF5A]/10 px-2 py-1 text-[10px] font-semibold text-[#E8CC83]">
+                    <span className="shrink-0 rounded-md border border-[#4B9DFF]/30 bg-[#4B9DFF]/10 px-2 py-1 text-[10px] font-semibold text-[#9CCBFF]">
                       {result.type}
                     </span>
                   </div>
 
-                  <p className="mt-1 truncate text-xs text-[#858995]">
+                  <p className="mt-1 truncate text-xs text-[#91A8C5]">
                     {result.description || 'No additional information'}
                   </p>
                 </button>
               ))}
             </div>
           ) : (
-            <p className="p-6 text-center text-sm text-[#858995]">
+            <p className="p-6 text-center text-sm text-[#91A8C5]">
               No matching records found.
             </p>
           )}

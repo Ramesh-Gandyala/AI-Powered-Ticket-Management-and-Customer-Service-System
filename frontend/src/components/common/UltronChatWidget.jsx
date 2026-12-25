@@ -67,7 +67,7 @@ function UltronChatWidget({ isOpen, onClose }) {
       <button
         type="button"
         onClick={() => setIsMinimized(false)}
-        className="fixed bottom-5 right-5 z-[100] flex items-center gap-3 rounded-full border border-[#D4AF5A]/50 bg-[#15171D] px-5 py-3 text-[#E8CC83] shadow-[0_8px_35px_rgba(0,0,0,0.5)] transition-all hover:border-[#E8CC83] hover:bg-[#202127]"
+        className="fixed bottom-5 right-5 z-[100] flex items-center gap-3 rounded-full border border-[#4B9DFF]/50 bg-[#0F1C31] px-5 py-3 text-[#9CCBFF] shadow-[0_8px_35px_rgba(0,0,0,0.5)] transition-all hover:border-[#9CCBFF] hover:bg-[#172A47]"
       >
         <Bot size={22} />
         <span className="text-sm font-semibold">ULTRON AI</span>
@@ -76,18 +76,18 @@ function UltronChatWidget({ isOpen, onClose }) {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-[100] flex h-[min(600px,calc(100dvh-40px))] w-[min(380px,calc(100vw-32px))] flex-col overflow-hidden rounded-2xl border border-[#D4AF5A]/40 bg-[#101116] shadow-[0_15px_60px_rgba(0,0,0,0.65)]">
+    <div className="fixed bottom-5 right-5 z-[100] flex h-[min(600px,calc(100dvh-40px))] w-[min(380px,calc(100vw-32px))] flex-col overflow-hidden rounded-2xl border border-[#4B9DFF]/40 bg-[#0A1424] shadow-[0_15px_60px_rgba(0,0,0,0.65)]">
 
       {/* Chat Header */}
-      <div className="flex items-center justify-between border-b border-[#30333C] bg-[#181A20] px-4 py-4">
+      <div className="flex items-center justify-between border-b border-[#243A5C] bg-[#11203A] px-4 py-4">
 
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D4AF5A]/40 bg-[#D4AF5A]/10">
-            <Bot size={23} className="text-[#E8CC83]" />
+          <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#4B9DFF]/40 bg-[#4B9DFF]/10">
+            <Bot size={23} className="text-[#9CCBFF]" />
           </div>
 
           <div>
-            <h3 className="text-sm font-bold tracking-wide text-[#E8CC83]">
+            <h3 className="text-sm font-bold tracking-wide text-[#9CCBFF]">
               ULTRON AI
             </h3>
 
@@ -102,7 +102,7 @@ function UltronChatWidget({ isOpen, onClose }) {
             type="button"
             onClick={() => setIsMinimized(true)}
             aria-label="Minimize chat"
-            className="rounded-lg p-2 text-[#B8BAC3] transition hover:bg-[#30333C] hover:text-white"
+            className="rounded-lg p-2 text-[#C1D2E8] transition hover:bg-[#243A5C] hover:text-white"
           >
             <Minus size={18} />
           </button>
@@ -111,7 +111,7 @@ function UltronChatWidget({ isOpen, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close chat"
-            className="rounded-lg p-2 text-[#B8BAC3] transition hover:bg-red-500/10 hover:text-red-400"
+            className="rounded-lg p-2 text-[#C1D2E8] transition hover:bg-red-500/10 hover:text-red-400"
           >
             <X size={18} />
           </button>
@@ -121,7 +121,7 @@ function UltronChatWidget({ isOpen, onClose }) {
       {/* Messages */}
       <div className="flex-1 space-y-4 overflow-y-auto p-4">
 
-        <div className="mb-3 text-center text-[10px] tracking-wider text-[#777C88]">
+        <div className="mb-3 text-center text-[10px] tracking-wider text-[#7D95B5]">
           ULTRON AI SUPPORT
         </div>
 
@@ -133,8 +133,8 @@ function UltronChatWidget({ isOpen, onClose }) {
             <div
               className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-6 ${
                 item.role === 'user'
-                  ? 'rounded-br-sm bg-[#8A713C] text-white'
-                  : 'rounded-bl-sm border border-[#30333C] bg-[#202127] text-[#E0E3E8]'
+                  ? 'rounded-br-sm bg-[#1763D8] text-white'
+                  : 'rounded-bl-sm border border-[#243A5C] bg-[#172A47] text-[#DCE8F8]'
               }`}
             >
               {item.text}
@@ -143,8 +143,8 @@ function UltronChatWidget({ isOpen, onClose }) {
         ))}
 
         {loading && (
-          <div className="flex items-center gap-2 text-xs text-[#B8BAC3]">
-            <LoaderCircle size={16} className="animate-spin text-[#D4AF5A]" />
+          <div className="flex items-center gap-2 text-xs text-[#C1D2E8]">
+            <LoaderCircle size={16} className="animate-spin text-[#4B9DFF]" />
             ULTRON is thinking...
           </div>
         )}
@@ -153,9 +153,9 @@ function UltronChatWidget({ isOpen, onClose }) {
       {/* Message Input */}
       <form
         onSubmit={handleSendMessage}
-        className="border-t border-[#30333C] bg-[#181A20] p-3"
+        className="border-t border-[#243A5C] bg-[#11203A] p-3"
       >
-        <div className="flex items-center gap-2 rounded-xl border border-[#454750] bg-[#0D0E12] px-3 py-2 focus-within:border-[#D4AF5A]/70">
+        <div className="flex items-center gap-2 rounded-xl border border-[#36527A] bg-[#070F1D] px-3 py-2 focus-within:border-[#4B9DFF]/70">
 
           <input
             type="text"
@@ -164,14 +164,14 @@ function UltronChatWidget({ isOpen, onClose }) {
             maxLength={2000}
             placeholder="Ask ULTRON anything..."
             disabled={loading}
-            className="min-w-0 flex-1 bg-transparent py-2 text-sm text-white outline-none placeholder:text-[#777C88] disabled:opacity-50"
+            className="min-w-0 flex-1 bg-transparent py-2 text-sm text-white outline-none placeholder:text-[#7D95B5] disabled:opacity-50"
           />
 
           <button
             type="submit"
             disabled={!message.trim() || loading}
             aria-label="Send message"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-r from-[#D4AF5A] to-[#A88743] text-[#111111] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-r from-[#4B9DFF] to-[#1C6FE8] text-[#050B16] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {loading ? (
               <LoaderCircle size={17} className="animate-spin" />
@@ -181,7 +181,7 @@ function UltronChatWidget({ isOpen, onClose }) {
           </button>
         </div>
 
-        <p className="mt-2 text-center text-[10px] text-[#777C88]">
+        <p className="mt-2 text-center text-[10px] text-[#7D95B5]">
           Please don't share passwords or sensitive personal information.
         </p>
       </form>

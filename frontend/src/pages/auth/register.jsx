@@ -135,10 +135,10 @@ function Register() {
   }
 
   const inputClass =
-    'w-full bg-transparent px-3 py-4 text-sm text-white outline-none placeholder:text-[#858995]'
+    'w-full bg-transparent px-3 py-4 text-sm text-white outline-none placeholder:text-[#91A8C5]'
 
   const fieldClass =
-    'flex items-center rounded-xl border border-[#30333C] bg-[#0B0C10] px-4 transition focus-within:border-[#D4AF5A] focus-within:shadow-[0_0_15px_rgba(212,175,90,0.12)]'
+    'flex items-center rounded-xl border border-[#243A5C] bg-[#070F1D] px-4 transition focus-within:border-[#4B9DFF] focus-within:shadow-[0_0_15px_rgba(75,157,255,0.12)]'
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-12">
@@ -146,23 +146,23 @@ function Register() {
       <div className="w-full max-w-xl">
 
         {/* Registration Card */}
-        <div className="relative overflow-hidden rounded-3xl border border-[#D4AF5A]/20 bg-[#14161C]/90 p-8 shadow-2xl backdrop-blur-xl sm:p-10">
+        <div className="relative overflow-hidden rounded-3xl border border-[#4B9DFF]/20 bg-[#0F1C31]/90 p-8 shadow-2xl backdrop-blur-xl sm:p-10">
 
           {/* Ambient Glow */}
-          <div className="absolute -right-20 -top-20 h-48 w-48 rounded-full bg-[#D4AF5A]/10 blur-3xl" />
+          <div className="absolute -right-20 -top-20 h-48 w-48 rounded-full bg-[#4B9DFF]/10 blur-3xl" />
 
           {/* Header */}
           <div className="relative mb-8 text-center">
 
-            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-[#D4AF5A]/40 bg-gradient-to-br from-[#D4AF5A] to-[#8D713A] shadow-lg shadow-[#D4AF5A]/20">
-              <Sparkles size={30} className="text-[#090A0D]" />
+            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-[#4B9DFF]/40 bg-gradient-to-br from-[#4B9DFF] to-[#1763D8] shadow-lg shadow-[#4B9DFF]/20">
+              <Sparkles size={30} className="text-[#050B16]" />
             </div>
 
             <h1 className="text-3xl font-bold tracking-tight text-white">
-              Create Your <span className="text-[#D4AF5A]">Account</span>
+              Create Your <span className="text-[#4B9DFF]">Account</span>
             </h1>
 
-            <p className="mt-3 text-sm text-[#B8BAC3]">
+            <p className="mt-3 text-sm text-[#C1D2E8]">
               Join our intelligent customer support platform.
             </p>
 
@@ -171,7 +171,7 @@ function Register() {
           {/* Google Signup */}
           <div className="relative mb-7">
 
-            <div className="flex justify-center rounded-xl border border-[#D4AF5A]/20 bg-[#1C1F27] p-3 transition duration-300 hover:border-[#D4AF5A]/50">
+            <div className="flex justify-center rounded-xl border border-[#4B9DFF]/20 bg-[#14243A] p-3 transition duration-300 hover:border-[#4B9DFF]/50">
               <GoogleLogin
                 onSuccess={handleGoogleSuccess}
                 onError={() => {
@@ -189,7 +189,7 @@ function Register() {
             </div>
 
             {googleLoading && (
-              <p className="mt-3 text-center text-sm text-[#E8CC83]">
+              <p className="mt-3 text-center text-sm text-[#9CCBFF]">
                 Creating your account with Google...
               </p>
             )}
@@ -204,13 +204,13 @@ function Register() {
 
           {/* Divider */}
           <div className="mb-7 flex items-center gap-4">
-            <div className="h-px flex-1 bg-[#30333C]" />
+            <div className="h-px flex-1 bg-[#243A5C]" />
 
-            <span className="text-xs font-medium tracking-widest text-[#858995]">
+            <span className="text-xs font-medium tracking-widest text-[#91A8C5]">
               OR REGISTER WITH EMAIL
             </span>
 
-            <div className="h-px flex-1 bg-[#30333C]" />
+            <div className="h-px flex-1 bg-[#243A5C]" />
           </div>
 
           {/* Registration Form */}
@@ -218,12 +218,12 @@ function Register() {
 
             {/* Username */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-[#E8CC83]">
+              <label className="mb-2 block text-sm font-medium text-[#9CCBFF]">
                 Username
               </label>
 
               <div className={fieldClass}>
-                <User size={19} className="shrink-0 text-[#A88743]" />
+                <User size={19} className="shrink-0 text-[#1C6FE8]" />
 
                 <input
                   type="text"
@@ -243,12 +243,12 @@ function Register() {
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
 
               <div>
-                <label className="mb-2 block text-sm font-medium text-[#E8CC83]">
+                <label className="mb-2 block text-sm font-medium text-[#9CCBFF]">
                   First Name
                 </label>
 
                 <div className={fieldClass}>
-                  <User size={19} className="shrink-0 text-[#A88743]" />
+                  <User size={19} className="shrink-0 text-[#1C6FE8]" />
 
                   <input
                     type="text"
@@ -265,12 +265,12 @@ function Register() {
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-medium text-[#E8CC83]">
+                <label className="mb-2 block text-sm font-medium text-[#9CCBFF]">
                   Last Name
                 </label>
 
                 <div className={fieldClass}>
-                  <User size={19} className="shrink-0 text-[#A88743]" />
+                  <User size={19} className="shrink-0 text-[#1C6FE8]" />
 
                   <input
                     type="text"
@@ -290,12 +290,12 @@ function Register() {
 
             {/* Email */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-[#E8CC83]">
+              <label className="mb-2 block text-sm font-medium text-[#9CCBFF]">
                 Email Address
               </label>
 
               <div className={fieldClass}>
-                <Mail size={19} className="shrink-0 text-[#A88743]" />
+                <Mail size={19} className="shrink-0 text-[#1C6FE8]" />
 
                 <input
                   type="email"
@@ -312,12 +312,12 @@ function Register() {
 
             {/* Phone Number */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-[#E8CC83]">
-                Phone Number <span className="text-[#858995]">(Optional)</span>
+              <label className="mb-2 block text-sm font-medium text-[#9CCBFF]">
+                Phone Number <span className="text-[#91A8C5]">(Optional)</span>
               </label>
 
               <div className={fieldClass}>
-                <Phone size={19} className="shrink-0 text-[#A88743]" />
+                <Phone size={19} className="shrink-0 text-[#1C6FE8]" />
 
                 <input
                   type="tel"
@@ -334,12 +334,12 @@ function Register() {
 
             {/* Password */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-[#E8CC83]">
+              <label className="mb-2 block text-sm font-medium text-[#9CCBFF]">
                 Password
               </label>
 
               <div className={fieldClass}>
-                <LockKeyhole size={19} className="shrink-0 text-[#A88743]" />
+                <LockKeyhole size={19} className="shrink-0 text-[#1C6FE8]" />
 
                 <input
                   type={showPassword ? 'text' : 'password'}
@@ -355,7 +355,7 @@ function Register() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-[#858995] transition hover:text-[#D4AF5A]"
+                  className="text-[#91A8C5] transition hover:text-[#4B9DFF]"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
@@ -365,12 +365,12 @@ function Register() {
 
             {/* Confirm Password */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-[#E8CC83]">
+              <label className="mb-2 block text-sm font-medium text-[#9CCBFF]">
                 Confirm Password
               </label>
 
               <div className={fieldClass}>
-                <LockKeyhole size={19} className="shrink-0 text-[#A88743]" />
+                <LockKeyhole size={19} className="shrink-0 text-[#1C6FE8]" />
 
                 <input
                   type={showConfirmPassword ? 'text' : 'password'}
@@ -388,7 +388,7 @@ function Register() {
                   onClick={() =>
                     setShowConfirmPassword(!showConfirmPassword)
                   }
-                  className="text-[#858995] transition hover:text-[#D4AF5A]"
+                  className="text-[#91A8C5] transition hover:text-[#4B9DFF]"
                   aria-label={
                     showConfirmPassword
                       ? 'Hide confirm password'
@@ -426,7 +426,7 @@ function Register() {
             <button
               type="submit"
               disabled={loading}
-              className="group flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-[#D4AF5A] via-[#E8CC83] to-[#A88743] py-4 font-semibold text-[#090A0D] shadow-lg shadow-[#D4AF5A]/10 transition duration-300 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(212,175,90,0.25)] disabled:cursor-not-allowed disabled:opacity-60"
+              className="group flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-[#4B9DFF] via-[#9CCBFF] to-[#1C6FE8] py-4 font-semibold text-[#050B16] shadow-lg shadow-[#4B9DFF]/10 transition duration-300 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(75,157,255,0.25)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? 'Creating Account...' : 'Create Account'}
 
@@ -441,13 +441,13 @@ function Register() {
           </form>
 
           {/* Login Link */}
-          <div className="relative mt-8 border-t border-[#30333C] pt-6 text-center">
+          <div className="relative mt-8 border-t border-[#243A5C] pt-6 text-center">
 
-            <p className="text-sm text-[#B8BAC3]">
+            <p className="text-sm text-[#C1D2E8]">
               Already have an account?{' '}
               <Link
                 to="/login"
-                className="font-semibold text-[#D4AF5A] transition hover:text-[#E8CC83]"
+                className="font-semibold text-[#4B9DFF] transition hover:text-[#9CCBFF]"
               >
                 Sign In
               </Link>
@@ -461,7 +461,7 @@ function Register() {
         <div className="mt-6 text-center">
           <Link
             to="/"
-            className="text-sm text-[#858995] transition hover:text-[#D4AF5A]"
+            className="text-sm text-[#91A8C5] transition hover:text-[#4B9DFF]"
           >
             ← Back to Home
           </Link>

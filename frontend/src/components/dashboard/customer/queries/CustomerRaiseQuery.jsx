@@ -60,44 +60,44 @@ function CustomerRaiseQuery() {
   }
 
   return (
-    <div className="min-h-full space-y-6 text-[#E8E9ED]">
+    <div className="min-h-full space-y-6 text-[#E4EEFB]">
 
       {/* Page Header */}
       <div>
         <button
           type="button"
           onClick={() => navigate('/customer/dashboard')}
-          className="mb-5 flex items-center gap-2 text-sm text-[#B8BAC3] transition hover:text-[#E8CC83]"
+          className="mb-5 flex items-center gap-2 text-sm text-[#C1D2E8] transition hover:text-[#9CCBFF]"
         >
           <ArrowLeft size={17} />
           Back to Overview
         </button>
 
-        <h1 className="text-2xl font-bold text-[#E8CC83] sm:text-3xl">
+        <h1 className="text-2xl font-bold text-[#9CCBFF] sm:text-3xl">
           Raise a Query
         </h1>
 
-        <p className="mt-2 text-sm text-[#858995]">
+        <p className="mt-2 text-sm text-[#91A8C5]">
           Describe your issue and our support team will assist you.
         </p>
       </div>
 
       {/* Query Form */}
-      <div className="w-full max-w-3xl rounded-2xl border border-[#30333C] bg-[#111318] p-5 shadow-[0_0_25px_rgba(212,175,90,0.04)] sm:p-8">
+      <div className="w-full max-w-3xl rounded-2xl border border-[#243A5C] bg-[#0C1729] p-5 shadow-[0_0_25px_rgba(75,157,255,0.04)] sm:p-8">
 
         {/* ULTRON Information */}
-        <div className="mb-7 flex items-start gap-3 rounded-xl border border-[#D4AF5A]/20 bg-[#D4AF5A]/5 p-4">
+        <div className="mb-7 flex items-start gap-3 rounded-xl border border-[#4B9DFF]/20 bg-[#4B9DFF]/5 p-4">
           <Sparkles
             size={21}
-            className="mt-0.5 shrink-0 text-[#D4AF5A]"
+            className="mt-0.5 shrink-0 text-[#4B9DFF]"
           />
 
           <div>
-            <h2 className="text-sm font-semibold text-[#E8CC83]">
+            <h2 className="text-sm font-semibold text-[#9CCBFF]">
               ULTRON AI Query Classification
             </h2>
 
-            <p className="mt-1 text-xs leading-5 text-[#B8BAC3]">
+            <p className="mt-1 text-xs leading-5 text-[#C1D2E8]">
               ULTRON will automatically analyse your query and determine
               its category when you submit it.
             </p>
@@ -110,7 +110,7 @@ function CustomerRaiseQuery() {
           <div>
             <label
               htmlFor="query"
-              className="mb-2 block text-sm font-medium text-[#E8E9ED]"
+              className="mb-2 block text-sm font-medium text-[#E4EEFB]"
             >
               Query Details
               <span className="ml-1 text-red-400">*</span>
@@ -125,10 +125,10 @@ function CustomerRaiseQuery() {
               placeholder="Please describe your issue in detail..."
               disabled={loading}
               required
-              className="w-full resize-y rounded-xl border border-[#30333C] bg-[#0B0C10] px-4 py-3 text-sm text-[#E8E9ED] outline-none transition placeholder:text-[#666B77] focus:border-[#D4AF5A] focus:ring-1 focus:ring-[#D4AF5A]/30 disabled:opacity-60"
+              className="w-full resize-y rounded-xl border border-[#243A5C] bg-[#070F1D] px-4 py-3 text-sm text-[#E4EEFB] outline-none transition placeholder:text-[#6D86A8] focus:border-[#4B9DFF] focus:ring-1 focus:ring-[#4B9DFF]/30 disabled:opacity-60"
             />
 
-            <p className="mt-2 text-xs text-[#858995]">
+            <p className="mt-2 text-xs text-[#91A8C5]">
               Please provide enough details to help our support team
               understand your issue.
             </p>
@@ -159,7 +159,7 @@ function CustomerRaiseQuery() {
             <button
               type="submit"
               disabled={loading || !query.trim()}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#D4AF5A]/40 bg-[#D4AF5A] px-6 py-3 text-sm font-semibold text-[#111318] transition hover:bg-[#E8CC83] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#4B9DFF]/40 bg-[#4B9DFF] px-6 py-3 text-sm font-semibold text-[#0C1729] transition hover:bg-[#9CCBFF] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
             >
               {loading ? (
                 'Submitting...'

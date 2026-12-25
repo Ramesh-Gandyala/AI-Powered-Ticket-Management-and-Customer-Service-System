@@ -55,7 +55,7 @@ function AdminSidebar({ isSidebarOpen, setIsSidebarOpen, onUltronClick }) {
 
       {/* Sidebar */}
       <aside
-        className={`fixed left-0 top-0 z-50 flex h-screen w-72 flex-col border-r border-[#30333C] bg-[#0B0C10] px-5 py-6 transition-transform duration-300 ${
+        className={`fixed left-0 top-0 z-50 flex h-screen w-72 flex-col border-r border-[#243A5C] bg-[#070F1D] px-5 py-6 transition-transform duration-300 ${
           isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
         } lg:translate-x-0`}
       >
@@ -64,16 +64,16 @@ function AdminSidebar({ isSidebarOpen, setIsSidebarOpen, onUltronClick }) {
         <div className="mb-10 flex items-center justify-between gap-3 px-2">
 
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#E8CC83] to-[#A88743] shadow-lg shadow-[#D4AF5A]/20">
-              <Headset size={24} className="text-[#090A0D]" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#9CCBFF] to-[#1C6FE8] shadow-lg shadow-[#4B9DFF]/20">
+              <Headset size={24} className="text-[#050B16]" />
             </div>
 
             <div>
               <h1 className="text-xl font-bold tracking-wide text-white">
-                TMS <span className="text-[#D4AF5A]">ADMIN</span>
+                TMS <span className="text-[#4B9DFF]">ADMIN</span>
               </h1>
 
-              <p className="text-xs tracking-wider text-[#858995]">
+              <p className="text-xs tracking-wider text-[#91A8C5]">
                 MANAGEMENT PANEL
               </p>
             </div>
@@ -82,7 +82,7 @@ function AdminSidebar({ isSidebarOpen, setIsSidebarOpen, onUltronClick }) {
           {/* Mobile Close Button */}
           <button
             onClick={() => setIsSidebarOpen(false)}
-            className="rounded-lg p-2 text-[#B8BAC3] hover:bg-[#1C1F27] hover:text-[#E8CC83] lg:hidden"
+            className="rounded-lg p-2 text-[#C1D2E8] hover:bg-[#14243A] hover:text-[#9CCBFF] lg:hidden"
             aria-label="Close sidebar"
           >
             <X size={21} />
@@ -92,7 +92,7 @@ function AdminSidebar({ isSidebarOpen, setIsSidebarOpen, onUltronClick }) {
 
         {/* Navigation Heading */}
         <div className="mb-4 px-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#858995]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#91A8C5]">
             Main Menu
           </p>
         </div>
@@ -115,16 +115,16 @@ function AdminSidebar({ isSidebarOpen, setIsSidebarOpen, onUltronClick }) {
                 onClick={() => handleNavigation(item.path)}
                 className={`group flex w-full items-center gap-4 rounded-xl px-4 py-3 text-left text-sm font-medium transition duration-300 ${
                   isActive
-                    ? 'border border-[#D4AF5A]/20 bg-[#D4AF5A]/10 text-[#E8CC83]'
-                    : 'text-[#B8BAC3] hover:bg-[#1C1F27] hover:text-[#E8CC83]'
+                    ? 'border border-[#4B9DFF]/20 bg-[#4B9DFF]/10 text-[#9CCBFF]'
+                    : 'text-[#C1D2E8] hover:bg-[#14243A] hover:text-[#9CCBFF]'
                 }`}
               >
                 <Icon
                   size={19}
                   className={
                     isActive
-                      ? 'text-[#D4AF5A]'
-                      : 'transition-colors group-hover:text-[#D4AF5A]'
+                      ? 'text-[#4B9DFF]'
+                      : 'transition-colors group-hover:text-[#4B9DFF]'
                   }
                 />
 
@@ -138,11 +138,11 @@ function AdminSidebar({ isSidebarOpen, setIsSidebarOpen, onUltronClick }) {
               onUltronClick()
               setIsSidebarOpen(false)
             }}
-            className="group flex w-full items-center gap-4 rounded-xl px-4 py-3 text-left text-sm font-medium text-[#B8BAC3] transition duration-300 hover:bg-[#D4AF5A]/10 hover:text-[#E8CC83]"
+            className="group flex w-full items-center gap-4 rounded-xl px-4 py-3 text-left text-sm font-medium text-[#C1D2E8] transition duration-300 hover:bg-[#4B9DFF]/10 hover:text-[#9CCBFF]"
           >
             <Bot
               size={19}
-              className="text-[#D4AF5A] transition-colors group-hover:text-[#E8CC83]"
+              className="text-[#4B9DFF] transition-colors group-hover:text-[#9CCBFF]"
             />
             <span>ULTRON AI</span>
           </button>
@@ -150,10 +150,10 @@ function AdminSidebar({ isSidebarOpen, setIsSidebarOpen, onUltronClick }) {
         </nav>
 
         {/* Logout */}
-        <div className="border-t border-[#30333C] pt-5">
+        <div className="border-t border-[#243A5C] pt-5">
           <button
             onClick={handleLogout}
-            className="flex w-full items-center gap-4 rounded-xl px-4 py-3 text-sm font-medium text-[#B8BAC3] transition duration-300 hover:bg-red-500/10 hover:text-red-400"
+            className="flex w-full items-center gap-4 rounded-xl px-4 py-3 text-sm font-medium text-[#C1D2E8] transition duration-300 hover:bg-red-500/10 hover:text-red-400"
           >
             <LogOut size={19} />
             Logout

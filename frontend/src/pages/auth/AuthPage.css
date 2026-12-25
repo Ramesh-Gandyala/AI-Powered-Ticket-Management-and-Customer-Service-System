@@ -1,0 +1,929 @@
+
+/* =========================================
+   AUTH PAGE — LIQUID LOGIN / SIGNUP
+========================================= */
+
+.lq {
+  --bg1: #0d2a6b;
+  --bg2: #1c4fb8;
+  --card: #f6f8fc;
+  --ink: #0e1a33;
+  --mute: #6b7690;
+  --line: #dde3ef;
+  --field: #eaeff8;
+  --blue: #1d4fc4;
+  --blue2: #2f6bff;
+  --bad: #e5484d;
+  --good: #1f9d57;
+
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+
+  background: radial-gradient(
+    circle at 20% 10%,
+    var(--bg2),
+    var(--bg1) 70%
+  );
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  .lq {
+    --bg1: #050d22;
+    --bg2: #10285c;
+    --card: #0f1830;
+    --ink: #eef2fb;
+    --mute: #8d9abb;
+    --line: #223158;
+    --field: #18254a;
+  }
+}
+
+/* =========================================
+   GLOBAL AUTH ELEMENTS
+========================================= */
+
+.lq * {
+  box-sizing: border-box;
+}
+
+.lq h1,
+.lq h2,
+.lq p {
+  margin: 0;
+}
+
+/* =========================================
+   MAIN AUTH CARD
+========================================= */
+
+.lq-wrap {
+  width: min(1000px, 100%);
+}
+
+.lq-card {
+  position: relative;
+  width: 100%;
+  height: min(640px, 92vh);
+  min-height: 620px;
+
+  background: var(--card);
+  border-radius: 22px;
+  overflow: hidden;
+
+  box-shadow: 0 40px 90px -20px rgba(0, 0, 0, 0.55);
+}
+
+/* Liquid Background SVG */
+.lq-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* =========================================
+   LEFT / RIGHT LIQUID PANELS
+========================================= */
+
+.lq-panel {
+  position: absolute;
+  inset: 0;
+  color: #fff;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.lq-pc {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.28s;
+}
+
+.lq-pc.out {
+  opacity: 0;
+}
+
+/* Panel Content */
+.lq-copy {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  padding: 34px 40px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.lq-card[data-mode="login"] .lq-copy {
+  left: 0;
+}
+
+.lq-card[data-mode="signup"] .lq-copy {
+  left: 64%;
+  width: 36%;
+  padding: 34px 36px 34px 20px;
+}
+
+/* Logo */
+.lq-logo {
+  position: absolute;
+  top: 28px;
+
+  font-weight: 700;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 15px;
+}
+
+.lq-logo i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+
+  background: #fff;
+  display: inline-block;
+
+  box-shadow: inset -5px -4px 0 #8fb3ff;
+}
+
+.lq-card[data-mode="login"] .lq-logo {
+  left: 40px;
+}
+
+.lq-card[data-mode="signup"] .lq-logo {
+  left: calc(64% + 20px);
+}
+
+/* Panel Heading */
+.lq-copy h2 {
+  font-size: clamp(26px, 3.4vw, 38px);
+  letter-spacing: -0.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1;
+  color: #fff;
+}
+
+.lq-tag {
+  margin-top: 10px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: #bcd2ff;
+}
+
+.lq-copy p {
+  margin-top: 14px;
+  max-width: 290px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #dbe7ff;
+}
+
+/* =========================================
+   FLOATING BLUE SPHERES
+========================================= */
+
+.lq-sphere {
+  position: absolute;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 32% 28%,
+    #a9c6ff 0,
+    #4d82f0 28%,
+    #1b48b8 62%,
+    #0c2a7a 100%
+  );
+
+  box-shadow:
+    inset -14px -18px 34px rgba(5, 20, 70, 0.55),
+    0 24px 40px -12px rgba(0, 10, 50, 0.6);
+
+  transition: left 1.1s cubic-bezier(0.65, 0, 0.35, 1);
+  animation: lq-float 7s ease-in-out infinite;
+}
+
+.lq-sphere::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+
+  background: repeating-radial-gradient(
+    ellipse at 50% 50%,
+    transparent 0 17px,
+    rgba(255, 255, 255, 0.12) 17px 18px
+  );
+
+  -webkit-mask: linear-gradient(115deg, #000, transparent 70%);
+  mask: linear-gradient(115deg, #000, transparent 70%);
+}
+
+/* Individual Sphere Sizes and Positions */
+.lq-s1 {
+  width: 150px;
+  height: 150px;
+  bottom: 40px;
+  left: 9%;
+}
+
+.lq-s2 {
+  width: 70px;
+  height: 70px;
+  bottom: 12px;
+  left: 10px;
+
+  animation-delay: -3s;
+  transition-duration: 1.3s;
+}
+
+.lq-s3 {
+  width: 46px;
+  height: 46px;
+  top: 12%;
+  left: 30%;
+
+  animation-delay: -5s;
+  transition-duration: 0.9s;
+}
+
+/* Sphere Movement During Signup Transition */
+.lq-card[data-pos="signup"] .lq-s1 {
+  left: calc(91% - 150px);
+}
+
+.lq-card[data-pos="signup"] .lq-s2 {
+  left: calc(100% - 80px);
+}
+
+.lq-card[data-pos="signup"] .lq-s3 {
+  left: calc(70% - 46px);
+}
+
+/* Sphere Floating Animation */
+@keyframes lq-float {
+  50% {
+    transform: translateY(-14px) translateX(6px);
+  }
+}
+
+/* =========================================
+   LOGIN / SIGNUP FORMS
+========================================= */
+
+.lq-form {
+  position: absolute;
+  z-index: 3;
+
+  top: 0;
+  bottom: 0;
+  width: 54%;
+  padding: 28px 56px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+
+  transition: opacity 0.25s, visibility 0.25s;
+}
+
+.lq-login {
+  right: 0;
+}
+
+.lq-signup {
+  left: 0;
+}
+
+/* Active Form */
+.lq-form.on {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Form Entry Animation */
+.lq-form.on > * {
+  animation: lq-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 60ms);
+}
+
+@keyframes lq-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* Form Heading */
+.lq-form h1 {
+  font-size: 26px;
+  letter-spacing: -0.4px;
+  color: var(--ink);
+}
+
+.lq-sub {
+  font-size: 13px;
+  color: var(--mute);
+  margin: 6px 0 14px !important;
+}
+
+/* =========================================
+   INPUT FIELDS
+========================================= */
+
+.lq-form label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mute);
+  margin-bottom: 5px;
+}
+
+.lq-f {
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.lq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 10px;
+}
+
+.lq-f input,
+.lq-f select {
+  width: 100%;
+  height: 40px;
+
+  border: 1.5px solid transparent;
+  background: var(--field);
+  border-radius: 10px;
+
+  padding: 0 12px;
+
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--ink);
+
+  outline: 0;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.lq-f input[type="password"],
+.lq-f input[name="password"],
+.lq-f input[name="confirm_password"] {
+  padding-right: 46px;
+}
+
+.lq-f input::placeholder {
+  color: var(--mute);
+  opacity: 0.7;
+}
+
+.lq-f input:focus,
+.lq-f select:focus {
+  border-color: var(--blue2);
+  box-shadow: 0 0 0 4px rgba(47, 107, 255, 0.16);
+}
+
+/* Password Visibility Button */
+.lq-eye {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+
+  border: 0;
+  background: none;
+  color: var(--mute);
+
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+
+  height: 28px;
+  padding: 0 6px;
+}
+
+/* =========================================
+   LINKS AND FORM MESSAGES
+========================================= */
+
+.lq-row {
+  display: flex;
+  justify-content: flex-end;
+  font-size: 12px;
+  margin: 0 0 12px;
+}
+
+.lq-row a,
+.lq-switch button {
+  color: var(--blue2);
+  font-weight: 600;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+}
+
+.lq-msg {
+  font-size: 12px;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 0 0 10px !important;
+  text-align: center;
+}
+
+.lq-bad {
+  color: var(--bad);
+  background: rgba(229, 72, 77, 0.1);
+}
+
+.lq-good {
+  color: var(--good);
+  background: rgba(31, 157, 87, 0.12);
+}
+
+.lq-note {
+  font-size: 12px;
+  color: var(--mute);
+  text-align: center;
+  margin-top: 6px !important;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.lq-btn {
+  position: relative;
+  overflow: hidden;
+
+  height: 44px;
+  width: 100%;
+
+  border: 0;
+  border-radius: 10px;
+
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.25s;
+}
+
+.lq-btn:active {
+  transform: scale(0.98);
+}
+
+.lq-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.lq-primary {
+  background: linear-gradient(135deg, var(--blue), var(--blue2));
+  color: #fff;
+
+  box-shadow: 0 10px 22px -8px rgba(29, 79, 196, 0.7);
+}
+
+/* Button Shine Effect */
+.lq-primary::before {
+  content: "";
+  position: absolute;
+
+  left: -60%;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+
+  transform: skewX(-20deg);
+  transition: left 0.6s;
+}
+
+.lq-primary:hover::before {
+  left: 120%;
+}
+
+/* =========================================
+   GOOGLE LOGIN AND FORM SWITCH
+========================================= */
+
+.lq-or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: var(--mute);
+  font-size: 11px;
+  margin: 12px 0;
+}
+
+.lq-or::before,
+.lq-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.lq-google {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.lq-switch {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--mute);
+}
+
+/* =========================================
+   BACK TO HOME
+========================================= */
+
+.lq-home {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.lq-home a {
+  color: #b9cdf5;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.lq-home a:hover {
+  color: #fff;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 760px) {
+  .lq-card {
+    height: auto;
+    min-height: 0;
+    padding-top: 130px;
+  }
+
+  .lq-bg {
+    display: none;
+  }
+
+  .lq-panel {
+    inset: 0 0 auto 0;
+    height: 130px;
+
+    background: linear-gradient(
+      135deg,
+      #1c4fb8,
+      #0d2a6b
+    );
+  }
+
+  .lq-copy {
+    width: 100% !important;
+    left: 0 !important;
+    padding: 0 24px 18px;
+    justify-content: flex-end;
+  }
+
+  .lq-copy p,
+  .lq-tag,
+  .lq-sphere,
+  .lq-logo {
+    display: none;
+  }
+
+  .lq-form {
+    position: relative;
+    width: 100%;
+
+    left: auto !important;
+    right: auto !important;
+
+    padding: 22px 20px;
+
+    display: none;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .lq-form.on {
+    display: flex;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .lq-sphere,
+  .lq-form.on > * {
+    animation: none;
+  }
+
+  .lq-sphere {
+    transition: none;
+  }
+}
+
+
+
+/* =========================================
+   SHARED LANDING / AUTH BACKGROUND EFFECTS
+========================================= */
+
+.landing-auth-environment {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: transparent !important;
+}
+
+/* Animated dark navy gradient */
+.landing-auth-environment::before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  z-index: 0;
+  pointer-events: none;
+
+    background:
+  radial-gradient(
+    ellipse at 15% 20%,
+    rgba(40, 123, 255, 0.32),
+    transparent 38%
+  ),
+  radial-gradient(
+    ellipse at 85% 25%,
+    rgba(117, 184, 255, 0.30),
+    transparent 40%
+  ),
+  radial-gradient(
+    ellipse at 50% 75%,
+    rgba(61, 145, 255, 0.24),
+    transparent 42%
+  ),
+  radial-gradient(
+    ellipse at 20% 90%,
+    rgba(185, 220, 255, 0.16),
+    transparent 38%
+  ),
+  linear-gradient(
+    135deg,
+    #030812,
+    #102747,
+    #07172D,
+    #16365B
+  );
+
+  background-size: 250% 250%;
+  animation: authGradientFlow 22s ease-in-out infinite alternate;
+}
+
+/* Background container */
+.landing-auth-background {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Floating orbs */
+.landing-auth-orb {
+  position: absolute;
+  z-index: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.landing-auth-orb-one {
+  width: 190px;
+  height: 190px;
+  top: 8%;
+  left: 8%;
+  background: radial-gradient(circle, rgba(117,184,255,0.30), transparent 70%);
+  animation: authOrbFloatOne 16s ease-in-out infinite alternate;
+}
+
+.landing-auth-orb-two {
+  width: 280px;
+  height: 280px;
+  right: 5%;
+  top: 12%;
+  background: radial-gradient(circle, rgba(255,255,255,0.16), transparent 70%);
+  animation: authOrbFloatTwo 20s ease-in-out infinite alternate;
+}
+
+.landing-auth-orb-three {
+  width: 230px;
+  height: 230px;
+  left: 25%;
+  bottom: 3%;
+  background: radial-gradient(circle, rgba(117,184,255,0.22), transparent 70%);
+  animation: authOrbFloatThree 18s ease-in-out infinite alternate;
+}
+
+.landing-auth-orb-four {
+  width: 150px;
+  height: 150px;
+  right: 20%;
+  bottom: 8%;
+  background: radial-gradient(circle, rgba(220,235,255,0.16), transparent 70%);
+  animation: authOrbFloatFour 14s ease-in-out infinite alternate;
+}
+
+/* Visible moving white and blue dots */
+.landing-auth-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 1;
+  filter: brightness(2.5);
+
+  background-image:
+    radial-gradient(circle, #FFFFFF 1.5px, transparent 4px),
+    radial-gradient(circle, #FFFFFF 1.5px, transparent 3.5px),
+    radial-gradient(circle, #75B8FF 1.5px, transparent 3.8px);
+
+  background-size: 95px 105px, 155px 165px, 210px 190px;
+  background-position: 20px 30px, 70px 90px, 120px 40px;
+
+  animation: authParticleMovement 28s ease-in-out infinite alternate;
+}
+
+/* Keep page content above background */
+.landing-auth-environment > .relative {
+  position: relative;
+  z-index: 3;
+}
+
+/* Authentication card remains above its background */
+.lq-wrap {
+  position: relative;
+  z-index: 3;
+}
+
+/* Animations */
+@keyframes authGradientFlow {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+@keyframes authParticleMovement {
+  0% {
+    background-position: 20px 30px, 70px 90px, 120px 40px;
+  }
+  25% {
+    background-position: 65px 75px, 15px 130px, 180px 90px;
+  }
+  50% {
+    background-position: 110px 15px, 130px 35px, 35px 160px;
+  }
+  75% {
+    background-position: 45px 120px, 175px 100px, 150px 15px;
+  }
+  100% {
+    background-position: 140px 45px, 30px 170px, 80px 110px;
+  }
+}
+
+@keyframes authOrbFloatOne {
+  to { transform: translate(90px, 65px) scale(1.15); }
+}
+
+@keyframes authOrbFloatTwo {
+  to { transform: translate(-100px, 75px) scale(0.9); }
+}
+
+@keyframes authOrbFloatThree {
+  to { transform: translate(75px, -85px) scale(1.2); }
+}
+
+@keyframes authOrbFloatFour {
+  to { transform: translate(-65px, -70px) scale(1.1); }
+}
+
+/* Responsive */
+@media (max-width: 760px) {
+  .landing-auth-orb-one {
+    width: 120px;
+    height: 120px;
+  }
+
+  .landing-auth-orb-two {
+    width: 180px;
+    height: 180px;
+  }
+
+  .landing-auth-orb-three {
+    width: 150px;
+    height: 150px;
+  }
+
+  .landing-auth-orb-four {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .landing-auth-environment::before,
+  .landing-auth-orb,
+  .landing-auth-particles {
+    animation: none !important;
+  }
+}
+
+
+
+/* =========================================
+   FULL LANDING PAGE BACKGROUND COVERAGE
+========================================= */
+
+.landing-full-page {
+  position: relative;
+  min-height: 100vh;
+  isolation: isolate;
+  background: #050B16 !important;
+}
+
+.landing-full-page > .landing-auth-background {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  min-height: 100%;
+}
+
+/* Keep every landing section transparent */
+.landing-full-page > .relative {
+  position: relative;
+  z-index: 3;
+}
+
+/* Prevent individual sections from hiding the shared background */
+.landing-full-page section {
+  background-color: transparent;
+}
+
+/* LANDING PAGE VIDEO BACKGROUND */
+
+.landing-video-background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Same background theme as the home page */
+.lq.lq-theme {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 10%, rgba(20,80,170,.55), transparent 45%),
+    radial-gradient(circle at 0% 100%, rgba(20,130,180,.25), transparent 40%),
+    linear-gradient(rgba(120,170,230,.05) 1px, transparent 1px) 0 0 / 70px 70px,
+    linear-gradient(90deg, rgba(120,170,230,.05) 1px, transparent 1px) 0 0 / 70px 70px,
+    #07172D;
+}

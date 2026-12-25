@@ -119,15 +119,15 @@ function AgentPendingQueries() {
   }
 
   return (
-    <div className="min-h-screen bg-[#090A0D] p-6 text-white md:p-8">
+    <div className="min-h-screen bg-[#050B16] p-6 text-white md:p-8">
 
       {/* Header */}
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#E8CC83]">
+          <h1 className="text-2xl font-bold text-[#9CCBFF]">
             Pending Queries
           </h1>
-          <p className="mt-2 text-sm text-[#858995]">
+          <p className="mt-2 text-sm text-[#91A8C5]">
             Review customer queries and convert them into tickets.
           </p>
         </div>
@@ -136,7 +136,7 @@ function AgentPendingQueries() {
           type="button"
           onClick={handleRefresh}
           disabled={refreshing || loading}
-          className="flex items-center gap-2 rounded-xl border border-[#D4AF5A]/30 bg-[#D4AF5A]/10 px-4 py-2.5 text-sm text-[#E8CC83] transition hover:bg-[#D4AF5A]/20 disabled:opacity-50"
+          className="flex items-center gap-2 rounded-xl border border-[#4B9DFF]/30 bg-[#4B9DFF]/10 px-4 py-2.5 text-sm text-[#9CCBFF] transition hover:bg-[#4B9DFF]/20 disabled:opacity-50"
         >
           <RefreshCw
             size={16}
@@ -155,15 +155,15 @@ function AgentPendingQueries() {
               <h2 className="font-semibold text-green-300">
                 Ticket Created Successfully
               </h2>
-              <p className="mt-1 text-sm text-[#B8BAC3]">
+              <p className="mt-1 text-sm text-[#C1D2E8]">
                 Ticket ID:{' '}
                 <span className="font-semibold text-white">
                   {ticketResult.ticketId}
                 </span>
               </p>
-              <p className="mt-1 text-sm text-[#B8BAC3]">
+              <p className="mt-1 text-sm text-[#C1D2E8]">
                 Category:{' '}
-                <span className="text-[#E8CC83]">
+                <span className="text-[#9CCBFF]">
                   {ticketResult.category}
                 </span>
               </p>
@@ -182,7 +182,7 @@ function AgentPendingQueries() {
           <button
             type="button"
             onClick={handleRetry}
-            className="mt-3 text-sm text-[#E8CC83] hover:underline"
+            className="mt-3 text-sm text-[#9CCBFF] hover:underline"
           >
             Try Again
           </button>
@@ -191,50 +191,50 @@ function AgentPendingQueries() {
 
       {/* Loading */}
       {loading ? (
-        <div className="flex items-center justify-center rounded-2xl border border-[#30333C] bg-[#111319] py-20">
-          <LoaderCircle className="mr-3 animate-spin text-[#D4AF5A]" />
-          <span className="text-[#B8BAC3]">
+        <div className="flex items-center justify-center rounded-2xl border border-[#243A5C] bg-[#0C1729] py-20">
+          <LoaderCircle className="mr-3 animate-spin text-[#4B9DFF]" />
+          <span className="text-[#C1D2E8]">
             Loading pending queries...
           </span>
         </div>
       ) : !error && queries.length === 0 ? (
-        <div className="rounded-2xl border border-[#30333C] bg-[#111319] py-20 text-center">
+        <div className="rounded-2xl border border-[#243A5C] bg-[#0C1729] py-20 text-center">
           <MessageSquare
             size={42}
-            className="mx-auto mb-4 text-[#858995]"
+            className="mx-auto mb-4 text-[#91A8C5]"
           />
           <h2 className="text-lg font-semibold text-white">
             No Pending Queries
           </h2>
-          <p className="mt-2 text-sm text-[#858995]">
+          <p className="mt-2 text-sm text-[#91A8C5]">
             New customer queries will appear here.
           </p>
         </div>
       ) : (
         !error && (
-          <div className="overflow-hidden rounded-2xl border border-[#30333C] bg-[#111319]">
-            <div className="border-b border-[#30333C] px-5 py-4">
+          <div className="overflow-hidden rounded-2xl border border-[#243A5C] bg-[#0C1729]">
+            <div className="border-b border-[#243A5C] px-5 py-4">
               <h2 className="font-semibold text-white">
                 Customer Queries
-                <span className="ml-2 rounded-full bg-[#D4AF5A]/10 px-2.5 py-1 text-xs text-[#E8CC83]">
+                <span className="ml-2 rounded-full bg-[#4B9DFF]/10 px-2.5 py-1 text-xs text-[#9CCBFF]">
                   {queries.length}
                 </span>
               </h2>
             </div>
 
-            <div className="divide-y divide-[#30333C]">
+            <div className="divide-y divide-[#243A5C]">
               {queries.map((query) => (
                 <div
                   key={query.id}
-                  className="flex flex-col gap-4 p-5 transition hover:bg-[#171A21] md:flex-row md:items-center md:justify-between"
+                  className="flex flex-col gap-4 p-5 transition hover:bg-[#11203A] md:flex-row md:items-center md:justify-between"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="mb-2 flex flex-wrap items-center gap-3">
-                      <span className="rounded-lg border border-[#D4AF5A]/30 bg-[#D4AF5A]/10 px-3 py-1 text-xs font-medium text-[#E8CC83]">
+                      <span className="rounded-lg border border-[#4B9DFF]/30 bg-[#4B9DFF]/10 px-3 py-1 text-xs font-medium text-[#9CCBFF]">
                         {query.category}
                       </span>
 
-                      <span className="text-xs text-[#858995]">
+                      <span className="text-xs text-[#91A8C5]">
                         Query #{query.id}
                       </span>
                     </div>
@@ -243,15 +243,15 @@ function AgentPendingQueries() {
                       {query.submitted_by_name || 'Customer'}
                     </h3>
 
-                    <p className="mt-1 text-sm text-[#858995]">
+                    <p className="mt-1 text-sm text-[#91A8C5]">
                       {query.submitted_by_email || 'Email unavailable'}
                     </p>
 
-                    <p className="mt-3 line-clamp-2 text-sm text-[#B8BAC3]">
+                    <p className="mt-3 line-clamp-2 text-sm text-[#C1D2E8]">
                       {query.query}
                     </p>
 
-                    <p className="mt-2 text-xs text-[#858995]">
+                    <p className="mt-2 text-xs text-[#91A8C5]">
                       Submitted: {formatDate(query.created_at)}
                     </p>
                   </div>
@@ -262,7 +262,7 @@ function AgentPendingQueries() {
                       setSelectedQuery(query)
                       setActionError('')
                     }}
-                    className="flex shrink-0 items-center justify-center gap-2 rounded-xl border border-[#D4AF5A]/30 bg-[#D4AF5A]/10 px-5 py-3 text-sm font-medium text-[#E8CC83] transition hover:bg-[#D4AF5A]/20"
+                    className="flex shrink-0 items-center justify-center gap-2 rounded-xl border border-[#4B9DFF]/30 bg-[#4B9DFF]/10 px-5 py-3 text-sm font-medium text-[#9CCBFF] transition hover:bg-[#4B9DFF]/20"
                   >
                     <Eye size={17} />
                     View Query
@@ -277,14 +277,14 @@ function AgentPendingQueries() {
       {/* Query Details Modal */}
       {selectedQuery && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
-          <div className="w-full max-w-2xl rounded-2xl border border-[#30333C] bg-[#111319] shadow-2xl">
+          <div className="w-full max-w-2xl rounded-2xl border border-[#243A5C] bg-[#0C1729] shadow-2xl">
 
-            <div className="flex items-center justify-between border-b border-[#30333C] p-5">
+            <div className="flex items-center justify-between border-b border-[#243A5C] p-5">
               <div>
-                <h2 className="text-lg font-bold text-[#E8CC83]">
+                <h2 className="text-lg font-bold text-[#9CCBFF]">
                   Query Details
                 </h2>
-                <p className="mt-1 text-xs text-[#858995]">
+                <p className="mt-1 text-xs text-[#91A8C5]">
                   Query #{selectedQuery.id}
                 </p>
               </div>
@@ -292,7 +292,7 @@ function AgentPendingQueries() {
               <button
                 type="button"
                 onClick={() => setSelectedQuery(null)}
-                className="rounded-lg p-2 text-[#858995] transition hover:bg-[#252832] hover:text-white"
+                className="rounded-lg p-2 text-[#91A8C5] transition hover:bg-[#1B304B] hover:text-white"
               >
                 <X size={20} />
               </button>
@@ -301,8 +301,8 @@ function AgentPendingQueries() {
             <div className="space-y-5 p-6">
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-xl border border-[#30333C] bg-[#090A0D] p-4">
-                  <div className="mb-2 flex items-center gap-2 text-xs text-[#858995]">
+                <div className="rounded-xl border border-[#243A5C] bg-[#050B16] p-4">
+                  <div className="mb-2 flex items-center gap-2 text-xs text-[#91A8C5]">
                     <UserRound size={15} />
                     Customer
                   </div>
@@ -311,8 +311,8 @@ function AgentPendingQueries() {
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[#30333C] bg-[#090A0D] p-4">
-                  <div className="mb-2 flex items-center gap-2 text-xs text-[#858995]">
+                <div className="rounded-xl border border-[#243A5C] bg-[#050B16] p-4">
+                  <div className="mb-2 flex items-center gap-2 text-xs text-[#91A8C5]">
                     <Mail size={15} />
                     Email
                   </div>
@@ -321,18 +321,18 @@ function AgentPendingQueries() {
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[#30333C] bg-[#090A0D] p-4">
-                  <div className="mb-2 flex items-center gap-2 text-xs text-[#858995]">
+                <div className="rounded-xl border border-[#243A5C] bg-[#050B16] p-4">
+                  <div className="mb-2 flex items-center gap-2 text-xs text-[#91A8C5]">
                     <Ticket size={15} />
                     Category
                   </div>
-                  <p className="text-sm font-medium text-[#E8CC83]">
+                  <p className="text-sm font-medium text-[#9CCBFF]">
                     {selectedQuery.category}
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[#30333C] bg-[#090A0D] p-4">
-                  <div className="mb-2 flex items-center gap-2 text-xs text-[#858995]">
+                <div className="rounded-xl border border-[#243A5C] bg-[#050B16] p-4">
+                  <div className="mb-2 flex items-center gap-2 text-xs text-[#91A8C5]">
                     <Calendar size={15} />
                     Submitted
                   </div>
@@ -343,10 +343,10 @@ function AgentPendingQueries() {
               </div>
 
               <div>
-                <h3 className="mb-3 text-sm font-semibold text-[#E8CC83]">
+                <h3 className="mb-3 text-sm font-semibold text-[#9CCBFF]">
                   Customer Query
                 </h3>
-                <div className="whitespace-pre-wrap rounded-xl border border-[#30333C] bg-[#090A0D] p-5 text-sm leading-7 text-[#C0C5CE]">
+                <div className="whitespace-pre-wrap rounded-xl border border-[#243A5C] bg-[#050B16] p-5 text-sm leading-7 text-[#BCD2F0]">
                   {selectedQuery.query}
                 </div>
               </div>
@@ -361,7 +361,7 @@ function AgentPendingQueries() {
                 <button
                   type="button"
                   onClick={() => setSelectedQuery(null)}
-                  className="rounded-xl border border-[#30333C] px-5 py-3 text-sm text-[#B8BAC3] transition hover:bg-[#252832]"
+                  className="rounded-xl border border-[#243A5C] px-5 py-3 text-sm text-[#C1D2E8] transition hover:bg-[#1B304B]"
                 >
                   Close
                 </button>
@@ -370,7 +370,7 @@ function AgentPendingQueries() {
                   type="button"
                   onClick={handleCreateTicket}
                   disabled={creatingTicket}
-                  className="flex items-center justify-center gap-2 rounded-xl bg-[#D4AF5A] px-5 py-3 text-sm font-semibold text-[#090A0D] transition hover:bg-[#E8CC83] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex items-center justify-center gap-2 rounded-xl bg-[#4B9DFF] px-5 py-3 text-sm font-semibold text-[#050B16] transition hover:bg-[#9CCBFF] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {creatingTicket ? (
                     <>

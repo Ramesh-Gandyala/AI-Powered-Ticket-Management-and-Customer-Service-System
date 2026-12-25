@@ -157,20 +157,20 @@ function AgentOverview() {
 
       {/* Page Heading */}
       <div>
-        <h1 className="text-3xl font-bold text-[#D4AF5A]">
+        <h1 className="text-3xl font-bold text-[#4B9DFF]">
           Agent Overview
         </h1>
 
-        <p className="mt-2 text-sm text-[#B8BAC3]">
+        <p className="mt-2 text-sm text-[#C1D2E8]">
           Monitor your assigned tickets and support activities.
         </p>
       </div>
 
       {/* Loading State */}
       {loading && (
-        <div className="flex items-center justify-center rounded-2xl border border-[#30333C] bg-[#14161C] p-12">
-          <RefreshCw size={22} className="animate-spin text-[#D4AF5A]" />
-          <span className="ml-3 text-sm text-[#B8BAC3]">
+        <div className="flex items-center justify-center rounded-2xl border border-[#243A5C] bg-[#0F1C31] p-12">
+          <RefreshCw size={22} className="animate-spin text-[#4B9DFF]" />
+          <span className="ml-3 text-sm text-[#C1D2E8]">
             Loading dashboard statistics...
           </span>
         </div>
@@ -184,7 +184,7 @@ function AgentOverview() {
           <button
             type="button"
             onClick={handleStatsRetry}
-            className="mt-4 flex items-center gap-2 rounded-lg border border-[#D4AF5A]/40 px-4 py-2 text-sm font-medium text-[#E8CC83] transition hover:bg-[#D4AF5A]/10"
+            className="mt-4 flex items-center gap-2 rounded-lg border border-[#4B9DFF]/40 px-4 py-2 text-sm font-medium text-[#9CCBFF] transition hover:bg-[#4B9DFF]/10"
           >
             <RefreshCw size={15} />
             Try Again
@@ -206,16 +206,16 @@ function AgentOverview() {
                 key={card.title}
                 onClick={() => handleCardClick(card.status)}
                 aria-pressed={isSelected}
-                className={`group rounded-2xl border bg-gradient-to-br from-[#181A21] to-[#101116] p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#D4AF5A]/50 hover:shadow-[0_8px_30px_rgba(212,175,90,0.08)] ${
+                className={`group rounded-2xl border bg-gradient-to-br from-[#11203A] to-[#0A1424] p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#4B9DFF]/50 hover:shadow-[0_8px_30px_rgba(75,157,255,0.08)] ${
                   isSelected
-                    ? 'border-[#D4AF5A] shadow-[0_0_20px_rgba(212,175,90,0.12)]'
-                    : 'border-[#30333C]'
+                    ? 'border-[#4B9DFF] shadow-[0_0_20px_rgba(75,157,255,0.12)]'
+                    : 'border-[#243A5C]'
                 }`}
               >
                 <div className="flex items-center justify-between">
 
                   <div>
-                    <p className="text-sm font-medium text-[#B8BAC3]">
+                    <p className="text-sm font-medium text-[#C1D2E8]">
                       {card.title}
                     </p>
 
@@ -224,13 +224,13 @@ function AgentOverview() {
                     </h2>
                   </div>
 
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#D4AF5A]/30 bg-[#D4AF5A]/10 transition group-hover:bg-[#D4AF5A]/20">
-                    <Icon size={23} className="text-[#D4AF5A]" />
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#4B9DFF]/30 bg-[#4B9DFF]/10 transition group-hover:bg-[#4B9DFF]/20">
+                    <Icon size={23} className="text-[#4B9DFF]" />
                   </div>
 
                 </div>
 
-                <p className="mt-4 text-xs text-[#D4AF5A]">
+                <p className="mt-4 text-xs text-[#4B9DFF]">
                   {isSelected ? 'Selected — click to clear' : 'Click to view tickets'}
                 </p>
               </button>
@@ -242,7 +242,7 @@ function AgentOverview() {
 
       {/* Selected Ticket List */}
       {!loading && !error && selectedStatus && (
-        <div className="rounded-2xl border border-[#30333C] bg-[#14161C] p-5 sm:p-6">
+        <div className="rounded-2xl border border-[#243A5C] bg-[#0F1C31] p-5 sm:p-6">
 
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -254,7 +254,7 @@ function AgentOverview() {
                     )?.title}
               </h2>
 
-              <p className="mt-1 text-sm text-[#858995]">
+              <p className="mt-1 text-sm text-[#91A8C5]">
                 {filteredTickets.length} ticket(s) found
               </p>
             </div>
@@ -262,7 +262,7 @@ function AgentOverview() {
             <button
               type="button"
               onClick={() => setSelectedStatus(null)}
-              className="flex items-center gap-2 rounded-lg border border-[#30333C] px-3 py-2 text-sm text-[#B8BAC3] transition hover:border-[#D4AF5A]/50 hover:text-[#E8CC83]"
+              className="flex items-center gap-2 rounded-lg border border-[#243A5C] px-3 py-2 text-sm text-[#C1D2E8] transition hover:border-[#4B9DFF]/50 hover:text-[#9CCBFF]"
             >
               <X size={15} />
               Close
@@ -270,8 +270,8 @@ function AgentOverview() {
           </div>
 
           {ticketsLoading && (
-            <div className="flex items-center justify-center p-8 text-[#B8BAC3]">
-              <RefreshCw size={19} className="mr-3 animate-spin text-[#D4AF5A]" />
+            <div className="flex items-center justify-center p-8 text-[#C1D2E8]">
+              <RefreshCw size={19} className="mr-3 animate-spin text-[#4B9DFF]" />
               Loading tickets...
             </div>
           )}
@@ -283,7 +283,7 @@ function AgentOverview() {
               <button
                 type="button"
                 onClick={handleTicketsRetry}
-                className="mt-3 flex items-center gap-2 text-sm text-[#E8CC83]"
+                className="mt-3 flex items-center gap-2 text-sm text-[#9CCBFF]"
               >
                 <RefreshCw size={14} />
                 Try Again
@@ -292,7 +292,7 @@ function AgentOverview() {
           )}
 
           {!ticketsLoading && !ticketsError && filteredTickets.length === 0 && (
-            <p className="py-8 text-center text-sm text-[#858995]">
+            <p className="py-8 text-center text-sm text-[#91A8C5]">
               No tickets found for this selection.
             </p>
           )}
@@ -301,7 +301,7 @@ function AgentOverview() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[650px] text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#30333C] text-[#858995]">
+                  <tr className="border-b border-[#243A5C] text-[#91A8C5]">
                     <th className="px-4 py-3">Ticket ID</th>
                     <th className="px-4 py-3">Category</th>
                     <th className="px-4 py-3">Customer</th>
@@ -314,27 +314,27 @@ function AgentOverview() {
                   {filteredTickets.map((ticket) => (
                     <tr
                       key={ticket.id}
-                      className="border-b border-[#30333C]/70 transition hover:bg-[#1C1F27]"
+                      className="border-b border-[#243A5C]/70 transition hover:bg-[#14243A]"
                     >
-                      <td className="px-4 py-4 font-medium text-[#E8CC83]">
+                      <td className="px-4 py-4 font-medium text-[#9CCBFF]">
                         {ticket.ticket_id}
                       </td>
 
-                      <td className="px-4 py-4 text-[#B8BAC3]">
+                      <td className="px-4 py-4 text-[#C1D2E8]">
                         {ticket.category}
                       </td>
 
-                      <td className="px-4 py-4 text-[#B8BAC3]">
+                      <td className="px-4 py-4 text-[#C1D2E8]">
                         {ticket.customer_name || 'Not available'}
                       </td>
 
                       <td className="px-4 py-4">
-                        <span className="rounded-full border border-[#D4AF5A]/20 bg-[#D4AF5A]/10 px-3 py-1 text-xs text-[#E8CC83]">
+                        <span className="rounded-full border border-[#4B9DFF]/20 bg-[#4B9DFF]/10 px-3 py-1 text-xs text-[#9CCBFF]">
                           {ticket.status.replace('_', ' ')}
                         </span>
                       </td>
 
-                      <td className="px-4 py-4 text-[#858995]">
+                      <td className="px-4 py-4 text-[#91A8C5]">
                         {ticket.created_at
                           ? new Date(ticket.created_at).toLocaleDateString()
                           : '—'}

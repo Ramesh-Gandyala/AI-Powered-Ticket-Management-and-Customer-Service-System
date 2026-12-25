@@ -16,13 +16,13 @@ const getCategoryName = (category) => {
 
 const getStatusStyle = (status) => {
   const styles = {
-    OPEN: 'border-[#D4AF5A]/40 bg-[#D4AF5A]/10 text-[#E8CC83]',
-    IN_PROGRESS: 'border-[#B8BAC3]/40 bg-[#B8BAC3]/10 text-[#D1D3D9]',
-    RESOLVED: 'border-[#D4AF5A]/40 bg-[#D4AF5A]/20 text-[#E8CC83]',
-    CLOSED: 'border-[#858995]/40 bg-[#858995]/10 text-[#B8BAC3]',
+    OPEN: 'border-[#4B9DFF]/40 bg-[#4B9DFF]/10 text-[#9CCBFF]',
+    IN_PROGRESS: 'border-[#C1D2E8]/40 bg-[#C1D2E8]/10 text-[#D0DFF0]',
+    RESOLVED: 'border-[#4B9DFF]/40 bg-[#4B9DFF]/20 text-[#9CCBFF]',
+    CLOSED: 'border-[#91A8C5]/40 bg-[#91A8C5]/10 text-[#C1D2E8]',
   }
 
-  return styles[status] || 'border-[#30333C] text-[#B8BAC3]'
+  return styles[status] || 'border-[#243A5C] text-[#C1D2E8]'
 }
 
 function AdminTickets() {
@@ -108,14 +108,14 @@ function AdminTickets() {
             Ticket Management
           </h2>
 
-          <p className="mt-2 text-sm text-[#858995]">
+          <p className="mt-2 text-sm text-[#91A8C5]">
             Manage, monitor and track all customer support tickets.
           </p>
         </div>
 
         {/* Loading Message */}
         {loading && (
-          <p className="text-[#D4AF5A]">
+          <p className="text-[#4B9DFF]">
             Loading tickets...
           </p>
         )}
@@ -133,53 +133,53 @@ function AdminTickets() {
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
 
               {/* Total Tickets */}
-              <div className="rounded-2xl border border-[#30333C] bg-gradient-to-br from-[#1C1F27] to-[#111319] p-6 shadow-lg transition duration-300 hover:border-[#D4AF5A]/50">
-                <p className="text-sm font-medium text-[#858995]">
+              <div className="rounded-2xl border border-[#243A5C] bg-gradient-to-br from-[#14243A] to-[#0C1729] p-6 shadow-lg transition duration-300 hover:border-[#4B9DFF]/50">
+                <p className="text-sm font-medium text-[#91A8C5]">
                   Total Tickets
                 </p>
                 <h3 className="mt-3 text-3xl font-bold text-white">
                   {totalTickets}
                 </h3>
-                <p className="mt-2 text-xs text-[#B8BAC3]">
+                <p className="mt-2 text-xs text-[#C1D2E8]">
                   All registered tickets
                 </p>
               </div>
 
               {/* Open Tickets */}
-              <div className="rounded-2xl border border-[#30333C] bg-gradient-to-br from-[#1C1F27] to-[#111319] p-6 shadow-lg transition duration-300 hover:border-[#D4AF5A]/50">
-                <p className="text-sm font-medium text-[#858995]">
+              <div className="rounded-2xl border border-[#243A5C] bg-gradient-to-br from-[#14243A] to-[#0C1729] p-6 shadow-lg transition duration-300 hover:border-[#4B9DFF]/50">
+                <p className="text-sm font-medium text-[#91A8C5]">
                   Open Tickets
                 </p>
-                <h3 className="mt-3 text-3xl font-bold text-[#E8CC83]">
+                <h3 className="mt-3 text-3xl font-bold text-[#9CCBFF]">
                   {openTickets}
                 </h3>
-                <p className="mt-2 text-xs text-[#B8BAC3]">
+                <p className="mt-2 text-xs text-[#C1D2E8]">
                   Awaiting action
                 </p>
               </div>
 
               {/* In Progress Tickets */}
-              <div className="rounded-2xl border border-[#30333C] bg-gradient-to-br from-[#1C1F27] to-[#111319] p-6 shadow-lg transition duration-300 hover:border-[#D4AF5A]/50">
-                <p className="text-sm font-medium text-[#858995]">
+              <div className="rounded-2xl border border-[#243A5C] bg-gradient-to-br from-[#14243A] to-[#0C1729] p-6 shadow-lg transition duration-300 hover:border-[#4B9DFF]/50">
+                <p className="text-sm font-medium text-[#91A8C5]">
                   In Progress
                 </p>
                 <h3 className="mt-3 text-3xl font-bold text-white">
                   {inProgressTickets}
                 </h3>
-                <p className="mt-2 text-xs text-[#B8BAC3]">
+                <p className="mt-2 text-xs text-[#C1D2E8]">
                   Currently being handled
                 </p>
               </div>
 
               {/* Resolved Tickets */}
-              <div className="rounded-2xl border border-[#30333C] bg-gradient-to-br from-[#1C1F27] to-[#111319] p-6 shadow-lg transition duration-300 hover:border-[#D4AF5A]/50">
-                <p className="text-sm font-medium text-[#858995]">
+              <div className="rounded-2xl border border-[#243A5C] bg-gradient-to-br from-[#14243A] to-[#0C1729] p-6 shadow-lg transition duration-300 hover:border-[#4B9DFF]/50">
+                <p className="text-sm font-medium text-[#91A8C5]">
                   Resolved Tickets
                 </p>
-                <h3 className="mt-3 text-3xl font-bold text-[#D4AF5A]">
+                <h3 className="mt-3 text-3xl font-bold text-[#4B9DFF]">
                   {resolvedTickets}
                 </h3>
-                <p className="mt-2 text-xs text-[#B8BAC3]">
+                <p className="mt-2 text-xs text-[#C1D2E8]">
                   Successfully resolved
                 </p>
               </div>
@@ -187,14 +187,14 @@ function AdminTickets() {
             </div>
 
             {/* Search and Filters */}
-            <div className="rounded-2xl border border-[#30333C] bg-[#14161C] p-5">
+            <div className="rounded-2xl border border-[#243A5C] bg-[#0F1C31] p-5">
 
               <div className="mb-5">
                 <h3 className="text-lg font-semibold text-white">
                   Search & Filters
                 </h3>
 
-                <p className="mt-1 text-sm text-[#858995]">
+                <p className="mt-1 text-sm text-[#91A8C5]">
                   Find tickets using ticket ID, customer, status or category.
                 </p>
               </div>
@@ -207,14 +207,14 @@ function AdminTickets() {
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Search ticket ID or customer..."
-                  className="rounded-xl border border-[#30333C] bg-[#0B0C10] px-4 py-3 text-sm text-white outline-none transition placeholder:text-[#858995] focus:border-[#D4AF5A]"
+                  className="rounded-xl border border-[#243A5C] bg-[#070F1D] px-4 py-3 text-sm text-white outline-none transition placeholder:text-[#91A8C5] focus:border-[#4B9DFF]"
                 />
 
                 {/* Status Filter */}
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className="rounded-xl border border-[#30333C] bg-[#0B0C10] px-4 py-3 text-sm text-white outline-none focus:border-[#D4AF5A]"
+                  className="rounded-xl border border-[#243A5C] bg-[#070F1D] px-4 py-3 text-sm text-white outline-none focus:border-[#4B9DFF]"
                 >
                   <option value="ALL">All Statuses</option>
                   <option value="OPEN">Open</option>
@@ -227,7 +227,7 @@ function AdminTickets() {
                 <select
                   value={categoryFilter}
                   onChange={(e) => setCategoryFilter(e.target.value)}
-                  className="rounded-xl border border-[#30333C] bg-[#0B0C10] px-4 py-3 text-sm text-white outline-none focus:border-[#D4AF5A]"
+                  className="rounded-xl border border-[#243A5C] bg-[#070F1D] px-4 py-3 text-sm text-white outline-none focus:border-[#4B9DFF]"
                 >
                   <option value="ALL">All Categories</option>
                   <option value="TECH">Technical Issues</option>
@@ -241,7 +241,7 @@ function AdminTickets() {
               {/* Clear Filters and Result Count */}
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
 
-                <p className="text-sm text-[#B8BAC3]">
+                <p className="text-sm text-[#C1D2E8]">
                   Showing {filteredTickets.length} of {totalTickets} tickets
                 </p>
 
@@ -251,7 +251,7 @@ function AdminTickets() {
                     setStatusFilter('ALL')
                     setCategoryFilter('ALL')
                   }}
-                  className="rounded-lg border border-[#30333C] px-4 py-2 text-sm text-[#D4AF5A] transition hover:bg-[#1C1F27]"
+                  className="rounded-lg border border-[#243A5C] px-4 py-2 text-sm text-[#4B9DFF] transition hover:bg-[#14243A]"
                 >
                   Clear Filters
                 </button>
@@ -260,14 +260,14 @@ function AdminTickets() {
 
 
             {/* Ticket Records Table */}
-            <div className="overflow-hidden rounded-2xl border border-[#30333C] bg-[#14161C]">
+            <div className="overflow-hidden rounded-2xl border border-[#243A5C] bg-[#0F1C31]">
 
               {/* Table Heading */}
-              <div className="border-b border-[#30333C] p-5">
+              <div className="border-b border-[#243A5C] p-5">
                 <h3 className="text-lg font-semibold text-white">
                   All Support Tickets
                 </h3>
-                <p className="mt-1 text-sm text-[#858995]">
+                <p className="mt-1 text-sm text-[#91A8C5]">
                   View and monitor customer support tickets.
                 </p>
               </div>
@@ -276,30 +276,30 @@ function AdminTickets() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[1000px] text-left">
 
-                  <thead className="bg-[#1C1F27]">
-                    <tr className="text-xs uppercase tracking-wider text-[#858995]">
+                  <thead className="bg-[#14243A]">
+                    <tr className="text-xs uppercase tracking-wider text-[#91A8C5]">
                       <th className="px-5 py-4">Ticket ID</th>
                       <th className="px-5 py-4">Customer</th>
                       <th className="px-5 py-4">Category</th>
                       <th className="px-5 py-4">Assigned Agent</th>
                       <th className="px-5 py-4">Status</th>
                       <th className="px-5 py-4">Created Date</th>
-                      <th className="px-6 py-4 text-left text-sm font-semibold text-[#B8BAC3]">Action</th>  
+                      <th className="px-6 py-4 text-left text-sm font-semibold text-[#C1D2E8]">Action</th>  
                     </tr>
                   </thead>
 
-                  <tbody className="divide-y divide-[#30333C]">
+                  <tbody className="divide-y divide-[#243A5C]">
 
                     {filteredTickets.length > 0 ? (
                       filteredTickets.map((ticket) => (
                         <tr
                           key={ticket.id}
-                          className="transition-colors hover:bg-[#1C1F27]/70"
+                          className="transition-colors hover:bg-[#14243A]/70"
                         >
 
                           {/* Ticket ID */}
                           <td className="px-5 py-4">
-                            <span className="font-semibold text-[#E8CC83]">
+                            <span className="font-semibold text-[#9CCBFF]">
                               {ticket.ticket_id}
                             </span>
                           </td>
@@ -310,12 +310,12 @@ function AdminTickets() {
                           </td>
 
                           {/* Category */}
-                          <td className="px-5 py-4 text-sm text-[#B8BAC3]">
+                          <td className="px-5 py-4 text-sm text-[#C1D2E8]">
                             {getCategoryName(ticket.category)}
                           </td>
 
                           {/* Assigned Agent */}
-                          <td className="px-5 py-4 text-sm text-[#B8BAC3]">
+                          <td className="px-5 py-4 text-sm text-[#C1D2E8]">
                             {ticket.assigned_agent_name || 'Unassigned'}
                           </td>
 
@@ -329,7 +329,7 @@ function AdminTickets() {
                           </td>
 
                           {/* Created Date */}
-                          <td className="px-5 py-4 text-sm text-[#B8BAC3]">
+                          <td className="px-5 py-4 text-sm text-[#C1D2E8]">
                             {ticket.created_at
                               ? new Date(ticket.created_at).toLocaleDateString()
                               : 'N/A'}
@@ -339,7 +339,7 @@ function AdminTickets() {
                             <button
                               type="button"
                               onClick={() => setSelectedTicket(ticket)}
-                              className="rounded-lg border border-[#D4AF5A]/40 bg-[#D4AF5A]/10 px-4 py-2 text-sm font-medium text-[#E8CC83] transition-all duration-300 hover:bg-[#D4AF5A]/20"
+                              className="rounded-lg border border-[#4B9DFF]/40 bg-[#4B9DFF]/10 px-4 py-2 text-sm font-medium text-[#9CCBFF] transition-all duration-300 hover:bg-[#4B9DFF]/20"
                             >
                               View
                             </button>
@@ -351,7 +351,7 @@ function AdminTickets() {
                       <tr>
                         <td
                           colSpan="7"
-                          className="px-5 py-12 text-center text-sm text-[#858995]"
+                          className="px-5 py-12 text-center text-sm text-[#91A8C5]"
                         >
                           No tickets found. Try changing your search or filters.
                         </td>
@@ -372,15 +372,15 @@ function AdminTickets() {
 
       {selectedTicket && (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-        <div className="w-full max-w-2xl rounded-2xl border border-[#D4AF5A]/30 bg-[#14161C] shadow-2xl shadow-black/50">
+        <div className="w-full max-w-2xl rounded-2xl border border-[#4B9DFF]/30 bg-[#0F1C31] shadow-2xl shadow-black/50">
 
           {/* Modal Header */}
-          <div className="flex items-center justify-between border-b border-[#30333C] p-6">
+          <div className="flex items-center justify-between border-b border-[#243A5C] p-6">
             <div>
-              <h2 className="text-xl font-semibold text-[#E8CC83]">
+              <h2 className="text-xl font-semibold text-[#9CCBFF]">
                 Ticket Details
               </h2>
-              <p className="mt-1 text-sm text-[#858995]">
+              <p className="mt-1 text-sm text-[#91A8C5]">
                 Complete information about this ticket
               </p>
             </div>
@@ -388,7 +388,7 @@ function AdminTickets() {
             <button
               type="button"
               onClick={() => setSelectedTicket(null)}
-              className="rounded-lg border border-[#30333C] px-3 py-2 text-[#B8BAC3] transition hover:border-[#D4AF5A]/50 hover:text-[#E8CC83]"
+              className="rounded-lg border border-[#243A5C] px-3 py-2 text-[#C1D2E8] transition hover:border-[#4B9DFF]/50 hover:text-[#9CCBFF]"
             >
               ✕
             </button>
@@ -398,42 +398,42 @@ function AdminTickets() {
           <div className="grid grid-cols-1 gap-5 p-6 sm:grid-cols-2">
 
             <div>
-              <p className="text-xs text-[#858995]">Ticket ID</p>
+              <p className="text-xs text-[#91A8C5]">Ticket ID</p>
               <p className="mt-1 font-semibold text-white">
                 {selectedTicket.ticket_id}
               </p>
             </div>
 
             <div>
-              <p className="text-xs text-[#858995]">Customer</p>
+              <p className="text-xs text-[#91A8C5]">Customer</p>
               <p className="mt-1 font-semibold text-white">
                 {selectedTicket.customer_name || 'Unknown Customer'}
               </p>
             </div>
 
             <div>
-              <p className="text-xs text-[#858995]">Customer ID</p>
+              <p className="text-xs text-[#91A8C5]">Customer ID</p>
               <p className="mt-1 text-white">
                 {selectedTicket.customer ?? 'N/A'}
               </p>
             </div>
 
             <div>
-              <p className="text-xs text-[#858995]">Category</p>
+              <p className="text-xs text-[#91A8C5]">Category</p>
               <p className="mt-1 text-white">
                 {getCategoryName(selectedTicket.category)}
               </p>
             </div>
 
             <div>
-              <p className="text-xs text-[#858995]">Assigned Agent</p>
+              <p className="text-xs text-[#91A8C5]">Assigned Agent</p>
               <p className="mt-1 text-white">
                 {selectedTicket.assigned_agent_name || 'Unassigned'}
               </p>
             </div>
 
             <div>
-              <p className="text-xs text-[#858995]">Current Status</p>
+              <p className="text-xs text-[#91A8C5]">Current Status</p>
               <span
                 className={`mt-2 inline-block rounded-full border px-3 py-1 text-xs font-medium ${getStatusStyle(selectedTicket.status)}`}
               >
@@ -442,7 +442,7 @@ function AdminTickets() {
             </div>
 
             <div>
-              <p className="text-xs text-[#858995]">Created Date</p>
+              <p className="text-xs text-[#91A8C5]">Created Date</p>
               <p className="mt-1 text-white">
                 {selectedTicket.created_at
                   ? new Date(selectedTicket.created_at).toLocaleString()
@@ -451,7 +451,7 @@ function AdminTickets() {
             </div>
 
             <div>
-              <p className="text-xs text-[#858995]">Last Updated</p>
+              <p className="text-xs text-[#91A8C5]">Last Updated</p>
               <p className="mt-1 text-white">
                 {selectedTicket.updated_at
                   ? new Date(selectedTicket.updated_at).toLocaleString()
@@ -460,11 +460,11 @@ function AdminTickets() {
             </div>
 
             <div className="sm:col-span-2">
-              <p className="text-xs text-[#858995]">Query Reference</p>
+              <p className="text-xs text-[#91A8C5]">Query Reference</p>
               <p className="mt-1 text-white">
                 #{selectedTicket.query ?? 'N/A'}
               </p>
-              <p className="mt-1 text-xs text-[#858995]">
+              <p className="mt-1 text-xs text-[#91A8C5]">
                 This is the query reference ID, not the original query text.
               </p>
             </div>
@@ -472,11 +472,11 @@ function AdminTickets() {
           </div>
 
           {/* Modal Footer */}
-          <div className="flex justify-end border-t border-[#30333C] p-5">
+          <div className="flex justify-end border-t border-[#243A5C] p-5">
             <button
               type="button"
               onClick={() => setSelectedTicket(null)}
-              className="rounded-lg bg-gradient-to-r from-[#D4AF5A] to-[#A88743] px-5 py-2.5 text-sm font-semibold text-[#090A0D] transition hover:brightness-110"
+              className="rounded-lg bg-gradient-to-r from-[#4B9DFF] to-[#1C6FE8] px-5 py-2.5 text-sm font-semibold text-[#050B16] transition hover:brightness-110"
             >
               Close
             </button>

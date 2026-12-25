@@ -39,21 +39,21 @@ function CustomerSidebar({
 
   return (
     <aside
-      className={`fixed left-0 top-0 z-50 flex h-screen w-64 flex-col border-r border-[#30333C] bg-[#0B0C10] transition-transform duration-300 ${
+      className={`fixed left-0 top-0 z-50 flex h-screen w-64 flex-col border-r border-[#243A5C] bg-[#070F1D] transition-transform duration-300 ${
         isOpen ? 'translate-x-0' : '-translate-x-full'
       } lg:translate-x-0`}
     >
       {/* Brand */}
-      <div className="flex h-20 shrink-0 items-center gap-3 border-b border-[#30333C] px-6">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D4AF5A]/40 bg-[#D4AF5A]/10">
-          <Headset size={22} className="text-[#D4AF5A]" />
+      <div className="flex h-20 shrink-0 items-center gap-3 border-b border-[#243A5C] px-6">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#4B9DFF]/40 bg-[#4B9DFF]/10">
+          <Headset size={22} className="text-[#4B9DFF]" />
         </div>
 
         <div>
-          <h1 className="text-lg font-bold tracking-wide text-[#D4AF5A]">
+          <h1 className="text-lg font-bold tracking-wide text-[#4B9DFF]">
             TMS
           </h1>
-          <p className="text-xs text-[#858995]">
+          <p className="text-xs text-[#91A8C5]">
             Customer Portal
           </p>
         </div>
@@ -61,7 +61,7 @@ function CustomerSidebar({
 
       {/* Navigation */}
       <nav className="flex-1 space-y-2 overflow-y-auto px-4 py-6">
-        <p className="mb-4 px-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#858995]">
+        <p className="mb-4 px-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#91A8C5]">
           Main Menu
         </p>
 
@@ -77,8 +77,8 @@ function CustomerSidebar({
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200 ${
                   isActive
-                    ? 'border border-[#D4AF5A]/30 bg-[#D4AF5A]/10 text-[#E8CC83] shadow-[0_0_15px_rgba(212,175,90,0.08)]'
-                    : 'text-[#B8BAC3] hover:bg-[#1C1F27] hover:text-white'
+                    ? 'border border-[#4B9DFF]/30 bg-[#4B9DFF]/10 text-[#9CCBFF] shadow-[0_0_15px_rgba(75,157,255,0.08)]'
+                    : 'text-[#C1D2E8] hover:bg-[#14243A] hover:text-white'
                 }`
               }
             >
@@ -94,25 +94,25 @@ function CustomerSidebar({
             onUltronClick()
             onClose()
           }}
-          className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#B8BAC3] transition-all duration-200 hover:bg-[#D4AF5A]/10 hover:text-[#E8CC83]"
+          className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#C1D2E8] transition-all duration-200 hover:bg-[#4B9DFF]/10 hover:text-[#9CCBFF]"
         >
-          <Bot size={18} className="text-[#D4AF5A]" />
+          <Bot size={18} className="text-[#4B9DFF]" />
           <span>ULTRON AI</span>
         </button>
       </nav>
 
       {/* Logout */}
-      <div className="shrink-0 border-t border-[#30333C] px-4 py-4">
+      <div className="shrink-0 border-t border-[#243A5C] px-4 py-4">
         <button
           type="button"
           onClick={handleLogout}
-          className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#B8BAC3] transition-all duration-200 hover:bg-red-500/10 hover:text-red-400"
+          className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#C1D2E8] transition-all duration-200 hover:bg-red-500/10 hover:text-red-400"
         >
           <LogOut size={18} />
           Logout
         </button>
 
-        <p className="mt-3 px-4 text-xs text-[#858995]">
+        <p className="mt-3 px-4 text-xs text-[#91A8C5]">
           TMS Customer Workspace
         </p>
       </div>

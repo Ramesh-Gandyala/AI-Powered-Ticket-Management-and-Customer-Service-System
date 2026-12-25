@@ -5,7 +5,7 @@ import Footer from '../../components/navigation/Footer'
 
 function PublicLayout() {
   return (
-    <div className="min-h-screen bg-[#0B0C10]">
+    <div className="min-h-screen bg-[#070F1D]">
       <Navbar />
 
       <main>

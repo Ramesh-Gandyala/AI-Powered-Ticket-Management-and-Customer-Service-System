@@ -8,7 +8,7 @@ import UltronChatWidget from '../../../common/UltronChatWidget'
 function AgentLayout({ children }) {
   const [isUltronOpen, setIsUltronOpen] = useState(false)
   return (
-    <div className="min-h-screen bg-[#090A0D] text-white">
+    <div className="min-h-screen bg-[#050B16] text-white">
 
       {/* Sidebar */}
       <AgentSidebar

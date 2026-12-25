@@ -117,28 +117,63 @@ function Login() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-12">
+    <main className="landing-environment login-environment relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-[#050B16] px-4 py-12">
 
-      <div className="w-full max-w-md">
+      {/* Continuous Animated Background */}
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <div className="login-dot-texture absolute inset-0" />
+
+        {/* Floating White and Blue Light Orbs */}
+        <div className="landing-light-orb landing-light-one absolute left-[8%] top-[8%] h-72 w-72 rounded-full bg-white/[0.12] blur-[110px]" />
+
+        <div className="landing-light-orb landing-light-two absolute right-[5%] top-[22%] h-96 w-96 rounded-full bg-[#75B8FF]/15 blur-[130px]" />
+
+        <div className="landing-light-orb landing-light-three absolute left-[38%] top-[48%] h-80 w-80 rounded-full bg-[#DCEBFF]/10 blur-[120px]" />
+
+        <div className="landing-light-orb landing-light-four absolute right-[12%] top-[72%] h-72 w-72 rounded-full bg-white/[0.10] blur-[110px]" />
+
+        <div className="landing-light-orb landing-light-five absolute left-[5%] top-[88%] h-80 w-80 rounded-full bg-[#287BFF]/15 blur-[120px]" />
+
+        {/* Drifting White Particles */}
+        <div className="landing-particle landing-particle-one absolute left-[15%] top-[12%]" />
+
+        <div className="landing-particle landing-particle-two absolute left-[72%] top-[18%]" />
+
+        <div className="landing-particle landing-particle-three absolute left-[45%] top-[32%]" />
+
+        <div className="landing-particle landing-particle-four absolute left-[85%] top-[43%]" />
+
+        <div className="landing-particle landing-particle-five absolute left-[22%] top-[55%]" />
+
+        <div className="landing-particle landing-particle-six absolute left-[65%] top-[67%]" />
+
+        <div className="landing-particle landing-particle-seven absolute left-[35%] top-[79%]" />
+
+        <div className="landing-particle landing-particle-eight absolute left-[80%] top-[91%]" />
+
+      </div>
+
+      {/* Login Content */}
+      <div className="relative z-10 w-full max-w-md">
 
         {/* Login Card */}
-        <div className="relative overflow-hidden rounded-3xl border border-[#D4AF5A]/20 bg-[#14161C]/90 p-8 shadow-2xl backdrop-blur-xl sm:p-10">
+        <div className="relative overflow-hidden rounded-3xl border border-[#4B9DFF]/20 bg-[#0F1C31]/90 p-8 shadow-2xl backdrop-blur-xl sm:p-10">
 
           {/* Ambient Glow */}
-          <div className="absolute -right-20 -top-20 h-48 w-48 rounded-full bg-[#D4AF5A]/10 blur-3xl" />
+          <div className="absolute -right-20 -top-20 h-48 w-48 rounded-full bg-[#4B9DFF]/10 blur-3xl" />
 
           {/* Header */}
           <div className="relative mb-8 text-center">
 
-            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-[#D4AF5A]/40 bg-gradient-to-br from-[#D4AF5A] to-[#8D713A] shadow-lg shadow-[#D4AF5A]/20">
-              <Sparkles size={30} className="text-[#090A0D]" />
+            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-[#4B9DFF]/40 bg-gradient-to-br from-[#4B9DFF] to-[#1763D8] shadow-lg shadow-[#4B9DFF]/20">
+              <Sparkles size={30} className="text-[#050B16]" />
             </div>
 
             <h1 className="text-3xl font-bold tracking-tight text-white">
-              Welcome <span className="text-[#D4AF5A]">Back</span>
+              Welcome <span className="text-[#4B9DFF]">Back</span>
             </h1>
 
-            <p className="mt-3 text-sm text-[#B8BAC3]">
+            <p className="mt-3 text-sm text-[#C1D2E8]">
               Sign in to access your support workspace.
             </p>
 
@@ -150,7 +185,7 @@ function Login() {
             {/* Google Authentication */}
             <div className="relative mb-7">
 
-              <div className="flex justify-center rounded-xl border border-[#D4AF5A]/20 bg-[#1C1F27] p-3 transition duration-300 hover:border-[#D4AF5A]/50">
+              <div className="flex justify-center rounded-xl border border-[#4B9DFF]/20 bg-[#14243A] p-3 transition duration-300 hover:border-[#4B9DFF]/50">
 
                 <GoogleLogin
                   onSuccess={handleGoogleSuccess}
@@ -170,7 +205,7 @@ function Login() {
               </div>
 
               {isGoogleLoading && (
-                <p className="mt-3 text-center text-sm text-[#E8CC83]">
+                <p className="mt-3 text-center text-sm text-[#9CCBFF]">
                   Signing in with Google...
                 </p>
               )}
@@ -186,26 +221,26 @@ function Login() {
             {/* Email Divider */}
             <div className="mb-7 flex items-center gap-4">
 
-              <div className="h-px flex-1 bg-[#30333C]" />
+              <div className="h-px flex-1 bg-[#243A5C]" />
 
-              <span className="text-xs font-medium tracking-widest text-[#858995]">
+              <span className="text-xs font-medium tracking-widest text-[#91A8C5]">
                 OR CONTINUE WITH EMAIL
               </span>
 
-              <div className="h-px flex-1 bg-[#30333C]" />
+              <div className="h-px flex-1 bg-[#243A5C]" />
 
             </div>
 
             {/* Role Selection */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-[#E8CC83]">
+              <label className="mb-2 block text-sm font-medium text-[#9CCBFF]">
                 Login As
               </label>
 
               <select
                 value={selectedRole}
                 onChange={(event) => setSelectedRole(event.target.value)}
-                className="w-full rounded-xl border border-[#30333C] bg-[#0B0C10] px-4 py-4 text-sm text-white outline-none transition focus:border-[#D4AF5A]"
+                className="w-full rounded-xl border border-[#243A5C] bg-[#070F1D] px-4 py-4 text-sm text-white outline-none transition focus:border-[#4B9DFF]"
               >
                 <option value="CUSTOMER">Customer</option>
                 <option value="AGENT">Agent</option>
@@ -215,20 +250,20 @@ function Login() {
 
             {/* Email / Username */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-[#E8CC83]">
+              <label className="mb-2 block text-sm font-medium text-[#9CCBFF]">
                 Email Address or Username
               </label>
 
-              <div className="flex items-center rounded-xl border border-[#30333C] bg-[#0B0C10] px-4 transition focus-within:border-[#D4AF5A] focus-within:shadow-[0_0_15px_rgba(212,175,90,0.12)]">
+              <div className="flex items-center rounded-xl border border-[#243A5C] bg-[#070F1D] px-4 transition focus-within:border-[#4B9DFF] focus-within:shadow-[0_0_15px_rgba(75,157,255,0.12)]">
 
-                <Mail size={19} className="text-[#A88743]" />
+                <Mail size={19} className="text-[#1C6FE8]" />
 
                 <input
                   type="text"
                   value={loginIdentifier}
                   onChange={(event) => setLoginIdentifier(event.target.value)}
                   placeholder="Enter your email or username"
-                  className="w-full bg-transparent px-3 py-4 text-sm text-white outline-none placeholder:text-[#858995]"
+                  className="w-full bg-transparent px-3 py-4 text-sm text-white outline-none placeholder:text-[#91A8C5]"
                   autoComplete="username"
                   required
                 />
@@ -238,20 +273,20 @@ function Login() {
 
             {/* Password */}
             <div>
-              <label className="mb-2 block text-sm font-medium text-[#E8CC83]">
+              <label className="mb-2 block text-sm font-medium text-[#9CCBFF]">
                 Password
               </label>
 
-              <div className="flex items-center rounded-xl border border-[#30333C] bg-[#0B0C10] px-4 transition focus-within:border-[#D4AF5A] focus-within:shadow-[0_0_15px_rgba(212,175,90,0.12)]">
+              <div className="flex items-center rounded-xl border border-[#243A5C] bg-[#070F1D] px-4 transition focus-within:border-[#4B9DFF] focus-within:shadow-[0_0_15px_rgba(75,157,255,0.12)]">
 
-                <LockKeyhole size={19} className="text-[#A88743]" />
+                <LockKeyhole size={19} className="text-[#1C6FE8]" />
 
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   placeholder="Enter your password"
-                  className="w-full bg-transparent px-3 py-4 text-sm text-white outline-none placeholder:text-[#858995]"
+                  className="w-full bg-transparent px-3 py-4 text-sm text-white outline-none placeholder:text-[#91A8C5]"
                   autoComplete="current-password"
                   required
                 />
@@ -259,7 +294,7 @@ function Login() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-[#858995] transition hover:text-[#D4AF5A]"
+                  className="text-[#91A8C5] transition hover:text-[#4B9DFF]"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
@@ -273,7 +308,7 @@ function Login() {
 
               <Link
                 to="/forgot-password"
-                className="text-sm text-[#D4AF5A] transition hover:text-[#E8CC83]"
+                className="text-sm text-[#4B9DFF] transition hover:text-[#9CCBFF]"
               >
                 Forgot Password?
               </Link>
@@ -291,7 +326,7 @@ function Login() {
             <button
               type="submit"
               disabled={isLoginLoading}
-              className="group flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-[#D4AF5A] via-[#E8CC83] to-[#A88743] py-4 font-semibold text-[#090A0D] shadow-lg shadow-[#D4AF5A]/10 transition duration-300 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(212,175,90,0.25)] disabled:cursor-not-allowed disabled:opacity-60"
+              className="group flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-[#4B9DFF] via-[#9CCBFF] to-[#1C6FE8] py-4 font-semibold text-[#050B16] shadow-lg shadow-[#4B9DFF]/10 transition duration-300 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(75,157,255,0.25)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isLoginLoading ? 'Signing In...' : 'Sign In'}
 
@@ -307,13 +342,13 @@ function Login() {
           </form>
 
           {/* Registration Link */}
-          <div className="relative mt-8 border-t border-[#30333C] pt-6 text-center">
+          <div className="relative mt-8 border-t border-[#243A5C] pt-6 text-center">
 
-            <p className="text-sm text-[#B8BAC3]">
+            <p className="text-sm text-[#C1D2E8]">
               Don't have an account?{' '}
               <Link
                 to="/register"
-                className="font-semibold text-[#D4AF5A] transition hover:text-[#E8CC83]"
+                className="font-semibold text-[#4B9DFF] transition hover:text-[#9CCBFF]"
               >
                 Create Account
               </Link>
@@ -328,7 +363,7 @@ function Login() {
 
           <Link
             to="/"
-            className="text-sm text-[#858995] transition hover:text-[#D4AF5A]"
+            className="text-sm text-[#91A8C5] transition hover:text-[#4B9DFF]"
           >
             ← Back to Home
           </Link>
@@ -336,7 +371,7 @@ function Login() {
         </div>
 
       </div>
-    </div>
+    </main>
   )
 }
 

@@ -1,46 +1,64 @@
 
 @import "tailwindcss";
 
-/* =================================
-   TMS GLOBAL DESIGN SYSTEM
-================================= */
+/* =========================================
+   TMS — LUMINOUS LIQUID GLASSMORPHISM
+========================================= */
 
 :root {
-  /* Primary Brand Colours */
-  --primary: #D4AF5A;
-  --primary-light: #E8CC83;
-  --secondary: #A88743;
-  --accent: #F0DDAA;
+  /* BRAND COLORS */
+  --primary: #287BFF;
+  --primary-light: #75B8FF;
+  --secondary: #3D91FF;
+  --accent: #B9DCFF;
+  --ice-white: #EAF4FF;
 
-  /* Dark Theme */
-  --dark: #090A0D;
-  --background: #0B0C10;
-  --surface: #14161C;
-  --surface-soft: #1C1F27;
+  /* DARK NAVY THEME */
+  --dark: #070B12;
+  --background: #0A1424;
+  --surface: #14243A;
+  --surface-soft: #1B304B;
 
-  /* Text Colours */
-  --text-primary: #F5F5F5;
-  --text-secondary: #B8BAC3;
-  --text-muted: #858995;
+  /* GLASSMORPHISM */
+  --glass-bg: rgba(35, 62, 94, 0.48);
+  --glass-bg-strong: rgba(35, 62, 94, 0.68);
+  --glass-border: rgba(190, 220, 255, 0.25);
+  --glass-highlight: rgba(255, 255, 255, 0.18);
+  --glass-blur: 22px;
 
-  /* Borders */
-  --border: #30333C;
+  /* TEXT COLORS */
+  --text-primary: #F0F6FF;
+  --text-secondary: #C1D2E8;
+  --text-muted: #91A8C5;
 
-  /* Shadows */
-  --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.5);
+  /* BORDERS */
+  --border: rgba(190, 220, 255, 0.20);
+  --border-active: rgba(100, 175, 255, 0.85);
 
-  /* Gold Glow */
-  --gold-glow: 0 0 25px rgba(212, 175, 90, 0.18);
+  /* SHADOWS */
+  --shadow-sm: 0 4px 18px rgba(70, 145, 255, 0.12);
+  --shadow-md: 0 10px 35px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 20px 55px rgba(0, 0, 0, 0.35);
 
-  /* Border Radius */
+  /* BLUE GLOW */
+  --blue-glow: 0 0 30px rgba(40, 123, 255, 0.25);
+  --blue-glow-strong: 0 0 45px rgba(75, 155, 255, 0.40);
+
+  /* BORDER RADIUS */
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 22px;
+  --radius-xl: 28px;
+
+  /* TRANSITIONS */
+  --transition-fast: 180ms ease;
+  --transition-normal: 300ms ease;
+  --transition-smooth: 450ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* GLOBAL RESET */
+/* =========================================
+   GLOBAL RESET
+========================================= */
 
 * {
   box-sizing: border-box;
@@ -48,21 +66,23 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
-  background: var(--background);
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #050B16;
   color: var(--text-primary);
   font-family: Inter, "Segoe UI", sans-serif;
-  overflow-x: hidden;
-  min-height: 100vh;
 }
 
 #root {
+  position: relative;
+  z-index: 1;
   min-height: 100vh;
 }
-
-/* GLOBAL ELEMENTS */
 
 button,
 input,
@@ -75,86 +95,81 @@ button {
   cursor: pointer;
 }
 
-
-
 ::selection {
-  background: #C1C4FD;
-  color: #302E50;
+  background: rgba(65, 145, 255, 0.45);
+  color: #FFFFFF;
 }
 
-/* REUSABLE LAYOUT */
+/* =========================================
+   GLOBAL AMBIENT LIGHTING
+========================================= */
 
-.page-container {
-  width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-/* SCROLLBAR */
-
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #F1F2FF;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #C1C4FD;
-  border-radius: 20px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #6187FE;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 640px) {
-  .page-container {
-    padding: 0 18px;
-  }
-}
-
-/* =================================
-   TMS LUXURY ANIMATED BACKGROUND
-================================= */
-
-body {
-  position: relative;
-}
-
-/* Ambient golden light */
 body::before {
   content: "";
   position: fixed;
-  inset: -50%;
-  z-index: -1;
+  inset: -15%;
+  z-index: 0;
   pointer-events: none;
 
   background:
     radial-gradient(
-      circle at 20% 30%,
-      rgba(212, 175, 90, 0.12),
-      transparent 25%
+      ellipse at 15% 20%,
+      rgba(40, 123, 255, 0.42),
+      transparent 40%
     ),
     radial-gradient(
-      circle at 80% 65%,
-      rgba(192, 197, 206, 0.07),
-      transparent 25%
+      ellipse at 85% 30%,
+      rgba(117, 184, 255, 0.32),
+      transparent 42%
     ),
     radial-gradient(
-      circle at 50% 50%,
-      rgba(212, 175, 90, 0.04),
-      transparent 35%
+      ellipse at 50% 75%,
+      rgba(185, 220, 255, 0.20),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 20% 90%,
+      rgba(61, 145, 255, 0.24),
+      transparent 40%
+    ),
+    linear-gradient(
+      135deg,
+      #030812,
+      #0A192D,
+      #050B16,
+      #10233D
     );
 
-  animation: ambientGlow 18s ease-in-out infinite alternate;
+  background-size: 250% 250%;
+  animation: visibleGradientFlow 22s ease-in-out infinite alternate;
 }
 
-/* Moving background glow */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.85) 2px, transparent 3.5px),
+    radial-gradient(circle, rgba(117,184,255,0.75) 2px, transparent 3.5px),
+    radial-gradient(circle, rgba(220,235,255,0.65) 1.8px, transparent 3px);
+
+  background-size:
+    95px 105px,
+    155px 165px,
+    210px 190px;
+
+  background-position:
+    20px 30px,
+    70px 90px,
+    120px 40px;
+
+  opacity: 0.75;
+  animation: zigzagParticleMovement 32s ease-in-out infinite alternate;
+}
+
 @keyframes ambientGlow {
   0% {
     transform: translate3d(-3%, -2%, 0) scale(1);
@@ -165,60 +180,121 @@ body::before {
   }
 
   100% {
-    transform: translate3d(-2%, 3%, 0) scale(1.02);
+    transform: translate3d(-2%, 3%, 0) scale(1.03);
   }
 }
 
-/* =================================
-   FLOATING GOLD PARTICLES
-================================= */
+/* =========================================
+   REUSABLE PAGE LAYOUT
+========================================= */
 
-body::after {
+.page-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* =========================================
+   GLOBAL GLASS COMPONENTS
+========================================= */
+
+.glass {
+  background: rgba(35, 62, 94, 0.72);
+  border: 1px solid rgba(190, 220, 255, 0.30);
+
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+
+  box-shadow:
+    var(--shadow-md),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.glass-strong {
+  background: rgba(35, 62, 94, 0.84);
+  border: 1px solid rgba(190, 220, 255, 0.36);
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  box-shadow:
+    var(--shadow-lg),
+    inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+.glass-card {
+  position: relative;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(65, 110, 165, 0.25),
+      rgba(25, 48, 78, 0.48)
+    );
+
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+
+  box-shadow:
+    var(--shadow-md),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+  transition:
+    transform var(--transition-normal),
+    border-color var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+.glass-card::before {
   content: "";
-  position: fixed;
+  position: absolute;
   inset: 0;
-  z-index: -1;
   pointer-events: none;
 
-  background-image:
-    radial-gradient(circle, rgba(212, 175, 90, 0.7) 1px, transparent 2px),
-    radial-gradient(circle, rgba(192, 197, 206, 0.5) 1px, transparent 2px),
-    radial-gradient(circle, rgba(212, 175, 90, 0.4) 1.5px, transparent 2px);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.10),
+    transparent 45%,
+    rgba(75, 155, 255, 0.08)
+  );
 
-  background-size:
-    180px 180px,
-    260px 260px,
-    340px 340px;
-
-  background-position:
-    0 0,
-    80px 120px,
-    150px 60px;
-
-  opacity: 0.35;
-
-  animation: particleFloat 35s linear infinite;
+  opacity: 0.8;
 }
 
-@keyframes particleFloat {
-  from {
-    background-position:
-      0 0,
-      80px 120px,
-      150px 60px;
-  }
+.glass-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-active);
 
-  to {
-    background-position:
-      180px -360px,
-      -180px -260px,
-      340px -340px;
-  }
+  box-shadow:
+    0 15px 45px rgba(20, 100, 220, 0.20),
+    0 0 25px rgba(90, 170, 255, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
-/* =================================
+/* =========================================
+   GLOBAL BLUE GLOW
+========================================= */
+
+.blue-glow {
+  box-shadow:
+    0 0 25px rgba(40, 123, 255, 0.22),
+    0 0 55px rgba(75, 155, 255, 0.10);
+}
+
+.blue-glow:hover {
+  box-shadow:
+    0 0 35px rgba(40, 123, 255, 0.35),
+    0 0 65px rgba(117, 184, 255, 0.18);
+}
+
+/* =========================================
    HERO FLOATING ANIMATION
-================================= */
+========================================= */
 
 @keyframes float {
   0%, 100% {
@@ -230,9 +306,9 @@ body::after {
   }
 }
 
-/* =================================
-   AI TEXT PULL ANIMATION
-================================= */
+/* =========================================
+   AI TEXT ANIMATIONS
+========================================= */
 
 @keyframes aiPull {
   0%, 15% {
@@ -242,23 +318,797 @@ body::after {
 
   65% {
     transform: translateX(12px);
-    text-shadow: 0 0 12px rgba(212, 175, 90, 0.65);
+    text-shadow: 0 0 14px rgba(75, 155, 255, 0.8);
   }
 
   85%, 100% {
     transform: translateX(0);
-    text-shadow: 0 0 3px rgba(212, 175, 90, 0.2);
+    text-shadow: 0 0 5px rgba(117, 184, 255, 0.3);
   }
 }
 
 @keyframes aiPulse {
   0%, 100% {
     transform: scale(1);
-    filter: drop-shadow(0 0 2px rgba(212, 175, 90, 0.3));
+    filter: drop-shadow(0 0 3px rgba(75, 155, 255, 0.4));
   }
 
   50% {
     transform: scale(1.2);
-    filter: drop-shadow(0 0 8px rgba(212, 175, 90, 0.9));
+    filter: drop-shadow(0 0 12px rgba(117, 184, 255, 1));
   }
 }
+
+/* =========================================
+   GLOBAL GLASS PANEL
+========================================= */
+
+.glass-panel {
+  position: relative;
+  background: rgba(35, 62, 94, 0.42);
+  border: 1px solid rgba(190, 220, 255, 0.24);
+  border-radius: 22px;
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+  transition:
+    background 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease,
+    transform 300ms ease;
+}
+
+.glass-panel:hover {
+  border-color: rgba(160, 210, 255, 0.42);
+
+  box-shadow:
+    0 14px 40px rgba(20, 100, 220, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* =========================================
+   GLASS INPUT FIELDS
+========================================= */
+
+.glass-input {
+  width: 100%;
+  color: var(--text-primary);
+  background: rgba(12, 29, 50, 0.58);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 12px 15px;
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  outline: none;
+  transition: var(--transition-normal);
+}
+
+.glass-input::placeholder {
+  color: var(--text-muted);
+}
+
+.glass-input:focus {
+  border-color: var(--border-active);
+  box-shadow: 0 0 0 3px rgba(40, 123, 255, 0.13);
+}
+
+/* =========================================
+   GLASS BUTTON
+========================================= */
+
+.glass-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 11px 22px;
+  color: var(--ice-white);
+
+  background: rgba(75, 145, 220, 0.20);
+  border: 1px solid rgba(190, 220, 255, 0.30);
+  border-radius: var(--radius-md);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  transition: var(--transition-smooth);
+}
+
+.glass-button:hover {
+  background: rgba(75, 145, 220, 0.34);
+  border-color: rgba(190, 220, 255, 0.60);
+  box-shadow: var(--blue-glow);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   GLASS DIVIDER AND REVEAL
+========================================= */
+
+.glass-divider {
+  height: 1px;
+  border: 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(190, 220, 255, 0.35),
+    transparent
+  );
+}
+
+@keyframes glassReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.glass-reveal {
+  animation: glassReveal 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* =========================================
+   LANDING PAGE — MAIN ENVIRONMENT
+========================================= */
+
+.landing-environment {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #050B16;
+}
+
+/* Animated gradient atmosphere */
+.landing-environment::before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  z-index: -2;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 20%,
+      rgba(40, 123, 255, 0.42),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 85% 30%,
+      rgba(117, 184, 255, 0.32),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 50% 75%,
+      rgba(185, 220, 255, 0.20),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 20% 90%,
+      rgba(61, 145, 255, 0.24),
+      transparent 40%
+    ),
+    linear-gradient(
+      135deg,
+      #030812,
+      #0A192D,
+      #050B16,
+      #10233D
+    );
+
+  background-size: 250% 250%;
+  animation: visibleGradientFlow 22s ease-in-out infinite alternate;
+}
+
+@keyframes visibleGradientFlow {
+  0% {
+    background-position: 0% 0%;
+    filter: brightness(0.9);
+  }
+
+  50% {
+    background-position: 100% 50%;
+    filter: brightness(1.18);
+  }
+
+  100% {
+    background-position: 20% 100%;
+    filter: brightness(1);
+  }
+}
+
+/* =========================================
+   LANDING PAGE — ZIGZAG PARTICLE FIELD
+========================================= */
+
+.landing-environment::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(ellipse, rgba(255, 255, 255, 0.169) 1.5px, transparent 100px),
+    radial-gradient(ellipse, rgba(117, 184, 255, 0.141) 1.5px, transparent 3.5px),
+    radial-gradient(ellipse, rgba(220, 235, 255, 0.35) 1.5px, transparent 3.5px),
+
+    /* Additional particle layers */
+    radial-gradient(circle, rgba(255, 255, 255, 0.45) 1.5px, transparent 3.5px),
+    radial-gradient(circle, rgba(117, 184, 255, 0.35) 1.5px, transparent 3.5px);
+
+  background-size:
+    120px 120px,
+    180px 180px,
+    240px 240px,
+    95px 105px,
+    155px 165px;
+
+  background-position:
+    0 0,
+    50px 70px,
+    100px 30px;
+
+  opacity: 0.58;
+  animation: zigzagParticleMovement 32s ease-in-out infinite alternate;
+}
+
+@keyframes zigzagParticleMovement {
+  0% {
+    background-position:
+      0 0,
+      43px 67px,
+      113px 29px,
+      72px 105px,
+      151px 83px;
+  }
+
+  25% {
+    background-position:
+      35px -45px,
+      -15px -35px,
+      150px -65px,
+      30px -55px,
+      180px -30px;
+  }
+
+  50% {
+    background-position:
+      -25px -100px,
+      85px -90px,
+      70px -130px,
+      120px -115px,
+      105px -100px;
+  }
+
+  75% {
+    background-position:
+      45px -155px,
+      -30px -140px,
+      175px -185px,
+      40px -170px,
+      200px -150px;
+  }
+
+  100% {
+    background-position:
+      -15px -210px,
+      65px -195px,
+      95px -240px,
+      145px -225px,
+      125px -205px;
+  }
+}
+
+/* =========================================
+   LANDING PAGE — FLOATING LIGHT ORBS
+========================================= */
+
+.landing-light-orb {
+  will-change: transform;
+  opacity: 0.85;
+}
+
+.landing-light-one {
+  animation: whiteLightDriftOne 22s ease-in-out infinite alternate;
+}
+
+.landing-light-two {
+  animation: whiteLightDriftTwo 28s ease-in-out infinite alternate;
+}
+
+.landing-light-three {
+  animation: whiteLightDriftThree 24s ease-in-out infinite alternate;
+}
+
+.landing-light-four {
+  animation: whiteLightDriftFour 30s ease-in-out infinite alternate;
+}
+
+.landing-light-five {
+  animation: whiteLightDriftOne 26s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes whiteLightDriftOne {
+  0% {
+    transform: translate3d(-20px, 0, 0) scale(0.95);
+  }
+
+  50% {
+    transform: translate3d(45px, 65px, 0) scale(1.12);
+  }
+
+  100% {
+    transform: translate3d(15px, -45px, 0) scale(1);
+  }
+}
+
+@keyframes whiteLightDriftTwo {
+  0% {
+    transform: translate3d(0, 20px, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(-65px, 55px, 0) scale(1.15);
+  }
+
+  100% {
+    transform: translate3d(-20px, -35px, 0) scale(0.92);
+  }
+}
+
+@keyframes whiteLightDriftThree {
+  0% {
+    transform: translate3d(-30px, 15px, 0);
+  }
+
+  50% {
+    transform: translate3d(40px, -55px, 0) scale(1.15);
+  }
+
+  100% {
+    transform: translate3d(70px, 25px, 0) scale(0.95);
+  }
+}
+
+@keyframes whiteLightDriftFour {
+  0% {
+    transform: translate3d(20px, -25px, 0) scale(0.9);
+  }
+
+  50% {
+    transform: translate3d(-55px, -65px, 0) scale(1.12);
+  }
+
+  100% {
+    transform: translate3d(-20px, 35px, 0);
+  }
+}
+
+/* =========================================
+   LANDING PAGE — INDIVIDUAL PARTICLES
+========================================= */
+
+.landing-particle {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.9);
+
+  box-shadow:
+    0 0 8px rgba(255, 255, 255, 0.8),
+    0 0 18px rgba(185, 220, 255, 0.55);
+
+  opacity: 0.65;
+  will-change: transform, opacity;
+}
+
+.landing-particle-one {
+  width: 1px;
+  height: 4px;
+  
+}
+
+.landing-particle-two {
+  width: 10px;
+  height: 10px;
+}
+
+.landing-particle-three {
+  width: 7px;
+  height: 7px;
+}
+
+.landing-particle-four {
+  width: 14px;
+  height: 14px;
+}
+
+.landing-particle-five {
+  width: 3px;
+  height: 3px;
+}
+
+.landing-particle-six {
+  width: 9px;
+  height: 9px;
+}
+
+.landing-particle-seven {
+  width: 17px;
+  height: 17px;
+}
+
+.landing-particle-eight {
+  width: 5px;
+  height: 5px;
+}
+
+/* Individual particle paths */
+
+.landing-particle-one {
+  animation: particleZigzagOne 14s ease-in-out infinite;
+}
+
+.landing-particle-two {
+  animation: particleZigzagTwo 18s ease-in-out infinite;
+}
+
+.landing-particle-three {
+  animation: particleZigzagOne 21s ease-in-out infinite reverse;
+}
+
+.landing-particle-four {
+  animation: particleZigzagTwo 16s ease-in-out infinite reverse;
+}
+
+.landing-particle-five {
+  animation: particleZigzagOne 19s ease-in-out infinite;
+}
+
+.landing-particle-six {
+  animation: particleZigzagTwo 23s ease-in-out infinite;
+}
+
+.landing-particle-seven {
+  animation: particleZigzagOne 17s ease-in-out infinite reverse;
+}
+
+.landing-particle-eight {
+  animation: particleZigzagTwo 20s ease-in-out infinite reverse;
+}
+
+@keyframes particleZigzagOne {
+  0%, 100% {
+    transform: translate(0, 0) scale(0.8);
+    opacity: 0.25;
+  }
+
+  25% {
+    transform: translate(22px, -18px) scale(1.2);
+    opacity: 0.9;
+  }
+
+  50% {
+    transform: translate(-15px, -38px) scale(0.9);
+    opacity: 1;
+  }
+
+  75% {
+    transform: translate(28px, -55px) scale(1.35);
+    opacity: 0,55;
+  }
+}
+
+@keyframes particleZigzagTwo {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.35;
+  }
+
+  25% {
+    transform: translate(-20px, -35px) scale(1.4);
+    opacity: 1;
+  }
+
+  50% {
+    transform: translate(25px, 40px, 0, -45px) scale(0.75);
+    opacity: 0.45;
+  }
+
+  75% {
+    transform: translate(-12px, 0, 10px -65px) scale(1.2);
+    opacity: 0.85;
+  }
+}
+
+/* =========================================
+   LANDING PAGE — CLEAR GLASS CARDS
+========================================= */
+
+/* =========================================
+   LANDING PAGE — CLEAR GLASS CARDS
+========================================= */
+
+.landing-auth-environment section {
+  background: transparent !important;
+}
+
+.landing-auth-environment section [class*="rounded-xl"],
+.landing-auth-environment section [class*="rounded-2xl"],
+.landing-auth-environment section [class*="rounded-3xl"] {
+  background: transparent !important;
+  background-color: transparent !important;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 1.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30);
+
+  transition: all 0.35s ease;
+}
+
+.landing-auth-environment section [class*="rounded-xl"]:hover,
+.landing-auth-environment section [class*="rounded-2xl"]:hover,
+.landing-auth-environment section [class*="rounded-3xl"]:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+
+  border-color: rgba(255, 255, 255, 0.8) !important;
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.20),
+    0 0 22px rgba(220, 235, 255, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.40);
+}
+/* =========================================
+   LIQUID GLASS CURSOR EFFECT
+========================================= */
+
+.liquid-cursor-glow,
+.liquid-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99999;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0;
+  will-change: transform;
+
+  transition:
+    opacity 250ms ease,
+    width 250ms ease,
+    height 250ms ease,
+    background 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.liquid-cursor-glow {
+  width: 85px;
+  height: 85px;
+  margin-left: -42.5px;
+  margin-top: -42.5px;
+
+  background: radial-gradient(
+    circle,
+    rgba(117, 184, 255, 0.19) 0%,
+    rgba(40, 123, 255, 0.12) 35%,
+    rgba(220, 240, 255, 0.04) 65%,
+    transparent 100%
+  );
+
+  border: 1px solid rgba(220, 240, 255, 0.22);
+
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+
+  box-shadow:
+    0 0 25px rgba(75, 155, 255, 0.20),
+    inset 0 0 15px rgba(255, 255, 255, 0.08);
+}
+
+.liquid-cursor-dot {
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  margin-top: -4px;
+
+  background: #FFFFFF;
+
+  box-shadow:
+    0 0 8px rgba(255, 255, 255, 0.95),
+    0 0 18px rgba(117, 184, 255, 0.95),
+    0 0 30px rgba(40, 123, 255, 0.55);
+}
+
+.liquid-cursor-glow.cursor-hover {
+  width: 115px;
+  height: 115px;
+  margin-left: -57.5px;
+  margin-top: -57.5px;
+
+  background: radial-gradient(
+    circle,
+    rgba(220, 240, 255, 0.22),
+    rgba(40, 123, 255, 0.16) 48%,
+    transparent 75%
+  );
+
+  border-color: rgba(220, 240, 255, 0.48);
+
+  box-shadow:
+    0 0 35px rgba(117, 184, 255, 0.35),
+    inset 0 0 20px rgba(255, 255, 255, 0.15);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .landing-environment:hover .liquid-cursor-glow,
+  .landing-environment:hover .liquid-cursor-dot {
+    opacity: 1;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .liquid-cursor-glow,
+  .liquid-cursor-dot {
+    display: none !important;
+  }
+}
+
+/* =========================================
+   GLOBAL SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A1424;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(117, 184, 255, 0.48);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-light);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 640px) {
+  .page-container {
+    padding: 0 18px;
+  }
+
+  .landing-light-orb {
+    opacity: 0.6;
+  }
+
+  .landing-environment::after {
+    opacity: 5.42;
+
+    background-size:
+      115px 125px,
+      190px 205px,
+      280px 270px,
+      155px 175px,
+      230px 220px;
+  }
+
+  .landing-environment::before {
+    animation-duration: 32s;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY — REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .landing-light-orb,
+  .landing-particle,
+  .landing-environment::before,
+  .landing-environment::after {
+    animation: none !important;
+  }
+}
+
+/* =========================================
+   LOGIN PAGE — LANDING BACKGROUND LAYERS
+========================================= */
+
+.landing-environment.login-environment {
+  position: relative;
+  isolation: isolate;
+  background: #050B16;
+}
+
+.landing-environment.login-environment::before {
+  z-index: -2;
+}
+
+.landing-environment.login-environment::after {
+  z-index: -1;
+  opacity: 0.58;
+}
+
+/* Home page: grid background, hero and orbit */
+.tms-page, .tms-hero { background-color: #07172D; }
+.tms-page {
+  background-image: linear-gradient(rgba(120,170,230,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120,170,230,.05) 1px, transparent 1px);
+  background-size: 70px 70px;
+}
+.tms-hero {
+  min-height: calc(100vh - 80px); display: flex; align-items: center;
+  font-family: Arial, Helvetica, sans-serif;
+  background: radial-gradient(circle at 85% 10%, rgba(20,80,170,.55), transparent 45%),
+    radial-gradient(circle at 0% 100%, rgba(20,130,180,.25), transparent 40%);
+}
+.tms-orbit { position: relative; width: 100%; max-width: 520px; aspect-ratio: 1; margin: auto; }
+.tms-ring { position: absolute; border: 1px solid rgba(120,170,230,.18); border-radius: 50%; }
+.tms-core {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  width: 33%; aspect-ratio: 1; border-radius: 28px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #3D86FF, #22C3E6); color: #fff;
+  font-size: clamp(28px, 4vw, 52px); font-weight: 800;
+  box-shadow: 0 0 40px rgba(34,160,240,.4);
+}
+.tms-core small { font-size: 12px; font-weight: 600; }
+.tms-chip {
+  position: absolute; translate: -50% -50%; white-space: nowrap;
+  border: 1px solid #2F456B; border-radius: 999px; background: #0A1C38;
+  padding: 10px 16px; font: 12px ui-monospace, monospace; color: #C1D2E8;
+}
+@media (max-width: 640px) { .tms-chip { font-size: 10px; padding: 6px 8px; } }
+.tms-caret { display: inline-block; width: 10px; height: 18px; margin-left: 2px; vertical-align: middle; background: #22C3E6; animation: tms-blink 1s steps(1) infinite; }
+@keyframes tms-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tms-caret { animation: none; } }
+
+
+.tms-nav { background: transparent; transition: background-color .3s, box-shadow .3s; }
+.tms-nav-overlay { margin-bottom: -84px; }
+.tms-nav-overlay ~ * .tms-hero { min-height: calc(100vh - 90px); padding-top: 84px; }
+.tms-nav:not(.tms-nav-overlay) { background: #07172D; }
+.tms-nav.is-scrolled { background: #fff; box-shadow: 0 6px 24px rgba(3,12,30,.18); }
+.tms-nav.is-scrolled nav > a span { color: #0B3A8C; }
+.tms-nav.is-scrolled nav div > a, .tms-nav.is-scrolled nav button { color: #33486B; }
+.tms-nav.is-scrolled nav div > a:hover { color: #0B5ED7; }
+.tms-nav.is-scrolled nav div > a.text-white { color: #fff; background: linear-gradient(135deg, #1E6FF0, #22C3E6); }
+.tms-nav.is-scrolled nav > button { border-color: #C5D3E8; }
+.tms-progress { position: absolute; left: 0; top: 0; height: 3px; background: linear-gradient(90deg, #22C3E6, #3D86FF); }
+section[id] { scroll-margin-top: 84px; }

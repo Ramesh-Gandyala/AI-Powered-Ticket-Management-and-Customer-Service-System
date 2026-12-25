@@ -92,7 +92,7 @@ function AdminOverview() {
   if (loading) {
     return (
       <div className="flex min-h-[300px] items-center justify-center">
-        <div className="flex items-center gap-3 text-[#D4AF5A]">
+        <div className="flex items-center gap-3 text-[#4B9DFF]">
           <RefreshCw className="h-5 w-5 animate-spin" />
           <p>Loading dashboard overview...</p>
         </div>
@@ -108,7 +108,7 @@ function AdminOverview() {
         <button
           type="button"
           onClick={handleRetry}
-          className="inline-flex items-center gap-2 rounded-lg border border-[#D4AF5A]/40 px-4 py-2 text-[#E8CC83] transition hover:bg-[#D4AF5A]/10"
+          className="inline-flex items-center gap-2 rounded-lg border border-[#4B9DFF]/40 px-4 py-2 text-[#9CCBFF] transition hover:bg-[#4B9DFF]/10"
         >
           <RefreshCw className="h-4 w-4" />
           Retry
@@ -120,11 +120,11 @@ function AdminOverview() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-[#E8CC83]">
+        <h1 className="text-2xl font-semibold text-[#9CCBFF]">
           Admin Overview
         </h1>
 
-        <p className="mt-1 text-sm text-[#B8BAC3]">
+        <p className="mt-1 text-sm text-[#C1D2E8]">
           Monitor your ticket management system.
         </p>
       </div>
@@ -136,14 +136,14 @@ function AdminOverview() {
           return (
             <div
               key={stat.title}
-              className="rounded-xl border border-[#D4AF5A]/20 bg-[#111111] p-5 transition hover:border-[#D4AF5A]/50"
+              className="rounded-xl border border-[#4B9DFF]/20 bg-[#050B16] p-5 transition hover:border-[#4B9DFF]/50"
             >
               <div className="flex items-center justify-between">
-                <p className="text-sm text-[#B8BAC3]">
+                <p className="text-sm text-[#C1D2E8]">
                   {stat.title}
                 </p>
 
-                <Icon className="h-5 w-5 text-[#D4AF5A]" />
+                <Icon className="h-5 w-5 text-[#4B9DFF]" />
               </div>
 
               <p className="mt-4 text-3xl font-semibold text-white">

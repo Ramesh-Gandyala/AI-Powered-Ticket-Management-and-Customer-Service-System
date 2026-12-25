@@ -78,23 +78,23 @@ function CustomerFAQs() {
   }
 
   return (
-    <div className="min-h-full space-y-6 text-[#E8E9ED]">
+    <div className="min-h-full space-y-6 text-[#E4EEFB]">
 
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-[#D4AF5A]">
+          <div className="mb-2 flex items-center gap-2 text-[#4B9DFF]">
             <CircleHelp size={22} />
             <span className="text-xs font-semibold uppercase tracking-[0.2em]">
               Help Center
             </span>
           </div>
 
-          <h1 className="text-2xl font-bold text-[#E8CC83] sm:text-3xl">
+          <h1 className="text-2xl font-bold text-[#9CCBFF] sm:text-3xl">
             Frequently Asked Questions
           </h1>
 
-          <p className="mt-2 text-sm text-[#858995]">
+          <p className="mt-2 text-sm text-[#91A8C5]">
             Find answers to common questions about our support services.
           </p>
         </div>
@@ -103,7 +103,7 @@ function CustomerFAQs() {
           type="button"
           onClick={handleRefresh}
           disabled={loading}
-          className="flex items-center justify-center gap-2 self-start rounded-xl border border-[#30333C] px-4 py-2.5 text-sm text-[#B8BAC3] transition hover:border-[#D4AF5A]/50 hover:text-[#E8CC83] disabled:opacity-50 sm:self-auto"
+          className="flex items-center justify-center gap-2 self-start rounded-xl border border-[#243A5C] px-4 py-2.5 text-sm text-[#C1D2E8] transition hover:border-[#4B9DFF]/50 hover:text-[#9CCBFF] disabled:opacity-50 sm:self-auto"
         >
           <RefreshCw size={16} className={loading ? 'animate-spin' : ''} />
           Refresh
@@ -111,12 +111,12 @@ function CustomerFAQs() {
       </div>
 
       {/* Search and Filter */}
-      <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[#30333C] bg-[#111318] p-4 sm:grid-cols-2 sm:p-5">
+      <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[#243A5C] bg-[#0C1729] p-4 sm:grid-cols-2 sm:p-5">
 
         <div className="relative">
           <Search
             size={18}
-            className="absolute left-4 top-1/2 -translate-y-1/2 text-[#858995]"
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-[#91A8C5]"
           />
 
           <input
@@ -124,14 +124,14 @@ function CustomerFAQs() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search questions or answers..."
-            className="w-full rounded-xl border border-[#30333C] bg-[#0B0C10] py-3 pl-11 pr-4 text-sm text-[#E8E9ED] outline-none transition placeholder:text-[#666B77] focus:border-[#D4AF5A]"
+            className="w-full rounded-xl border border-[#243A5C] bg-[#070F1D] py-3 pl-11 pr-4 text-sm text-[#E4EEFB] outline-none transition placeholder:text-[#6D86A8] focus:border-[#4B9DFF]"
           />
         </div>
 
         <select
           value={selectedCategory}
           onChange={(e) => setSelectedCategory(e.target.value)}
-          className="w-full rounded-xl border border-[#30333C] bg-[#0B0C10] px-4 py-3 text-sm text-[#B8BAC3] outline-none focus:border-[#D4AF5A]"
+          className="w-full rounded-xl border border-[#243A5C] bg-[#070F1D] px-4 py-3 text-sm text-[#C1D2E8] outline-none focus:border-[#4B9DFF]"
         >
           <option value="">All Categories</option>
 
@@ -151,7 +151,7 @@ function CustomerFAQs() {
           <button
             type="button"
             onClick={handleRefresh}
-            className="mt-3 text-sm font-medium text-[#E8CC83] hover:underline"
+            className="mt-3 text-sm font-medium text-[#9CCBFF] hover:underline"
           >
             Try Again
           </button>
@@ -160,8 +160,8 @@ function CustomerFAQs() {
 
       {/* Loading */}
       {loading && (
-        <div className="flex min-h-48 items-center justify-center gap-3 text-sm text-[#B8BAC3]">
-          <RefreshCw size={20} className="animate-spin text-[#D4AF5A]" />
+        <div className="flex min-h-48 items-center justify-center gap-3 text-sm text-[#C1D2E8]">
+          <RefreshCw size={20} className="animate-spin text-[#4B9DFF]" />
           Loading FAQs...
         </div>
       )}
@@ -170,19 +170,19 @@ function CustomerFAQs() {
       {!loading && !error && (
         <div className="space-y-4">
 
-          <p className="text-sm text-[#858995]">
+          <p className="text-sm text-[#91A8C5]">
             {faqs.length} {faqs.length === 1 ? 'question' : 'questions'} found
           </p>
 
           {faqs.length === 0 ? (
-            <div className="rounded-2xl border border-[#30333C] bg-[#111318] px-5 py-14 text-center">
-              <CircleHelp size={35} className="mx-auto text-[#D4AF5A]" />
+            <div className="rounded-2xl border border-[#243A5C] bg-[#0C1729] px-5 py-14 text-center">
+              <CircleHelp size={35} className="mx-auto text-[#4B9DFF]" />
 
-              <h2 className="mt-4 text-lg font-semibold text-[#E8CC83]">
+              <h2 className="mt-4 text-lg font-semibold text-[#9CCBFF]">
                 No FAQs Found
               </h2>
 
-              <p className="mt-2 text-sm text-[#858995]">
+              <p className="mt-2 text-sm text-[#91A8C5]">
                 Try a different search term or category.
               </p>
             </div>
@@ -193,7 +193,7 @@ function CustomerFAQs() {
               return (
                 <div
                   key={faq.id}
-                  className="overflow-hidden rounded-xl border border-[#30333C] bg-[#111318] transition hover:border-[#D4AF5A]/30"
+                  className="overflow-hidden rounded-xl border border-[#243A5C] bg-[#0C1729] transition hover:border-[#4B9DFF]/30"
                 >
                   <button
                     type="button"
@@ -202,26 +202,26 @@ function CustomerFAQs() {
                     className="flex w-full items-center justify-between gap-4 p-5 text-left"
                   >
                     <div className="min-w-0">
-                      <span className="mb-2 inline-block rounded-md border border-[#D4AF5A]/20 bg-[#D4AF5A]/5 px-2 py-1 text-xs text-[#D4AF5A]">
+                      <span className="mb-2 inline-block rounded-md border border-[#4B9DFF]/20 bg-[#4B9DFF]/5 px-2 py-1 text-xs text-[#4B9DFF]">
                         {faq.category_name || faq.category || 'General'}
                       </span>
 
-                      <h3 className="text-sm font-semibold leading-6 text-[#E8E9ED] sm:text-base">
+                      <h3 className="text-sm font-semibold leading-6 text-[#E4EEFB] sm:text-base">
                         {faq.question}
                       </h3>
                     </div>
 
                     <ChevronDown
                       size={20}
-                      className={`shrink-0 text-[#D4AF5A] transition-transform duration-200 ${
+                      className={`shrink-0 text-[#4B9DFF] transition-transform duration-200 ${
                         isExpanded ? 'rotate-180' : ''
                       }`}
                     />
                   </button>
 
                   {isExpanded && (
-                    <div className="border-t border-[#30333C] px-5 py-5">
-                      <p className="whitespace-pre-line text-sm leading-7 text-[#B8BAC3]">
+                    <div className="border-t border-[#243A5C] px-5 py-5">
+                      <p className="whitespace-pre-line text-sm leading-7 text-[#C1D2E8]">
                         {faq.answer}
                       </p>
                     </div>

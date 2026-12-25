@@ -3,8 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 import PublicLayout from './layouts/public/PublicLayout'
 import Home from './pages/public/Home'
-import Login from './pages/auth/login'
-import Register from './pages/auth/register'
+import AuthPage from './pages/auth/AuthPage'
 
 // Protected Route
 import ProtectedRoute from './routes/guards/ProtectedRoute'
@@ -43,8 +42,14 @@ function App() {
         </Route>
 
         {/* Authentication Pages */}
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
+        <Route
+          path="/login"
+          element={<AuthPage initialMode="login" />}
+        />
+        <Route
+          path="/register"
+          element={<AuthPage initialMode="signup" />}
+        />
 
         {/* Admin Routes */}
         <Route element={<ProtectedRoute allowedRoles={['ADMIN']} />}>

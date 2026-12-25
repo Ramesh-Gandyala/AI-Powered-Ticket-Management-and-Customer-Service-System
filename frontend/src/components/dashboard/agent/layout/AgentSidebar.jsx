@@ -38,19 +38,19 @@ function AgentSidebar({ onUltronClick }) {
   }
 
   return (
-    <aside className="fixed left-0 top-0 z-40 flex h-screen w-64 flex-col border-r border-[#30333C] bg-[#0B0C10]">
+    <aside className="fixed left-0 top-0 z-40 flex h-screen w-64 flex-col border-r border-[#243A5C] bg-[#070F1D]">
 
       {/* Logo */}
-      <div className="flex h-20 shrink-0 items-center gap-3 border-b border-[#30333C] px-6">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#D4AF5A]/40 bg-[#D4AF5A]/10">
-          <Headset size={22} className="text-[#D4AF5A]" />
+      <div className="flex h-20 shrink-0 items-center gap-3 border-b border-[#243A5C] px-6">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#4B9DFF]/40 bg-[#4B9DFF]/10">
+          <Headset size={22} className="text-[#4B9DFF]" />
         </div>
 
         <div>
-          <h1 className="text-lg font-bold tracking-wide text-[#D4AF5A]">
+          <h1 className="text-lg font-bold tracking-wide text-[#4B9DFF]">
             TMS
           </h1>
-          <p className="text-xs text-[#858995]">
+          <p className="text-xs text-[#91A8C5]">
             Agent Panel
           </p>
         </div>
@@ -69,8 +69,8 @@ function AgentSidebar({ onUltronClick }) {
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200 ${
                   isActive
-                    ? 'border border-[#D4AF5A]/30 bg-[#D4AF5A]/10 text-[#E8CC83] shadow-[0_0_15px_rgba(212,175,90,0.08)]'
-                    : 'text-[#B8BAC3] hover:bg-[#1C1F27] hover:text-white'
+                    ? 'border border-[#4B9DFF]/30 bg-[#4B9DFF]/10 text-[#9CCBFF] shadow-[0_0_15px_rgba(75,157,255,0.08)]'
+                    : 'text-[#C1D2E8] hover:bg-[#14243A] hover:text-white'
                 }`
               }
             >
@@ -83,15 +83,15 @@ function AgentSidebar({ onUltronClick }) {
         <button
           type="button"
           onClick={onUltronClick}
-          className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#B8BAC3] transition-all duration-200 hover:bg-[#D4AF5A]/10 hover:text-[#E8CC83]"
+          className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-[#C1D2E8] transition-all duration-200 hover:bg-[#4B9DFF]/10 hover:text-[#9CCBFF]"
         >
-          <Bot size={18} className="text-[#D4AF5A]" />
+          <Bot size={18} className="text-[#4B9DFF]" />
           <span>ULTRON AI</span>
         </button>
       </nav>
 
       {/* Footer */}
-      <div className="shrink-0 border-t border-[#30333C] px-4 py-4">
+      <div className="shrink-0 border-t border-[#243A5C] px-4 py-4">
 
         {/* Logout */}
         <button
@@ -104,8 +104,8 @@ function AgentSidebar({ onUltronClick }) {
         </button>
 
         {/* Workspace */}
-        <div className="border-t border-[#30333C] pt-4 px-2">
-          <p className="text-xs text-[#858995]">
+        <div className="border-t border-[#243A5C] pt-4 px-2">
+          <p className="text-xs text-[#91A8C5]">
             TMS Agent Workspace
           </p>
         </div>

@@ -8,4 +8,10 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+
+  server: {
+    allowedHosts: [
+      'designs-surname-titanium-metals.trycloudflare.com',
+    ],
+  },
 })

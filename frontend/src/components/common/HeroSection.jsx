@@ -1,120 +1,56 @@
-
 import { useState } from 'react'
-
-import {
-  ArrowRight,
-  CheckCircle2,
-} from 'lucide-react'
-
 import { Link } from 'react-router-dom'
-
-import UltronChatWidget from '../common/UltronChatWidget'
+import FeatureOrbit from './FeatureOrbit'
+import TypedLine from './TypedLine'
+import UltronChatWidget from './UltronChatWidget'
 
 function HeroSection() {
   const [isUltronOpen, setIsUltronOpen] = useState(false)
 
   return (
     <>
-      <section
-        id="home"
-        className="relative isolate flex min-h-[calc(100vh-80px)] items-center justify-center overflow-hidden bg-[#0B0C10] px-6 py-16"
-      >
-        {/* Background Glow */}
-        <div className="pointer-events-none absolute -left-40 top-10 -z-10 h-[450px] w-[450px] rounded-full bg-[#D4AF5A]/10 blur-[130px]" />
+      <section id="home" className="tms-hero">
+        <div className="mx-auto grid w-full max-w-[1280px] items-center gap-12 px-6 py-16 lg:grid-cols-[1.15fr_1fr]">
+          <div>
+            <p className="inline-flex items-center gap-3 rounded-full border border-[#2B5C8F] px-5 py-3 font-mono text-xs uppercase tracking-[3px] text-[#22C3E6]">
+              <span className="h-2 w-2 rounded-full bg-[#22C3E6]" />
+              Intelligent ticket management
+            </p>
 
-        <div className="pointer-events-none absolute -right-40 bottom-0 -z-10 h-[450px] w-[450px] rounded-full bg-[#C0C5CE]/[0.07] blur-[130px]" />
-
-        {/* Centered Hero Content */}
-        <div className="relative z-10 mx-auto flex w-full max-w-[900px] flex-col items-center text-center">
-
-          {/* ULTRON AI Robot */}
-          <div className="mb-7 flex justify-center">
-            <button
-              type="button"
-              onClick={() => setIsUltronOpen(true)}
-              aria-label="Open ULTRON AI chat"
-              className="group inline-flex flex-col items-center rounded-2xl p-2 transition-all duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF5A]"
-            >
-              {/* Robot Image and Ambient Glow */}
-              <div className="relative flex items-center justify-center">
-
-                {/* Gold Ambient Lighting */}
-                <div className="pointer-events-none absolute inset-5 rounded-full bg-[#D4AF5A]/20 blur-3xl transition-all duration-300 group-hover:bg-[#D4AF5A]/35" />
-
-                {/* Robot */}
-                <img
-                  src="/images/ultron-robot.gif"
-                  alt="ULTRON AI Assistant"
-                  className="relative z-10 h-auto w-28 object-contain sm:w-36"
-                />
-
-              </div>
-
-              {/* ULTRON AI Name */}
-              <span className="mt-1 text-sm font-bold tracking-wider text-[#E8CC83] transition-colors duration-300 group-hover:text-[#F0DDAA]">
-                ULTRON-AI
+            <h1 className="mt-10 text-5xl leading-[1.25] tracking-tight text-[#F0F6FF] lg:text-[68px]">
+              We simplify the
+              <span className="block bg-gradient-to-r from-[#22B5E8] via-[#3D86FF] to-[#7FE0F5] bg-clip-text text-transparent">
+                customer support
               </span>
+              your business runs on.
+            </h1>
 
-              {/* Assistant Description */}
-              <span className="mt-1 text-[10px] text-[#858995] transition-colors duration-300 group-hover:text-[#B8BAC3]">
-                Your AI Support Assistant
-              </span>
-            </button>
-          </div>
+            <p className="mt-8 max-w-[720px] text-lg leading-9 text-[#91A8C5]">
+              TMS brings customer queries, support tickets and FAQs into one place,
+              with dashboards for customers, agents and admins and an AI assistant
+              to help you find answers faster.
+            </p>
 
-          {/* Main Heading */}
-          <h1 className="max-w-[800px] text-4xl font-bold leading-[1.2] tracking-tight text-[#F5F5F5] sm:text-5xl lg:text-[64px]">
-            Customer Support,
-            <span className="mt-2 block bg-gradient-to-r from-[#F0DDAA] via-[#D4AF5A] to-[#A88743] bg-clip-text text-transparent">
-              Simplified.
-            </span>
-          </h1>
+            <TypedLine />
 
-          {/* Description */}
-          <p className="mt-7 max-w-[680px] text-base leading-8 text-[#B8BAC3] md:text-lg">
-            Manage customer queries, track support tickets, and deliver
-            faster solutions with an intelligent ticket management
-            platform powered by AI.
-          </p>
-
-          {/* Action Buttons */}
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              to="/register"
-              className="group inline-flex items-center gap-3 rounded-xl border border-[#E8CC83]/40 bg-gradient-to-r from-[#D4AF5A] to-[#A88743] px-7 py-4 text-sm font-bold text-[#111111] shadow-[0_8px_30px_rgba(212,175,90,0.18)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_35px_rgba(212,175,90,0.35)]"
-            >
-              Get Started
-              <ArrowRight
-                size={18}
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </Link>
-
-            <a
-              href="#features"
-              className="rounded-xl border border-[#C0C5CE]/25 bg-[#FFFFFF]/[0.03] px-7 py-4 text-sm font-semibold text-[#E0E3E8] backdrop-blur-md transition-all duration-300 hover:border-[#D4AF5A]/60 hover:bg-[#D4AF5A]/[0.06] hover:text-[#E8CC83]"
-            >
-              Explore Features
-            </a>
-          </div>
-
-          {/* Trust Indicators */}
-          <div className="mt-10 flex flex-wrap justify-center gap-x-7 gap-y-4">
-            <div className="flex items-center gap-2 text-sm text-[#B8BAC3]">
-              <CheckCircle2 size={17} className="text-[#D4AF5A]" />
-              Easy Ticket Tracking
-            </div>
-
-            <div className="flex items-center gap-2 text-sm text-[#B8BAC3]">
-              <CheckCircle2 size={17} className="text-[#D4AF5A]" />
-              AI-Powered Assistance
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link to="/register" className="rounded-2xl bg-gradient-to-r from-[#22C3E6] to-[#3D7BFF] px-9 py-5 font-medium text-[#050B16] shadow-[0_14px_40px_rgba(34,181,232,0.3)]">
+                Get started →
+              </Link>
+              <a href="#features" className="rounded-2xl border border-[#2F456B] bg-white/[0.03] px-9 py-5 font-medium text-white">
+                Explore features
+              </a>
             </div>
           </div>
 
+          <FeatureOrbit
+            isChatOpen={isUltronOpen}
+            onOpenChat={() => setIsUltronOpen(true)}
+          />
         </div>
       </section>
 
-      {/* ULTRON Chat Popup */}
+      {/* ULTRON AI Chat Popup */}
       <UltronChatWidget
         isOpen={isUltronOpen}
         onClose={() => setIsUltronOpen(false)}

@@ -69,7 +69,7 @@ function CustomerMyTickets() {
       case 'CLOSED':
         return 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
       default:
-        return 'border-[#858995]/30 bg-[#858995]/10 text-[#B8BAC3]'
+        return 'border-[#91A8C5]/30 bg-[#91A8C5]/10 text-[#C1D2E8]'
     }
   }
 
@@ -79,9 +79,9 @@ function CustomerMyTickets() {
         <div className="text-center">
           <RefreshCw
             size={28}
-            className="mx-auto animate-spin text-[#D4AF5A]"
+            className="mx-auto animate-spin text-[#4B9DFF]"
           />
-          <p className="mt-3 text-sm text-[#B8BAC3]">
+          <p className="mt-3 text-sm text-[#C1D2E8]">
             Loading your tickets...
           </p>
         </div>
@@ -91,13 +91,13 @@ function CustomerMyTickets() {
 
   if (error) {
     return (
-      <div className="rounded-2xl border border-red-500/20 bg-[#111319] p-8 text-center">
+      <div className="rounded-2xl border border-red-500/20 bg-[#0C1729] p-8 text-center">
         <p className="text-red-400">{error}</p>
 
         <button
           type="button"
           onClick={handleRefresh}
-          className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#D4AF5A] px-5 py-2.5 text-sm font-semibold text-black hover:bg-[#E8CC83]"
+          className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#4B9DFF] px-5 py-2.5 text-sm font-semibold text-black hover:bg-[#9CCBFF]"
         >
           <RefreshCw size={16} />
           Try Again
@@ -114,7 +114,7 @@ function CustomerMyTickets() {
           <h1 className="text-2xl font-bold text-white sm:text-3xl">
             My Tickets
           </h1>
-          <p className="mt-2 text-sm text-[#858995]">
+          <p className="mt-2 text-sm text-[#91A8C5]">
             View and track your support tickets.
           </p>
         </div>
@@ -122,7 +122,7 @@ function CustomerMyTickets() {
         <button
           type="button"
           onClick={handleRefresh}
-          className="inline-flex items-center gap-2 self-start rounded-xl border border-[#30333C] bg-[#14161C] px-4 py-2.5 text-sm text-[#B8BAC3] transition hover:border-[#D4AF5A]/50 hover:text-[#D4AF5A]"
+          className="inline-flex items-center gap-2 self-start rounded-xl border border-[#243A5C] bg-[#0F1C31] px-4 py-2.5 text-sm text-[#C1D2E8] transition hover:border-[#4B9DFF]/50 hover:text-[#4B9DFF]"
         >
           <RefreshCw size={16} />
           Refresh
@@ -130,23 +130,23 @@ function CustomerMyTickets() {
       </div>
 
       {/* Ticket Count */}
-      <div className="rounded-2xl border border-[#30333C] bg-[#111319] p-5">
-        <p className="text-sm text-[#858995]">Total Support Tickets</p>
-        <p className="mt-2 text-3xl font-bold text-[#D4AF5A]">
+      <div className="rounded-2xl border border-[#243A5C] bg-[#0C1729] p-5">
+        <p className="text-sm text-[#91A8C5]">Total Support Tickets</p>
+        <p className="mt-2 text-3xl font-bold text-[#4B9DFF]">
           {tickets.length}
         </p>
       </div>
 
       {/* Ticket List */}
       {tickets.length === 0 ? (
-        <div className="rounded-2xl border border-[#30333C] bg-[#111319] px-5 py-12 text-center">
-          <Ticket size={36} className="mx-auto text-[#858995]" />
+        <div className="rounded-2xl border border-[#243A5C] bg-[#0C1729] px-5 py-12 text-center">
+          <Ticket size={36} className="mx-auto text-[#91A8C5]" />
 
           <h2 className="mt-4 text-lg font-semibold text-white">
             No Tickets Found
           </h2>
 
-          <p className="mt-2 text-sm text-[#858995]">
+          <p className="mt-2 text-sm text-[#91A8C5]">
             You don't have any support tickets yet.
           </p>
         </div>
@@ -155,17 +155,17 @@ function CustomerMyTickets() {
           {tickets.map((ticket) => (
             <div
               key={ticket.id}
-              className="rounded-2xl border border-[#30333C] bg-[#111319] p-5 transition hover:border-[#D4AF5A]/30 sm:p-6"
+              className="rounded-2xl border border-[#243A5C] bg-[#0C1729] p-5 transition hover:border-[#4B9DFF]/30 sm:p-6"
             >
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
-                  <p className="text-xs text-[#858995]">Ticket ID</p>
+                  <p className="text-xs text-[#91A8C5]">Ticket ID</p>
 
-                  <h2 className="mt-1 text-lg font-semibold text-[#E8CC83]">
+                  <h2 className="mt-1 text-lg font-semibold text-[#9CCBFF]">
                     {ticket.ticket_id}
                   </h2>
 
-                  <p className="mt-2 text-sm text-[#B8BAC3]">
+                  <p className="mt-2 text-sm text-[#C1D2E8]">
                     Category: {ticket.category || 'General'}
                   </p>
                 </div>
@@ -177,19 +177,19 @@ function CustomerMyTickets() {
                     {(ticket.status || 'UNKNOWN').replace('_', ' ')}
                   </span>
 
-                  <p className="text-xs text-[#858995]">
+                  <p className="text-xs text-[#91A8C5]">
                     Created: {formatDate(ticket.created_at)}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-5 border-t border-[#30333C] pt-4">
+              <div className="mt-5 border-t border-[#243A5C] pt-4">
                 <button
                   type="button"
                   onClick={() =>
                     navigate(`/customer/tickets/${ticket.ticket_id}`)
                   }
-                  className="rounded-lg border border-[#D4AF5A]/30 bg-[#D4AF5A]/10 px-4 py-2 text-sm font-medium text-[#E8CC83] transition hover:bg-[#D4AF5A]/20"
+                  className="rounded-lg border border-[#4B9DFF]/30 bg-[#4B9DFF]/10 px-4 py-2 text-sm font-medium text-[#9CCBFF] transition hover:bg-[#4B9DFF]/20"
                 >
                   View Details
                 </button>

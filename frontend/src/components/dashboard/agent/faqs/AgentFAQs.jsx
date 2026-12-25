@@ -152,16 +152,16 @@ function AgentFAQs() {
   }
 
   return (
-    <div className="min-h-screen bg-[#090A0D] p-6 text-white md:p-8">
+    <div className="min-h-screen bg-[#050B16] p-6 text-white md:p-8">
 
       {/* Header */}
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#E8CC83]">
+          <h1 className="text-2xl font-bold text-[#9CCBFF]">
             Frequently Asked Questions
           </h1>
 
-          <p className="mt-2 text-sm text-[#858995]">
+          <p className="mt-2 text-sm text-[#91A8C5]">
             Find answers to common customer support questions.
           </p>
         </div>
@@ -170,7 +170,7 @@ function AgentFAQs() {
           type="button"
           onClick={handleRefresh}
           disabled={refreshing}
-          className="flex items-center gap-2 rounded-xl border border-[#D4AF5A]/30 bg-[#D4AF5A]/10 px-4 py-2.5 text-sm text-[#E8CC83] transition hover:bg-[#D4AF5A]/20 disabled:opacity-50"
+          className="flex items-center gap-2 rounded-xl border border-[#4B9DFF]/30 bg-[#4B9DFF]/10 px-4 py-2.5 text-sm text-[#9CCBFF] transition hover:bg-[#4B9DFF]/20 disabled:opacity-50"
         >
           <RefreshCw
             size={16}
@@ -186,7 +186,7 @@ function AgentFAQs() {
         <div className="relative">
           <Search
             size={18}
-            className="absolute left-4 top-1/2 -translate-y-1/2 text-[#858995]"
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-[#91A8C5]"
           />
 
           <input
@@ -194,14 +194,14 @@ function AgentFAQs() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search questions or answers..."
-            className="w-full rounded-xl border border-[#30333C] bg-[#111319] py-3 pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-[#858995] focus:border-[#D4AF5A]/60"
+            className="w-full rounded-xl border border-[#243A5C] bg-[#0C1729] py-3 pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-[#91A8C5] focus:border-[#4B9DFF]/60"
           />
         </div>
 
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="w-full rounded-xl border border-[#30333C] bg-[#111319] px-4 py-3 text-sm text-[#B8BAC3] outline-none focus:border-[#D4AF5A]/60"
+          className="w-full rounded-xl border border-[#243A5C] bg-[#0C1729] px-4 py-3 text-sm text-[#C1D2E8] outline-none focus:border-[#4B9DFF]/60"
         >
           <option value="">All Categories</option>
 
@@ -216,13 +216,13 @@ function AgentFAQs() {
 
       {/* Loading */}
       {loading ? (
-        <div className="flex items-center justify-center rounded-2xl border border-[#30333C] bg-[#111319] py-20">
+        <div className="flex items-center justify-center rounded-2xl border border-[#243A5C] bg-[#0C1729] py-20">
           <LoaderCircle
             size={22}
-            className="mr-3 animate-spin text-[#D4AF5A]"
+            className="mr-3 animate-spin text-[#4B9DFF]"
           />
 
-          <span className="text-sm text-[#B8BAC3]">
+          <span className="text-sm text-[#C1D2E8]">
             Loading FAQs...
           </span>
         </div>
@@ -236,30 +236,30 @@ function AgentFAQs() {
           <button
             type="button"
             onClick={handleRetry}
-            className="mt-4 text-sm text-[#E8CC83] hover:underline"
+            className="mt-4 text-sm text-[#9CCBFF] hover:underline"
           >
             Try Again
           </button>
         </div>
       ) : faqs.length === 0 ? (
-        <div className="rounded-2xl border border-[#30333C] bg-[#111319] py-20 text-center">
+        <div className="rounded-2xl border border-[#243A5C] bg-[#0C1729] py-20 text-center">
           <HelpCircle
             size={42}
-            className="mx-auto mb-4 text-[#858995]"
+            className="mx-auto mb-4 text-[#91A8C5]"
           />
 
           <h2 className="text-lg font-semibold text-white">
             No FAQs Found
           </h2>
 
-          <p className="mt-2 text-sm text-[#858995]">
+          <p className="mt-2 text-sm text-[#91A8C5]">
             No published FAQs match your search.
           </p>
         </div>
       ) : (
         <div className="space-y-4">
 
-          <p className="text-sm text-[#858995]">
+          <p className="text-sm text-[#91A8C5]">
             {faqs.length} published FAQ{faqs.length !== 1 ? 's' : ''} available
           </p>
 
@@ -269,7 +269,7 @@ function AgentFAQs() {
             return (
               <div
                 key={faq.id}
-                className="overflow-hidden rounded-2xl border border-[#30333C] bg-[#111319] transition hover:border-[#D4AF5A]/30"
+                className="overflow-hidden rounded-2xl border border-[#243A5C] bg-[#0C1729] transition hover:border-[#4B9DFF]/30"
               >
                 <button
                   type="button"
@@ -279,7 +279,7 @@ function AgentFAQs() {
                   className="flex w-full items-center justify-between gap-4 p-5 text-left"
                 >
                   <div className="min-w-0">
-                    <span className="mb-3 inline-block rounded-lg border border-[#D4AF5A]/30 bg-[#D4AF5A]/10 px-3 py-1 text-xs text-[#E8CC83]">
+                    <span className="mb-3 inline-block rounded-lg border border-[#4B9DFF]/30 bg-[#4B9DFF]/10 px-3 py-1 text-xs text-[#9CCBFF]">
                       {faq.category_name || faq.category_ref?.name || 'General'}
                     </span>
 
@@ -290,15 +290,15 @@ function AgentFAQs() {
 
                   <ChevronDown
                     size={20}
-                    className={`shrink-0 text-[#D4AF5A] transition-transform duration-200 ${
+                    className={`shrink-0 text-[#4B9DFF] transition-transform duration-200 ${
                       isExpanded ? 'rotate-180' : ''
                     }`}
                   />
                 </button>
 
                 {isExpanded && (
-                  <div className="border-t border-[#30333C] bg-[#090A0D] px-5 py-5">
-                    <p className="whitespace-pre-wrap text-sm leading-7 text-[#B8BAC3]">
+                  <div className="border-t border-[#243A5C] bg-[#050B16] px-5 py-5">
+                    <p className="whitespace-pre-wrap text-sm leading-7 text-[#C1D2E8]">
                       {faq.answer}
                     </p>
                   </div>
@@ -315,7 +315,7 @@ function AgentFAQs() {
         <button
           type="button"
           onClick={handleCategoryRetry}
-          className="mt-4 text-xs text-[#858995] hover:text-[#E8CC83]"
+          className="mt-4 text-xs text-[#91A8C5] hover:text-[#9CCBFF]"
         >
           Reload FAQ categories
         </button>

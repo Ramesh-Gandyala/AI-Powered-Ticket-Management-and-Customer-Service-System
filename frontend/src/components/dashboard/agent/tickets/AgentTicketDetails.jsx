@@ -18,12 +18,12 @@ import { apiRequest } from '../../../../services/api/api'
 function DetailItem({ icon: Icon, label, value }) {
   return (
     <div className="flex items-start gap-3">
-      <div className="rounded-lg border border-[#D4AF5A]/20 bg-[#D4AF5A]/10 p-2">
-        <Icon size={17} className="text-[#D4AF5A]" />
+      <div className="rounded-lg border border-[#4B9DFF]/20 bg-[#4B9DFF]/10 p-2">
+        <Icon size={17} className="text-[#4B9DFF]" />
       </div>
 
       <div>
-        <p className="text-xs text-[#858995]">{label}</p>
+        <p className="text-xs text-[#91A8C5]">{label}</p>
         <p className="mt-1 text-sm font-medium text-white">
           {value || 'N/A'}
         </p>
@@ -90,7 +90,7 @@ function AgentTicketDetails() {
       CLOSED: 'border-gray-500/30 bg-gray-500/10 text-gray-400',
     }
 
-    return styles[status] || 'border-[#D4AF5A]/30 bg-[#D4AF5A]/10 text-[#E8CC83]'
+    return styles[status] || 'border-[#4B9DFF]/30 bg-[#4B9DFF]/10 text-[#9CCBFF]'
   }
 
   return (
@@ -100,26 +100,26 @@ function AgentTicketDetails() {
       <div>
         <button
           onClick={() => navigate('/agent/tickets')}
-          className="mb-5 flex items-center gap-2 text-sm text-[#B8BAC3] transition hover:text-[#E8CC83]"
+          className="mb-5 flex items-center gap-2 text-sm text-[#C1D2E8] transition hover:text-[#9CCBFF]"
         >
           <ArrowLeft size={17} />
           Back to My Tickets
         </button>
 
-        <h1 className="text-3xl font-bold text-[#D4AF5A]">
+        <h1 className="text-3xl font-bold text-[#4B9DFF]">
           Ticket Details
         </h1>
 
-        <p className="mt-2 text-sm text-[#B8BAC3]">
+        <p className="mt-2 text-sm text-[#C1D2E8]">
           View complete information about this assigned ticket.
         </p>
       </div>
 
       {/* Loading */}
       {loading && (
-        <div className="flex items-center justify-center rounded-2xl border border-[#30333C] bg-[#14161C] p-12">
-          <RefreshCw size={22} className="animate-spin text-[#D4AF5A]" />
-          <span className="ml-3 text-sm text-[#B8BAC3]">
+        <div className="flex items-center justify-center rounded-2xl border border-[#243A5C] bg-[#0F1C31] p-12">
+          <RefreshCw size={22} className="animate-spin text-[#4B9DFF]" />
+          <span className="ml-3 text-sm text-[#C1D2E8]">
             Loading ticket details...
           </span>
         </div>
@@ -132,7 +132,7 @@ function AgentTicketDetails() {
 
           <button
             onClick={handleRetry}
-            className="mt-4 flex items-center gap-2 rounded-lg border border-[#D4AF5A]/40 px-4 py-2 text-sm text-[#E8CC83] transition hover:bg-[#D4AF5A]/10"
+            className="mt-4 flex items-center gap-2 rounded-lg border border-[#4B9DFF]/40 px-4 py-2 text-sm text-[#9CCBFF] transition hover:bg-[#4B9DFF]/10"
           >
             <RefreshCw size={15} />
             Try Again
@@ -143,14 +143,14 @@ function AgentTicketDetails() {
       {/* Ticket Information */}
       {!loading && !error && ticket && (
         <>
-          <div className="rounded-2xl border border-[#30333C] bg-gradient-to-br from-[#181A21] to-[#101116] p-6">
+          <div className="rounded-2xl border border-[#243A5C] bg-gradient-to-br from-[#11203A] to-[#0A1424] p-6">
 
             <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
 
               <div>
-                <p className="text-sm text-[#858995]">Ticket ID</p>
+                <p className="text-sm text-[#91A8C5]">Ticket ID</p>
 
-                <h2 className="mt-2 text-2xl font-bold text-[#E8CC83]">
+                <h2 className="mt-2 text-2xl font-bold text-[#9CCBFF]">
                   {ticket.ticket_id}
                 </h2>
               </div>
@@ -161,7 +161,7 @@ function AgentTicketDetails() {
 
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-7 border-t border-[#30333C] pt-7 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid grid-cols-1 gap-7 border-t border-[#243A5C] pt-7 sm:grid-cols-2 lg:grid-cols-3">
 
               <DetailItem
                 icon={Tag}
@@ -207,18 +207,18 @@ function AgentTicketDetails() {
           </div>
 
           {/* Customer Query */}
-          <div className="rounded-2xl border border-[#30333C] bg-[#14161C] p-6">
+          <div className="rounded-2xl border border-[#243A5C] bg-[#0F1C31] p-6">
 
             <div className="flex items-center gap-3">
-              <FileText size={21} className="text-[#D4AF5A]" />
+              <FileText size={21} className="text-[#4B9DFF]" />
 
               <h2 className="text-lg font-semibold text-white">
                 Customer Query
               </h2>
             </div>
 
-            <div className="mt-5 rounded-xl border border-[#30333C] bg-[#0B0C10] p-5">
-              <p className="whitespace-pre-wrap text-sm leading-7 text-[#B8BAC3]">
+            <div className="mt-5 rounded-xl border border-[#243A5C] bg-[#070F1D] p-5">
+              <p className="whitespace-pre-wrap text-sm leading-7 text-[#C1D2E8]">
                 {ticket.query || 'No query information available.'}
               </p>
             </div>

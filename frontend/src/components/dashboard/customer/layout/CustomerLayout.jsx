@@ -14,7 +14,7 @@ function CustomerLayout({ children }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#090A0D] text-white">
+    <div className="min-h-screen bg-[#050B16] text-white">
 
       {/* Mobile Sidebar Overlay */}
       {isSidebarOpen && (
