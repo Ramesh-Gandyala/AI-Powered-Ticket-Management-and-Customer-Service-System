@@ -1,560 +1,521 @@
 # AI-Powered Ticket Management and Customer Service System
 
-A full-stack customer support platform that helps customers raise support queries, enables agents to manage and resolve tickets, and gives administrators visibility over users, agents, FAQs, and support operations. The system also includes **ULTRON**, a locally hosted AI assistant for customer support, and AI-based query categorization.
+A full-stack customer support application that brings customer queries, support tickets, FAQs, notifications, and AI-assisted support into one platform. Customers can submit and track queries, agents can turn queries into tickets and manage progress, and administrators can oversee users, tickets, and FAQs.
+
+The application includes **ULTRON**, an AI support assistant powered locally by Ollama, and automatic classification of customer queries into support categories.
 
 ## Table of Contents
 
-- [Project Overview](#project-overview)
-- [Key Features](#key-features)
-- [User Roles and Workflows](#user-roles-and-workflows)
+- [Overview](#overview)
+- [Features](#features)
+- [Roles and Workflows](#roles-and-workflows)
 - [Technology Stack](#technology-stack)
-- [System Architecture](#system-architecture)
+- [Architecture](#architecture)
 - [Repository Structure](#repository-structure)
 - [Prerequisites](#prerequisites)
-- [Installation and Setup](#installation-and-setup)
-  - [1. Clone the Repository](#1-clone-the-repository)
-  - [2. Configure the Backend](#2-configure-the-backend)
-  - [3. Configure Environment Variables](#3-configure-environment-variables)
-  - [4. Set Up the Database](#4-set-up-the-database)
-  - [5. Create an Administrator Account](#5-create-an-administrator-account)
-  - [6. Start the Backend](#6-start-the-backend)
-  - [7. Configure and Start the Frontend](#7-configure-and-start-the-frontend)
-  - [8. Set Up ULTRON AI](#8-set-up-ultron-ai)
-- [API Overview](#api-overview)
-- [Authentication and Security](#authentication-and-security)
+- [Installation](#installation)
+- [Environment Variables](#environment-variables)
+- [Running the Application](#running-the-application)
+- [API Reference](#api-reference)
+- [Authentication and Permissions](#authentication-and-permissions)
 - [Troubleshooting](#troubleshooting)
-- [Future Enhancements](#future-enhancements)
+- [Known Development Notes](#known-development-notes)
+- [License](#license)
 
-## Project Overview
+## Overview
 
-The application follows a role-based support workflow:
+The system uses a role-based workflow:
 
-1. A customer registers, verifies their email address, and signs in.
-2. The customer submits a support query through the customer dashboard.
-3. ULTRON's local language model classifies the query into a support category.
-4. An agent reviews pending queries and converts an appropriate query into a ticket.
-5. The ticket is created with the **OPEN** status and assigned to the agent who created it.
-6. The agent updates the ticket status as work progresses.
-7. Customers can follow their queries and ticket progress.
-8. Administrators manage users, agents, tickets, and frequently asked questions.
+1. A customer creates an account and verifies their email address.
+2. The customer submits a support query from the customer dashboard.
+3. The backend uses the local Ollama model to classify the query as Technical, Billing, Account, or General.
+4. The query appears in the agent workflow for review.
+5. An agent converts the query into a ticket. New tickets start with the **OPEN** status.
+6. The assigned agent updates the ticket as work progresses and records remarks in ticket history.
+7. Customers can review their queries, tickets, and ticket progress.
+8. Administrators can review users and tickets and manage FAQ categories and FAQs.
 
-The backend exposes REST APIs and the React frontend consumes them using the browser Fetch API.
+The React frontend communicates with the Django REST API using the browser Fetch API.
 
-## Key Features
+## Features
 
-### Authentication and Accounts
-- Separate registration and login flows for customers and agents.
-- Email verification before an account becomes active.
-- Role-based access for **Admin**, **Agent**, and **Customer**.
-- JWT-based authentication using access and refresh tokens.
-- Google sign-in integration for supported customer accounts.
+### Authentication and accounts
 
-### Customer Dashboard
-- Customer overview.
-- Submit support queries without manually selecting a category.
-- AI-assisted categorization of submitted queries.
+- Role-based accounts: **ADMIN**, **AGENT**, and **CUSTOMER**.
+- Customer and agent registration API endpoints.
+- Email verification for registered customer and agent accounts.
+- Separate login flows for administrators, agents, and customers.
+- JWT access and refresh tokens through Django REST Framework SimpleJWT.
+- Google sign-in through Google Identity Services and backend ID-token verification.
+- The current web registration form creates customer accounts. Agent registration is available through the backend API.
+
+### Customer features
+
+- Customer dashboard and overview.
+- Submit support queries.
+- Automatic AI-assisted query categorization.
 - View submitted queries and their status.
-- View tickets and ticket progress.
+- View personal tickets and ticket progress history.
 - Browse published FAQs.
-- Access the ULTRON AI chat assistant.
+- View notifications.
+- Open the ULTRON support assistant.
 
-### Agent Dashboard
-- Agent overview and support statistics.
+### Agent features
+
+- Agent dashboard and overview statistics.
 - Review pending customer queries.
-- Convert a pending query into a ticket.
+- Convert queries into tickets.
 - View assigned tickets and ticket details.
-- Update ticket status and maintain progress history.
+- Update ticket status and add progress remarks.
 - Browse published FAQs.
-- Access the ULTRON AI chat assistant.
+- View notifications and use ULTRON.
 
-### Admin Dashboard
-- Admin overview and user statistics.
+### Administrator features
+
+- Admin dashboard and overview statistics.
 - View customer and agent accounts.
-- View and manage tickets.
-- Create and manage FAQ categories and FAQs.
-- Publish or unpublish FAQs.
-- Access the ULTRON AI chat assistant.
+- View all tickets.
+- Assign or reassign tickets to agents.
+- Create, update, publish, and unpublish FAQs.
+- Manage FAQ categories.
+- View notifications and use ULTRON.
 
-### Ticket Management
-- Category-based ticket identifiers (for example, `TMS-TECH-0001`).
-- Ticket assignment to agents.
-- Ticket statuses: `OPEN`, `IN_PROGRESS`, `RESOLVED`, and `CLOSED`.
-- Ticket progress history with the user who made an update, previous and new status, remarks, and timestamp.
-- A ticket starts as **OPEN**; an agent moves it to **IN_PROGRESS** when work actually begins.
+### Ticket workflow
+
+Supported ticket statuses:
+
+- **OPEN** — initial status when a query is converted into a ticket.
+- **IN_PROGRESS** — work has started.
+- **RESOLVED** — the issue has been resolved.
+- **CLOSED** — the ticket is closed.
+
+Ticket progress records include the previous status, new status, user who made the update, remarks, and timestamp. Ticket identifiers are generated using the query category and a sequence number, for example, TMS-TECH-0001.
+
+### Query categories
+
+| Code | Category |
+|---|---|
+| TECH | Technical issues |
+| BILL | Billing issues |
+| ACC | Account issues |
+| GEN | General enquiries |
 
 ### ULTRON AI
-- AI-powered customer support chat available from the dashboards.
-- Runs locally through Ollama using the `llama3.2:1b` model.
-- Query categorization into `TECH`, `BILL`, `ACC`, or `GEN`.
-- Local inference avoids requiring a paid hosted AI API for the configured Ollama workflows.
 
-## User Roles and Workflows
+- Chat assistant for customer-support questions.
+- Uses the local Ollama HTTP API.
+- Configured model: **llama3.2:1b**.
+- Automatic classification of customer queries into the four categories listed above.
+- Chat endpoint accepts a message of up to 2,000 characters.
 
-| Role | Main responsibilities |
+ULTRON chat and query classification require Ollama to be running locally. The configured Ollama workflows do not require an OpenAI API key.
+
+## Roles and Workflows
+
+| Role | Responsibilities |
 |---|---|
-| Admin | Monitor the system, view customers and agents, manage tickets and FAQs. |
-| Agent | Review pending queries, create and manage assigned tickets, update progress. |
-| Customer | Register, verify email, submit queries, track tickets, read FAQs, use ULTRON. |
+| Admin | Monitor the platform, view customers and agents, manage tickets and FAQ content, and assign tickets. |
+| Agent | Review pending queries, create tickets, manage assigned tickets, and update ticket progress. |
+| Customer | Register, verify an email address, submit queries, track tickets, browse FAQs, and use ULTRON. |
 
 ### Query-to-ticket lifecycle
 
-```text
-Customer submits a query
-          |
-          v
-ULTRON classifies the query
-          |
-          v
-Query appears in the agent's pending queries
-          |
-          v
-Agent reviews the query and creates a ticket
-          |
-          v
-Ticket is created with OPEN status
-          |
-          v
-Agent begins work and updates status to IN_PROGRESS
-          |
-          v
-Agent updates progress until RESOLVED or CLOSED
-          |
-          v
-Customer views ticket progress
-```
+    Customer submits a query
+              |
+              v
+    Backend classifies the query with Ollama
+              |
+              v
+    Query is available in the agent workflow
+              |
+              v
+    Agent reviews the query and creates a ticket
+              |
+              v
+    Ticket is created with OPEN status
+              |
+              v
+    Agent starts work and changes status to IN_PROGRESS
+              |
+              v
+    Agent records progress until RESOLVED or CLOSED
+              |
+              v
+    Customer views ticket status and progress history
 
 ## Technology Stack
 
 ### Frontend
+
 - React 19
-- Vite
-- React Router
+- Vite 8
+- React Router 7
 - Tailwind CSS 4
-- Lucide React icons
+- Lucide React
 - Recharts
 - Fetch API
-- Google OAuth React integration
+- @react-oauth/google
 
 ### Backend
+
 - Python
-- Django 6
+- Django 6.1
 - Django REST Framework
 - Django REST Framework SimpleJWT
-- SQLite (development database)
-- Python dotenv
+- SQLite for local development
+- python-dotenv
 - Requests
+- django-cors-headers
+- google-auth
 
 ### AI
+
 - Ollama
-- `llama3.2:1b`
+- llama3.2:1b
 
-## System Architecture
+## Architecture
 
-```text
-┌──────────────────────────────────────────┐
-│            React Frontend                │
-│  Public pages | Admin | Agent | Customer  │
-│         ULTRON chat interface             │
-└────────────────────┬─────────────────────┘
-                     │ HTTP / JSON
-                     │ JWT Bearer token
-                     v
-┌──────────────────────────────────────────┐
-│          Django REST Framework           │
-│                                          │
-│  Accounts       Tickets       FAQs        │
-│  Notifications  AI Support    Permissions │
-└──────────┬─────────────────────┬─────────┘
-           │                     │
-           v                     v
-┌──────────────────────┐  ┌────────────────┐
-│ SQLite Database      │  │ Ollama Service │
-│ Users, queries,      │  │ llama3.2:1b    │
-│ tickets, FAQs,       │  │ Local AI       │
-│ progress, alerts     │  └────────────────┘
-└──────────────────────┘
-```
+    Browser
+      |
+      | React application / JSON requests
+      | JWT Bearer token for protected endpoints
+      v
+    Django REST Framework
+      |
+      +-- accounts       - custom user model and authentication
+      +-- tickets        - customer queries, tickets, assignment, progress
+      +-- FAQs           - FAQ categories and FAQ publishing
+      +-- notifications - user notifications
+      +-- ai_support     - ULTRON chat and query classification
+      |
+      +----------------------+
+      |                      |
+      v                      v
+    SQLite database       Ollama local API
+    users, queries,       llama3.2:1b
+    tickets, FAQs,
+    progress, alerts
 
 ## Repository Structure
 
-```text
-AI-Powered-Ticket-Management-and-Customer-Service-System/
-│
-├── backend/
-│   ├── accounts/          # Custom user model, registration, login, JWT, Google login
-│   ├── tickets/           # Customer queries, tickets, assignment and progress
-│   ├── FAQs/              # FAQ categories, FAQ management and publishing
-│   ├── ai_support/        # ULTRON chat and AI query classification
-│   ├── notifications/     # Notification APIs
-│   ├── config/            # Django settings and root URL configuration
-│   └── manage.py
-│
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── components/    # Shared UI and role-based dashboard components
-│   │   ├── context/       # Authentication context
-│   │   ├── layouts/       # Public layouts
-│   │   ├── pages/         # Public, authentication and dashboard pages
-│   │   ├── routes/        # Protected routes and role checks
-│   │   └── services/      # API and authentication services
-│   ├── package.json
-│   └── vite.config.js
-│
-├── requirements.txt
-└── README.md
-```
+    AI-Powered-Ticket-Management-and-Customer-Service-System/
+    |
+    +-- backend/
+    |   +-- accounts/       # User model, registration, login, Google authentication
+    |   +-- tickets/        # Queries, tickets, assignment, ticket progress
+    |   +-- FAQs/           # FAQ categories, FAQ management and publishing
+    |   +-- ai_support/     # ULTRON chat and query classification
+    |   +-- notifications/  # Notification APIs
+    |   +-- config/         # Django settings and root URL configuration
+    |   +-- manage.py
+    |
+    +-- frontend/
+    |   +-- public/
+    |   +-- src/
+    |       +-- components/ # Shared UI and role-based dashboard components
+    |       +-- context/    # Authentication context
+    |       +-- layouts/    # Public layouts
+    |       +-- pages/      # Public, authentication and dashboard pages
+    |       +-- routes/     # Protected routes
+    |       +-- services/   # API and authentication services
+    |   +-- package.json
+    |   +-- vite.config.js
+    |
+    +-- requirements.txt
+    +-- README.md
 
 ## Prerequisites
 
-Install the following before starting:
+Install the following:
 
-- Python 3.12 or later (required by the Django 6.1 release used by this project).
-- Node.js 20.19+ or 22.12+ and npm (required by the Vite version used by this project).
+- Python version supported by Django 6.1 (Python 3.12 or later).
+- Node.js version supported by the installed Vite release (Node.js 20.19+ or 22.12+).
+- npm.
 - Git.
-- Ollama, if you want to use ULTRON chat and automatic query classification locally.
-- A Google OAuth Client ID, if you want to enable Google sign-in.
-- SMTP credentials, if you want registration verification emails to be delivered.
+- Ollama, required for ULTRON and automatic query classification.
+- A Google OAuth Client ID, if Google sign-in is to be enabled.
+- SMTP credentials, if email verification messages are to be delivered through an SMTP provider.
 
-## Installation and Setup
+## Installation
 
-The commands below use **Windows PowerShell**. Run them from the project root unless a different directory is specified.
+The following commands use Windows PowerShell.
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
-```powershell
-git clone https://github.com/Ramesh-Gandyala/AI-Powered-Ticket-Management-and-Customer-Service-System.git
-cd AI-Powered-Ticket-Management-and-Customer-Service-System
-```
+    git clone https://github.com/Ramesh-Gandyala/AI-Powered-Ticket-Management-and-Customer-Service-System.git
+    cd AI-Powered-Ticket-Management-and-Customer-Service-System
 
-### 2. Configure the Backend
+### 2. Create a Python virtual environment
 
-Create and activate a virtual environment:
+Run from the repository root:
 
-```powershell
-python -m venv environment
-.\environment\Scripts\Activate.ps1
-```
+    python -m venv environment
+    .\environment\Scripts\Activate.ps1
 
-Install the packages listed in the repository:
+Install the packages listed in the root requirements file:
 
-```powershell
-pip install -r requirements.txt
-```
+    pip install -r requirements.txt
 
-The current settings also use Django CORS headers, and Google token verification requires the Google authentication library. Install these backend dependencies if they are not already present in your environment:
+The current backend imports **django-cors-headers** and **google-auth**, but these packages are not included in the checked-in requirements.txt. Install them separately:
 
-```powershell
-pip install django-cors-headers google-auth
-```
+    pip install django-cors-headers google-auth
 
-> **Dependency note:** The current root `requirements.txt` does not list `django-cors-headers` or `google-auth`, although the backend code uses them. They are shown as separate installation steps so a fresh setup includes them.
+### 3. Configure backend environment variables
 
-### 3. Configure Environment Variables
-
-Create a file named `.env` in the **repository root** (the same directory as `requirements.txt`).
+Create a file named **.env** in the repository root, beside requirements.txt.
 
 Example:
 
-```env
-# Django
-DJANGO_SECRET_KEY=replace-with-a-long-random-secret-key
+    DJANGO_SECRET_KEY=replace-with-a-long-random-secret-key
+    GOOGLE_CLIENT_ID=your-google-oauth-client-id
 
-# Google OAuth (backend token verification)
-GOOGLE_CLIENT_ID=your-google-oauth-client-id
+    EMAIL_HOST=smtp.gmail.com
+    EMAIL_PORT=587
+    EMAIL_HOST_USER=your-email@example.com
+    EMAIL_HOST_PASSWORD=your-email-app-password
 
-# SMTP email configuration (example: Gmail SMTP)
-EMAIL_HOST=smtp.gmail.com
-EMAIL_PORT=587
-EMAIL_HOST_USER=your-email@example.com
-EMAIL_HOST_PASSWORD=your-email-app-password
+    OPENAI_API_KEY=
 
-# Optional: only needed if you configure/use the OpenAI service
-OPENAI_API_KEY=
-```
+Notes:
 
-Important:
-- Generate your own Django secret key.
-- Use an email provider's app password where required; do not use your normal account password.
-- Configure the same Google OAuth client ID in the frontend environment file in the next step.
-- Keep real credentials private. Never commit `.env` to Git.
-- Email verification depends on working SMTP settings.
-- ULTRON's configured Ollama chat and classification functions use the local Ollama service; they do not need an OpenAI API key.
+- Generate a private Django secret key. Do not use the example value.
+- Use an email provider app password where required.
+- The backend reads this root-level .env file.
+- GOOGLE_CLIENT_ID is used by backend Google ID-token verification.
+- Email verification requires valid SMTP configuration.
+- OPENAI_API_KEY is not required for the currently configured Ollama chat and classification workflows.
+- Never commit environment files or credentials.
 
-### 4. Set Up the Database
+### 4. Configure the frontend environment
+
+Create **frontend/.env.local** (or **frontend/.env**) beside the frontend package.json:
+
+    VITE_GOOGLE_CLIENT_ID=your-google-oauth-client-id
+
+Use the same Google OAuth client ID configured for the backend. In Google Cloud Console, configure the authorized JavaScript origin for the frontend origin you use, such as http://localhost:5173.
+
+Restart the Vite development server after changing frontend environment variables. Do not commit the environment file.
+
+### 5. Set up the database
 
 From the repository root:
 
-```powershell
-cd backend
-python manage.py migrate
-```
+    cd backend
+    python manage.py migrate
 
-This project uses SQLite for local development. Django creates the database file when migrations are applied.
+The development configuration uses SQLite. Django creates the database file when migrations are applied.
 
-### 5. Create an Administrator Account
+### 6. Create an administrator account
 
 Create a Django superuser:
 
-```powershell
-python manage.py createsuperuser
-```
+    python manage.py createsuperuser
 
-The application's role-based admin dashboard checks for the custom `ADMIN` role. A normal superuser may initially have the default `CUSTOMER` role, so update the account you just created.
+The application's role-based dashboard checks the custom **ADMIN** role. A newly created superuser may still have the default **CUSTOMER** role. Update the account in the Django shell:
 
-Open the Django shell:
+    python manage.py shell
 
-```powershell
-python manage.py shell
-```
+Then run:
 
-Run the following, replacing `your-admin-username` with the username you created:
+    from accounts.models import User
 
-```python
-from accounts.models import User
+    admin_user = User.objects.get(username="your-admin-username")
+    admin_user.role = User.Role.ADMIN
+    admin_user.is_email_verified = True
+    admin_user.is_active = True
+    admin_user.save()
 
-admin_user = User.objects.get(username="your-admin-username")
-admin_user.role = User.Role.ADMIN
-admin_user.is_email_verified = True
-admin_user.is_active = True
-admin_user.save()
+    exit()
 
-exit()
-```
+Replace the username with the one created in the previous step. Use this account with the Admin login option.
 
-You can now use this account with the application's Admin login flow.
+### 7. Install and start the frontend
 
-### 6. Start the Backend
+Open a second PowerShell terminal and navigate to the frontend directory:
 
-From the `backend` directory:
+    cd path\to\AI-Powered-Ticket-Management-and-Customer-Service-System\frontend
 
-```powershell
-python manage.py runserver
-```
+Install dependencies:
 
-The backend will be available at:
-
-- API base URL: `http://127.0.0.1:8000/api/v1/`
-- Django admin: `http://127.0.0.1:8000/admin/`
-
-Keep this terminal running.
-
-### 7. Configure and Start the Frontend
-
-Open a **second PowerShell terminal** and navigate to the frontend:
-
-```powershell
-cd path\to\AI-Powered-Ticket-Management-and-Customer-Service-System\frontend
-```
-
-Install frontend dependencies:
-
-```powershell
-npm install
-```
-
-Create `frontend/.env` and add your Google OAuth client ID:
-
-```env
-VITE_GOOGLE_CLIENT_ID=your-google-oauth-client-id
-```
+    npm install
 
 Start the Vite development server:
 
-```powershell
-npm run dev
-```
+    npm run dev
 
-Open the local URL printed by Vite (normally `http://localhost:5173`).
+Open the local URL printed by Vite, normally http://localhost:5173.
 
-The frontend API service currently points to `http://127.0.0.1:8000/api/v1`. If you change the backend host or port, update `API_BASE_URL` in `frontend/src/services/api/api.js` to match.
+The frontend API helper currently uses:
 
-#### Run frontend quality checks
+    http://127.0.0.1:8000/api/v1
 
-From the `frontend/` directory, run the available checks:
+If the backend host or port changes, update **API_BASE_URL** in **frontend/src/services/api/api.js**.
 
-```powershell
-npm run lint
-npm run build
-```
+### 8. Start the backend
 
-`npm run lint` runs ESLint, and `npm run build` creates the production frontend bundle in `frontend/dist/`.
+In the first terminal, from the **backend/** directory:
 
-### 8. Set Up ULTRON AI
+    python manage.py runserver
 
-Install and start [Ollama](https://ollama.com/), then download the model used by the backend:
+The backend is available at:
 
-```powershell
-ollama pull llama3.2:1b
-```
+- API base: http://127.0.0.1:8000/api/v1/
+- Django admin: http://127.0.0.1:8000/admin/
 
-Make sure Ollama is running and its local API is reachable at:
+Keep both development servers running while using the application.
 
-```text
-http://localhost:11434
-```
+### 9. Set up ULTRON
 
-The backend calls Ollama locally for:
-- ULTRON chat responses.
-- Automatic customer-query category classification.
+Install [Ollama](https://ollama.com/) and pull the configured model:
 
-If Ollama is not running or the model is unavailable, these AI-powered features will not be able to respond.
+    ollama pull llama3.2:1b
 
-## API Overview
+Ensure Ollama is running and its local API is reachable at:
 
-All backend API routes are registered under `/api/v1/`.
+    http://localhost:11434
 
-### Authentication — `/api/v1/auth/`
+The backend sends chat and classification requests to the Ollama chat API. If Ollama is stopped or the model is unavailable, ULTRON and automatic categorization will not work.
 
-| Method | Endpoint | Purpose |
+## API Reference
+
+All routes below are relative to **http://127.0.0.1:8000/api/v1/**. For example, the full path for the customer login endpoint is **/api/v1/auth/customer/login/**.
+
+### Authentication — auth/
+
+| Method | Endpoint | Description |
 |---|---|---|
-| POST | `auth/customer/register/` | Register a customer |
-| POST | `auth/customer/login/` | Customer login |
-| GET | `auth/customer/verify-email/{uid}/{token}/` | Verify customer email |
-| POST | `auth/agent/register/` | Register an agent |
-| POST | `auth/agent/login/` | Agent login |
-| GET | `auth/agent/verify-email/{uid}/{token}/` | Verify agent email |
-| POST | `auth/admin/login/` | Admin login |
-| GET | `auth/admin/verify-email/{uid}/{token}/` | Verify admin email |
-| POST | `auth/google/login/` | Google sign-in |
-| GET | `auth/admin/overview-stats/` | Admin overview statistics |
-| GET | `auth/admin/customers/` | List customers (admin) |
-| GET | `auth/admin/agents/` | List agents (admin) |
+| POST | auth/customer/register/ | Register a customer account and send verification email. |
+| POST | auth/customer/login/ | Customer login. |
+| GET | auth/customer/verify-email/{uid}/{token}/ | Verify customer email. |
+| POST | auth/agent/register/ | Register an agent account and send verification email. |
+| POST | auth/agent/login/ | Agent login. |
+| GET | auth/agent/verify-email/{uid}/{token}/ | Verify agent email. |
+| POST | auth/admin/login/ | Admin login. |
+| GET | auth/admin/verify-email/{uid}/{token}/ | Admin email verification endpoint. |
+| POST | auth/google/login/ | Verify a Google ID token and sign in. |
+| GET | auth/admin/overview-stats/ | Admin overview statistics. |
+| GET | auth/admin/customers/ | List customers (Admin). |
+| GET | auth/admin/agents/ | List agents (Admin). |
 
-### Queries and Tickets — `/api/v1/`
+### Queries and tickets — root API
 
-| Method | Endpoint | Purpose |
+| Method | Endpoint | Description |
 |---|---|---|
-| POST | `raise-query/` | Submit a customer query |
-| GET | `pending-queries/` | List pending queries for agent workflow |
-| GET | `all-queries/` | List queries for authorized admin workflow |
-| GET | `my-queries/` | List the signed-in customer's queries |
-| POST | `create-ticket/` | Convert a query into a ticket |
-| GET | `all-tickets/` | List tickets for authorized admin workflow |
-| GET | `my-tickets/` | List the signed-in customer's tickets |
-| PATCH | `tickets/{ticket_id}/update-status/` | Update ticket status and add progress remarks |
-| GET | `my-tickets/{ticket_id}/progress/` | View customer ticket progress |
-| PATCH | `tickets/{ticket_id}/assign/` | Assign or reassign a ticket |
-| GET | `agent/overview-stats/` | Agent overview statistics |
-| GET | `agent/my-tickets/` | List agent's assigned tickets |
-| GET | `agent/my-tickets/{ticket_id}/` | View agent ticket details |
+| POST | raise-query/ | Submit a customer query. |
+| GET | pending-queries/ | List pending queries for the agent workflow. |
+| GET | all-queries/ | List queries for the authorized administrative workflow. |
+| GET | my-queries/ | List the signed-in customer's queries. |
+| POST | create-ticket/ | Convert a query into a ticket. |
+| GET | all-tickets/ | List tickets for the authorized administrative workflow. |
+| GET | my-tickets/ | List the signed-in customer's tickets. |
+| PATCH | tickets/{ticket_id}/update-status/ | Update ticket status and add progress remarks. |
+| GET | my-tickets/{ticket_id}/progress/ | Retrieve a customer's ticket progress history. |
+| PATCH | tickets/{ticket_id}/assign/ | Assign or reassign a ticket. |
+| GET | agent/overview-stats/ | Agent overview statistics. |
+| GET | agent/my-tickets/ | List tickets assigned to the signed-in agent. |
+| GET | agent/my-tickets/{ticket_id}/ | Retrieve an assigned ticket's details. |
 
-The endpoints above are registered in the current Django URL configuration. Protected endpoints require JWT authentication and role-based permissions; request fields are validated by their corresponding serializers.
+### FAQs — faqs/
 
-### FAQs — `/api/v1/faqs/`
-
-| Method | Endpoint | Purpose |
+| Method | Endpoint | Description |
 |---|---|---|
-| GET/POST | `faqs/` | List FAQs or create an FAQ (permission-dependent) |
-| GET/POST | `faqs/categories/` | List or create FAQ categories |
-| PATCH/DELETE | `faqs/categories/{category_id}/` | Update or delete an FAQ category (Admin) |
-| POST | `faqs/{faq_id}/publish/` | Publish an FAQ |
-| POST | `faqs/{faq_id}/unpublish/` | Unpublish an FAQ |
-| GET/PATCH/DELETE | `faqs/{faq_id}/` | Retrieve or manage an FAQ |
+| GET | faqs/ | List FAQs visible to the signed-in user. |
+| POST | faqs/ | Create an FAQ (permission-dependent). |
+| GET/POST | faqs/categories/ | List or create FAQ categories. |
+| PATCH/DELETE | faqs/categories/{category_id}/ | Update or delete an FAQ category (Admin). |
+| GET/PATCH/DELETE | faqs/{faq_id}/ | Retrieve, update, or delete an FAQ (permission-dependent). |
+| POST | faqs/{faq_id}/publish/ | Publish an FAQ (Admin). |
+| POST | faqs/{faq_id}/unpublish/ | Unpublish an FAQ (Admin). |
 
-### ULTRON AI — `/api/v1/ai/`
+### ULTRON — ai/
 
-| Method | Endpoint | Purpose |
+| Method | Endpoint | Description |
 |---|---|---|
-| POST | `ai/chat/` | Send a message to ULTRON |
+| POST | ai/chat/ | Send a message to ULTRON. |
 
-Example request:
+Example request body:
 
-```json
-{
-  "message": "I am having trouble accessing my account."
-}
-```
+    {
+      "message": "I am having trouble accessing my account."
+    }
 
 Example successful response shape:
 
-```json
-{
-  "success": true,
-  "assistant": "ULTRON",
-  "customer_message": "I am having trouble accessing my account.",
-  "response": "..."
-}
-```
+    {
+      "success": true,
+      "assistant": "ULTRON",
+      "customer_message": "I am having trouble accessing my account.",
+      "response": "..."
+    }
 
-### Notifications — `/api/v1/`
+The chat endpoint is configured with AllowAny permission and validates that the message is non-empty and no longer than 2,000 characters.
 
-| Method | Endpoint | Purpose |
+### Notifications — root API
+
+| Method | Endpoint | Description |
 |---|---|---|
-| GET | `notifications/` | List notifications |
-| PATCH | `notifications/{id}/read/` | Mark a notification as read |
+| GET | notifications/ | List notifications for the authenticated user. |
+| PATCH | notifications/{id}/read/ | Mark a notification as read. |
 
-Most dashboard endpoints require a valid JWT access token in the request header:
+Protected endpoints use the JWT access token in the request header:
 
-```http
-Authorization: Bearer <access-token>
-```
+    Authorization: Bearer <access-token>
 
-The API applies role and authentication permissions to protected operations. Public registration, login, email verification, Google login, and the current ULTRON chat view are configured separately.
+The backend applies authentication and role permissions to protected operations. Public registration, login, email verification, Google login, and ULTRON chat are configured separately.
 
-## Authentication and Security
+## Authentication and Permissions
 
-- The backend uses a custom Django user model with `ADMIN`, `AGENT`, and `CUSTOMER` roles.
-- Protected API requests use JWT authentication.
-- The frontend stores its authentication state in browser session storage.
-- Email verification is part of customer and agent registration.
-- CORS is configured for the local Vite origin `http://localhost:5173`.
-- Never expose Django secret keys, SMTP credentials, Google client secrets, or other private credentials in source control.
-- The included Django settings are for local development. Before production deployment, configure `DEBUG`, `ALLOWED_HOSTS`, HTTPS, secure cookies, production database settings, and appropriate CORS origins.
+- The custom Django user model defines **ADMIN**, **AGENT**, and **CUSTOMER** roles.
+- Customer and agent registration create inactive accounts and send email verification links.
+- Customer and agent login require an active account and a verified email address.
+- Admin login also checks the account role, active state, and email verification.
+- Google login verifies an ID token on the backend. New Google-authenticated accounts are created with the default customer role; existing supported accounts retain their assigned role and must satisfy the backend account checks.
+- Protected API requests use JWT authentication with the Bearer scheme.
+- The frontend stores its authentication data in session storage under the **tms_auth** key.
+- CORS currently allows **http://localhost:5173**. Update the backend CORS configuration if the frontend origin changes.
+- The checked-in Django settings have **DEBUG = True** and **ALLOWED_HOSTS = []**. They are development settings, not production-ready.
+
+Before deployment, configure a secure secret key, DEBUG=False, appropriate ALLOWED_HOSTS and CORS origins, HTTPS, secure cookies, production database settings, email delivery, and suitable logging and monitoring.
 
 ## Troubleshooting
 
-| Problem | What to check |
+| Problem | Checks |
 |---|---|
-| Backend cannot start because a module is missing | Activate the virtual environment and install `requirements.txt` plus the additional packages listed above. |
-| Frontend cannot reach the API | Confirm Django is running and the API base URL in `frontend/src/services/api/api.js` is correct. |
-| Browser reports a CORS error | Confirm the frontend origin matches the backend's `CORS_ALLOWED_ORIGINS` setting. |
-| Verification email is not received | Check SMTP host, port, email address, app password, and spam folder. |
-| Google sign-in fails | Confirm the same OAuth client ID is configured in root `.env` and `frontend/.env`, and that the frontend origin is allowed in Google Cloud settings. |
-| ULTRON does not respond | Start Ollama, confirm the model is installed with `ollama list`, and check that the local Ollama API is available. |
-| AI query category is not assigned | Check that Ollama is running and `llama3.2:1b` is available. |
+| Backend reports a missing Python module | Activate the virtual environment, install requirements.txt, and install django-cors-headers and google-auth as noted above. |
+| Frontend cannot reach the API | Confirm Django is running and API_BASE_URL in frontend/src/services/api/api.js matches the backend address. |
+| Browser reports a CORS error | Confirm the browser origin is listed in CORS_ALLOWED_ORIGINS in backend/config/settings.py. |
+| Verification email is not received | Check root .env SMTP settings, provider app password, and spam folder. |
+| Google sign-in fails | Check that the frontend and backend use the same client ID and that the frontend origin is authorized in Google Cloud Console. |
+| ULTRON does not respond | Start Ollama, check the local API, and confirm llama3.2:1b is installed with ollama list. |
+| Query category is not assigned | Check that Ollama is running and the configured model is available. |
+| Login is rejected after registration | Open the email verification link before trying to sign in. |
 
-## Future Enhancements
+## Known Development Notes
 
-Potential areas for continued development include:
+- The root requirements.txt currently omits django-cors-headers and google-auth even though the backend imports them. They are documented as separate installation commands above; consider adding and pinning them in a dependency-maintenance change.
+- The frontend API base URL is currently hard-coded to http://127.0.0.1:8000/api/v1.
+- Backend CORS currently allows http://localhost:5173. A frontend opened through a different hostname or tunnel may require a corresponding CORS update.
+- SQLite is configured for local development. Choose and configure a production database before deployment.
+- Automated backend and frontend test coverage should be expanded. The frontend package provides lint and build scripts.
 
-- Complete reporting and analytics views.
-- Additional ticket workflow controls and audit features.
-- Production deployment configuration.
-- Automated backend and frontend tests.
-- API documentation and expanded integration tests.
+## Local Quality Checks
 
----
+From **frontend/**:
+
+    npm run lint
+    npm run build
+
+From **backend/**:
+
+    python manage.py check
+    python manage.py test
 
 ## License
 
-No license has currently been specified for this repository. Unless a license is added, standard copyright restrictions apply.
+No license has been specified for this repository. Unless a license is added, standard copyright restrictions apply.
 
 ## Author
 
 **Ramesh Gandyala**
 
-Project repository: [AI-Powered Ticket Management and Customer Service System](https://github.com/Ramesh-Gandyala/AI-Powered-Ticket-Management-and-Customer-Service-System)
-
-
-## Repository Verification Notes
-
-The setup and feature descriptions above were checked against the current `main` branch.
-
-- Django loads the root-level `.env` file (the one beside `requirements.txt`).
-- The backend currently registers `corsheaders` and uses Google token verification. However, the checked-in root `requirements.txt` does not currently include `django-cors-headers` or `google-auth`. Install them in a fresh environment with `pip install django-cors-headers google-auth`; add them to `requirements.txt` in a follow-up dependency maintenance change.
-- The React API helper currently points to `http://127.0.0.1:8000/api/v1`, and Django CORS currently allows `http://localhost:5173`. Update both settings if your local ports or deployment domains differ.
-- ULTRON chat and query classification call the local Ollama API at `http://localhost:11434/api/chat` and use `llama3.2:1b`.
-- The current SQLite database is for development. Do not commit the local database or environment secrets.
-- The ticket creation workflow initializes new tickets with `OPEN`; agents should move them to `IN_PROGRESS` when they begin working on them.
-
-### Clean local startup checklist
-
-1. Create and activate the Python virtual environment.
-2. Install `requirements.txt` and the two additional packages noted above.
-3. Create the root `.env` with a Django secret and any required Google/SMTP configuration.
-4. Install and start Ollama, then pull `llama3.2:1b`.
-5. Run `python manage.py migrate` from `backend/`.
-6. Start Django with `python manage.py runserver`.
-7. Run `npm install` and `npm run dev` from `frontend/`.
-8. Open the Vite URL and sign in with an account having the appropriate application role.
+Repository: [AI-Powered Ticket Management and Customer Service System](https://github.com/Ramesh-Gandyala/AI-Powered-Ticket-Management-and-Customer-Service-System)
